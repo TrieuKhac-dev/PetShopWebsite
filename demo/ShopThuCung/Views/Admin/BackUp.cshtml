@@ -1,0 +1,87 @@
+﻿@model List<ShopThuCung.Controllers.AdminController.BackupFile>
+
+@{
+    ViewBag.Title = "Backup & Restore Database";
+    ViewBag.Subtitle = "Quản lý sao lưu và phục hồi dữ liệu hệ thống.";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Đảm bảo đúng tên Layout
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h5 class="m-0 font-weight-bold text-primary">Danh sách File Backup (.bak)</h5>
+                <a href="@Url.Action("BackUp", new { actionType = "backup" })" class="btn btn-success btn-icon-split">
+                    <span class="icon text-white-50">
+                        <i class="fas fa-database"></i>
+                    </span>
+                    <span class="text">Thực hiện Backup Ngay</span>
+                </a>
+            </div>
+            <div class="card-body">
+
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <strong>Thông báo:</strong> @ViewBag.Message
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                }
+
+                @if (Model == null || Model.Count == 0)
+                {
+                    <p class="text-center text-muted">Không tìm thấy file backup nào trong thư mục. Vui lòng thử tạo backup đầu tiên.</p>
+                }
+                else
+                {
+                    <p class="text-info">Đã tìm thấy **@Model.Count** file backup.</p>
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>Tên File</th>
+                                    <th>Kích thước (MB)</th>
+                                    <th>Thời gian tạo</th>
+                                    <th class="text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var file in Model)
+                                {
+                                    <tr>
+                                        <td>@file.FileName</td>
+                                        <td>@file.SizeMB</td>
+                                        <td>@file.Created.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                        <td class="text-center">
+                                            <button type="button" class="btn btn-danger btn-sm"
+                                                    onclick="confirmRestore('@file.FileName')">
+                                                <i class="fas fa-undo-alt"></i> Restore
+                                            </button>
+
+                                            <a href="@Url.Action("Download", new { fileName = file.FileName })" class="btn btn-primary btn-sm ml-2">
+                                                <i class="fas fa-download"></i> Download
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmRestore(fileName) {
+            // Cảnh báo người dùng trước khi thực hiện restore
+            if (confirm("CẢNH BÁO QUAN TRỌNG: Bạn có chắc chắn muốn RESTORE database bằng file " + fileName + "?\n\nThao tác này sẽ GHI ĐÈ toàn bộ dữ liệu hiện tại của hệ thống. Dữ liệu sau khi restore sẽ trở về trạng thái của file backup này.")) {
+                window.location.href = "@Url.Action("BackUp")" + "?actionType=restore&fileName=" + fileName;
+            }
+        }
+    </script>
+}

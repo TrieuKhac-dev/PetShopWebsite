@@ -1,0 +1,292 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container">
+
+    <div class="cat-wrapper">
+        <div id="cat-message" style="display:none; position: absolute;
+ top:100px; left:20px; margin:10px;
+ background-color:#fffae6; padding:10px 20px; border-radius:8px;
+ box-shadow:0 3px 6px rgba(0,0,0,0.2); font-size:16px; font-family:Arial;">
+            Shop pet xịn nhất Việt Nam
+        </div>
+        <div class="cat-container">
+            <div class="cat-body"></div>
+
+            <div class="cat-ear left"></div>
+            <div class="cat-ear right"></div>
+
+            <div class="cat-head">
+                <div class="cat-eye left"></div>
+                <div class="cat-eye right"></div>
+                <div class="cat-nose"></div>
+
+                <div class="whisker left w1"></div>
+                <div class="whisker left w2"></div>
+                <div class="whisker left w3"></div>
+                <div class="whisker right w1"></div>
+                <div class="whisker right w2"></div>
+                <div class="whisker right w3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div id="decription" class="col-7 d-flex justify-content-center align-items-center">
+            <p>
+                Meow Store - Nơi mang đến sự chăm sóc tốt nhất và <br /> tình yêu trọn vẹn cho người bạn bốn chân của bạn.
+            </p>
+        </div>
+        <div style="padding-top: 50px;" class="col-5 d-flex justify-content-center align-items-center">
+            <a id="xemngay" href="#">Xem ngay</a>
+        </div>
+    </div>
+</div>
+
+<div id="newPage" class="page-transition">
+    <h1 style="text-align:center; margin-top:200px;"> Chào mừng đến với Meow Store!</h1>
+</div>
+
+<style>
+    body {
+        background-color: #F6F0F0;
+        overflow-x: hidden;
+        transition: transform 0.6s ease;
+    }
+
+    .cat-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 500px;
+        background-color: #F6F0F0;
+        position: relative;
+    }
+
+    .cat-container {
+        position: relative;
+        width: 230px;
+        height: 230px;
+        transition: transform 0.3s ease;
+        z-index: 1;
+        transform: scale(1.4);
+    }
+
+    .cat-body {
+        position: absolute;
+        width: 200px;
+        height: 183px;
+        left: 5px;
+        top: 40px;
+        background: radial-gradient(43.4% 50% at 50% 50%, #EEE3B9 40.87%, #E1BEBE 67.31%, #D395C3 91.35%);
+        filter: blur(10px);
+        border-radius: 50%;
+        transition: transform 0.4s ease;
+    }
+
+    .cat-body::after {
+        content: "";
+        position: absolute;
+        width: 202px;
+        height: 169px;
+        top: -46px;
+        left: -7px;
+        background: linear-gradient(180deg, #95B1C4 0.96%, #BF8CCC 100%);
+        filter: blur(16px);
+        border-radius: 50%;
+        opacity: 0.9;
+    }
+
+    .cat-head {
+        position: absolute;
+        width: 216px;
+        height: 216px;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        background-blend-mode: plus-lighter;
+        box-shadow: 1.3px -9.3px 22px -5.5px rgba(0, 0, 0, 0.15), 0.2px -1.5px 5px -3.7px rgba(0, 0, 0, 0.15), inset -0.2px 1.7px 4.2px 5.5px rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(5px);
+        transition: transform 0.3s ease;
+        transform-origin: center;
+    }
+
+    .cat-ear {
+        position: absolute;
+        width: 70px;
+        height: 95px;
+        background: linear-gradient(180deg, #f5c1f5 0%, #a3c4ed 100%);
+        border-radius: 40% 40% 20% 20%;
+        transition: transform 0.4s ease;
+        transform-origin: bottom center;
+        opacity: 0.6;
+        z-index: 2;
+    }
+
+    .cat-ear.left { left: 37px; top: -45px; transform: rotate(-15deg); }
+    .cat-ear.right { right: 37px; top: -35px; transform: rotate(15deg); }
+
+    .cat-eye {
+        position: absolute;
+        width: 17px;
+        height: 23px;
+        background: radial-gradient(circle at 30% 30%, #000, #333);
+        border-radius: 50%;
+        transition: transform 0.2s ease;
+    }
+    .cat-eye.left { left: 64px; top: 92px; }
+    .cat-eye.right { right: 64px; top: 92px; }
+
+    .cat-nose {
+        position: absolute;
+        width: 9px;
+        height: 15px;
+        background: #C76B9C;
+        border-radius: 50%;
+        top: 113px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .whisker {
+        position: absolute;
+        width: 51px;
+        height: 2px;
+        background: #000;
+        border-radius: 3px;
+        opacity: 0.85;
+        transition: transform 0.2s ease;
+    }
+
+    .whisker.left { left: 161px; transform-origin: left center; }
+    .whisker.right { right: 161px; transform-origin: right center; }
+
+    .whisker.left.w1 { top: 108px; transform: rotate(-5.5deg); }
+    .whisker.left.w2 { top: 117px; transform: rotate(0deg); }
+    .whisker.left.w3 { top: 126px; transform: rotate(5.5deg); }
+    .whisker.right.w1 { top: 108px; transform: rotate(5.5deg); }
+    .whisker.right.w2 { top: 117px; transform: rotate(0deg); }
+    .whisker.right.w3 { top: 126px; transform: rotate(-5.5deg); }
+
+    #decription {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        line-height: 1.6;
+        color: #2b2b2b;
+    }
+
+    #xemngay {
+        font-family: 'Arial', sans-serif;
+        font-size: 20px;
+        text-decoration: none;
+        color: white;
+        background: linear-gradient(to right, #ba8383, #523232);
+        padding: 12px 28px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    #xemngay:hover {
+        transform: translateY(-3px);
+        background: linear-gradient(to right, #523232, #ba8383);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+    @@keyframes slideUp {
+        from { transform: translateY(100%); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .page-transition {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #F6F0F0;
+        animation: slideUp 0.8s ease forwards;
+        z-index: 999;
+        display: none;
+    }
+
+    .slide-out {
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: all 0.8s ease;
+    }
+</style>
+
+<script>
+    const cat = document.querySelector(".cat-container");
+    const head = document.querySelector(".cat-head");
+    const body = document.querySelector(".cat-body");
+    const eyes = document.querySelectorAll(".cat-eye");
+    const ears = document.querySelectorAll(".cat-ear");
+    const whiskers = document.querySelectorAll(".whisker");
+    const message = document.getElementById("cat-message");
+
+    document.addEventListener("mousemove", e => {
+        const rect = cat.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+
+        const rotateX = Math.max(-10, Math.min(10, dy / 30));
+        const rotateY = Math.max(-10, Math.min(10, dx / 30));
+
+        head.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        body.style.transform = `translate(${rotateY * 2}px, ${rotateX * 2}px)`;
+
+        eyes.forEach(eye => {
+            const eyeX = Math.max(-6, Math.min(6, dx / 50));
+            const eyeY = Math.max(-4, Math.min(4, dy / 50));
+            eye.style.transform = `translate(${eyeX}px, ${eyeY}px)`;
+        });
+
+        ears.forEach((ear, i) => {
+            const base = i === 0 ? -23.79 : 30.81;
+            ear.style.transform = `rotate(${base - rotateY * 1.5}deg) translateY(${rotateX / 2}px)`;
+        });
+
+        whiskers.forEach((whisker, i) => {
+            const side = whisker.classList.contains("left") ? -1 : 1;
+            const moveX = Math.max(-3, Math.min(3, side * rotateY * 1.2));
+            const angle = (Math.sin(dx / 100 + i) * 3) * side;
+            const baseAngle = whisker.classList.contains("w1") ? side * 12 :
+                whisker.classList.contains("w2") ? 0 : side * -12;
+            whisker.style.transform = `translateX(${moveX}px) rotate(${baseAngle + angle}deg)`;
+        });
+
+        message.style.display = dx < -50 ? "block" : "none";
+    });
+
+    document.addEventListener("mouseleave", () => {
+        head.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        body.style.transform = `translate(0,0)`;
+        eyes.forEach(e => e.style.transform = `translate(0,0)`);
+        ears.forEach((ear, i) => {
+            const base = i === 0 ? -30 : 30;
+            ear.style.transform = `rotate(${base}deg)`;
+        });
+        whiskers.forEach(w => w.style.transform = ``);
+        message.style.display = "none";
+    });
+
+    // ================== HIỆU ỨNG CHUYỂN TRANG ==================
+    const xemngay = document.getElementById("xemngay");
+    xemngay.addEventListener("click", function (e) {
+        e.preventDefault();
+        document.body.classList.add("slide-out");
+        setTimeout(() => {
+            const newPage = document.getElementById("newPage");
+            newPage.style.display = "block";
+        }, 500);
+        setTimeout(() => {
+            window.location.href = "/Home/About";
+        }, 1300);
+    });
+</script>

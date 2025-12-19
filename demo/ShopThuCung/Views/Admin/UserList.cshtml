@@ -1,0 +1,40 @@
+﻿@model IEnumerable<ShopThuCung.Models.Users>
+@{
+    ViewBag.Title = "Danh sách người dùng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Hoặc layout bạn đang dùng
+}
+
+<h2>Danh sách người dùng</h2>
+
+<p>
+    @Html.ActionLink("Thêm người dùng mới", "CreateUser", "Admin", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Role</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.UserId</td>
+                <td>@user.UserName</td>
+                <td>@user.Email</td>
+                <td>@user.PhoneNumber</td>
+                <td>@user.Role</td>
+                <td>
+                    @Html.ActionLink("Sửa", "EditUser", new { id = user.UserId }, new { @class = "btn btn-warning btn-sm" }) |
+                    @Html.ActionLink("Xóa", "DeleteUser", new { id = user.UserId }, new { @class = "btn btn-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

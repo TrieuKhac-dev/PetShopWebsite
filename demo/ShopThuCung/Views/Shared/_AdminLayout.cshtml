@@ -1,0 +1,369 @@
+﻿@{
+    Layout = null;
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title — Quản trị hệ thống</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Các style cũ giữ nguyên */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI',Arial,sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg,#0f172a,#020617);
+            color: #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1000;
+        }
+
+        .sidebar-top {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #38bdf8;
+        }
+
+        .sidebar-nav {
+            padding: 10px;
+        }
+
+        .menu-section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            padding: 10px 10px 5px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 4px;
+            border-radius: 10px;
+            color: #e5e7eb;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
+            font-weight: 500;
+        }
+
+            .menu-item:hover {
+                background: rgba(56,189,248,.15);
+            }
+
+            .menu-item.active {
+                background: #38bdf8;
+                color: #020617;
+                font-weight: 700;
+            }
+
+        .menu-item-icon {
+            width: 22px;
+            text-align: center;
+        }
+
+        .menu-item-arrow {
+            margin-left: auto;
+            transition: .2s;
+        }
+
+        .submenu {
+            padding-left: 44px;
+            display: none;
+            margin-bottom: 8px;
+        }
+
+            .submenu.expanded {
+                display: block;
+            }
+
+        .menu-item[aria-expanded="true"] .menu-item-arrow {
+            transform: rotate(180deg);
+        }
+
+        .submenu-item {
+            display: block;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #cbd5f5;
+            text-decoration: none;
+            transition: .15s;
+        }
+
+            .submenu-item:hover {
+                color: #38bdf8;
+            }
+
+            .submenu-item.active {
+                color: #38bdf8;
+                font-weight: 600;
+            }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 20px 24px;
+        }
+
+        .header {
+            background: #fff;
+            padding: 16px 20px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,.04);
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .header-user {
+            position: relative;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            .user-info:hover {
+                background: #e2e8f0;
+            }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #38bdf8;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-size: 16px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">ADMIN</div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <div class="menu-section-title">QUẢN LÝ CHUNG</div>
+
+                <a class="menu-item @(currentController=="Admin" && currentAction=="Dashboard" ? "active" : "")"
+                   href="@Url.Action("Dashboard", "Admin")">
+                    <span class="menu-item-icon"><i class="fa fa-house"></i></span>
+                    <span class="menu-item-text">Dashboard</span>
+                </a>
+
+                <!-- Quản lý Kho -->
+                @{
+                    bool isQuanLyChungExpanded = currentAction == "WarehouseList" || currentAction == "ImportStock" || currentAction == "Backup";
+                }
+                <div class="menu-item" onclick="Shared.toggleMenu('kho')" aria-expanded="@(isQuanLyChungExpanded?"true":"false")">
+                    <span class="menu-item-icon"><i class="fa-solid fa-boxes-stacked"></i></span>
+                    <span class="menu-item-text">Quản lý Kho</span>
+                    <span class="menu-item-arrow">▾</span>
+                </div>
+                <div class="submenu @(currentAction=="WarehouseList" || currentAction=="ImportStock" ? "expanded" : "")" id="menu-kho">
+                    <a href="@Url.Action("StockPets", "Admin")" class="submenu-item @(currentAction=="StockPets"?"active":"")">Kho thú cưng</a>
+                    <a href="@Url.Action("StockAccessory", "Admin")" class="submenu-item @(currentAction=="StockAccessory"?"active":"")">Kho phụ kiện cho pet</a>
+                    <a href="@Url.Action("ImportStock", "Admin")" class="submenu-item @(currentAction=="ImportStock"?"active":"")">Nhập Kho (Excel)</a>
+                    <a href="@Url.Action("StockIncreaseLog", "Admin")" class="submenu-item @(currentAction=="StockIncreaseLog"?"active":"")">Lịch sử nhập kho</a>
+                </div>
+
+                <a class="menu-item @(currentController=="Admin" && currentAction=="Backup" ? "active" : "")"
+                   href="@Url.Action("Backup", "Admin")">
+                    <span class="menu-item-icon"><i class="fa-solid fa-database"></i></span>
+                    <span class="menu-item-text">Quản lý Sao lưu</span>
+                </a>
+
+                <!-- Quản lý Sản phẩm -->
+                @{
+                    bool isSanPhamMenuExpanded = currentAction == "PetList" || currentAction == "AccessoryList";
+                }
+                <div class="menu-item" onclick="Shared.toggleMenu('sanPham')" aria-expanded="@(isSanPhamMenuExpanded?"true":"false")">
+                    <span class="menu-item-icon"><i class="fa-solid fa-paw"></i></span>
+                    <span class="menu-item-text">Quản lý sản phẩm</span>
+                    <span class="menu-item-arrow">▾</span>
+                </div>
+                <div class="submenu @(isSanPhamMenuExpanded ? "expanded" : "")" id="menu-sanPham">
+                    <a href="@Url.Action("PetList","Admin")" class="submenu-item @(currentAction=="PetList"?"active":"")">Danh sách Pet</a>
+                    <a href="@Url.Action("AccessoryList","Admin")" class="submenu-item @(currentAction=="AccessoryList"?"active":"")">Danh sách phụ kiện</a>
+                </div>
+
+                <!-- Quản lý Dịch vụ -->
+                @{
+                    bool isDichVuExpanded = currentAction == "ManageServices" || currentAction == "CreateService";
+                }
+                <div class="menu-item" onclick="Shared.toggleMenu('dichVu')" aria-expanded="@(isDichVuExpanded?"true":"false")">
+                    <span class="menu-item-icon"><i class="fa-solid fa-spa"></i></span>
+                    <span class="menu-item-text">Quản lý dịch vụ</span>
+                    <span class="menu-item-arrow">▾</span>
+                </div>
+                <div class="submenu @(isDichVuExpanded?"expanded":"")" id="menu-dichVu">
+                    <a href="@Url.Action("ManageServices", "Admin")" class="submenu-item @(currentAction=="ManageServices"?"active":"")">Danh sách dịch vụ</a>
+                    <a href="@Url.Action("CreateService", "Admin")" class="submenu-item @(currentAction=="CreateService"?"active":"")">Thêm dịch vụ</a>
+                </div>
+
+                <!-- Quản lý Lịch hẹn -->
+                @{
+                    bool isLichHenExpanded = currentAction == "ListSchedule";
+                }
+                <div class="menu-item" onclick="Shared.toggleMenu('lichHen')" aria-expanded="@(isLichHenExpanded?"true":"false")">
+                    <span class="menu-item-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                    <span class="menu-item-text">Quản lý đơn hàng</span>
+                    <span class="menu-item-arrow">▾</span>
+                </div>
+                <div class="submenu @(isLichHenExpanded?"expanded":"")" id="menu-lichHen">
+                    <a href="@Url.Action("ListSchedule", "Admin")" class="submenu-item @(currentAction=="ListSchedule"?"active":"")">Danh sách lịch hẹn</a>
+                    <a href="@Url.Action("ListCart", "Admin")" class="submenu-item @(currentAction=="ListSchedule"?"active":"")">Danh sách đặt hàng</a>
+                    <a href="@Url.Action("ListBill", "Admin")" class="submenu-item @(currentAction=="ListSchedule"?"active":"")">Danh sách hóa đơn</a>
+                    <a href="@Url.Action("ListBillService", "Admin")" class="submenu-item @(currentAction=="ListSchedule"?"active":"")">Danh sách hóa đơn dịch vụ</a>
+                </div>
+
+                <!-- QUẢN LÝ TÀI KHOẢN -->
+                @{
+                    bool isTaiKhoanExpanded = currentAction == "GetListUser" || currentAction == "Profile";
+                }
+                <div class="menu-section-title">TÀI KHOẢN</div>
+                <div class="menu-item" onclick="Shared.toggleMenu('taiKhoan')" aria-expanded="@(isTaiKhoanExpanded?"true":"false")">
+                    <span class="menu-item-icon"><i class="fa-solid fa-user"></i></span>
+                    <span class="menu-item-text">Quản lý tài khoản</span>
+                    <span class="menu-item-arrow">▾</span>
+                </div>
+                <div class="submenu @(isTaiKhoanExpanded?"expanded":"")" id="menu-taiKhoan">
+                    <a href="@Url.Action("UserList", "Admin")" class="submenu-item @(currentAction=="GetListUser"?"active":"")">Danh sách User</a>
+                    <a href="@Url.Action("Profile", "Admin")" class="submenu-item @(currentAction=="Profile"?"active":"")">Hồ sơ</a>
+                    <a href="@Url.Action("Logout", "Admin")" class="submenu-item text-danger">Đăng xuất</a>
+                </div>
+
+            </nav>
+
+            <div class="sidebar-footer">© 2024 Admin System</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div>
+                    <h1 class="header-title">@ViewBag.Title</h1>
+                    <span class="muted">@ViewBag.Subtitle</span>
+                </div>
+
+                <div class="dropdown header-user">
+                    @{
+                        string userName = Session["UserName"] != null ? Session["UserName"].ToString() : "Admin";
+                        string firstLetter = userName.Length > 0 ? userName.Substring(0, 1).ToUpper() : "A";
+                    }
+                    <div class="user-info" id="userDropdown" data-toggle="dropdown" aria-expanded="false">
+                        <div class="user-avatar">@firstLetter</div>
+                        <div class="user-name d-none d-sm-block">@userName</div>
+                        <i class="fa fa-caret-down muted ml-2"></i>
+                    </div>
+
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                        <a class="dropdown-item" href="@Url.Action("Profile","Admin")"><i class="fa fa-user mr-2"></i> Hồ sơ</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="@Url.Action("Logout","Admin")"><i class="fa fa-sign-out-alt mr-2"></i> Đăng xuất</a>
+                    </div>
+                </div>
+            </header>
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+    <script>
+        window.Shared = {
+            toggleMenu: function (menuId) {
+                var menu = document.getElementById("menu-" + menuId);
+                var parentItem = menu.previousElementSibling;
+                if (!menu || !parentItem) return;
+                var isExpanded = menu.classList.contains("expanded");
+                if (isExpanded) {
+                    menu.classList.remove("expanded");
+                    parentItem.setAttribute("aria-expanded", "false");
+                } else {
+                    menu.classList.add("expanded");
+                    parentItem.setAttribute("aria-expanded", "true");
+                }
+            }
+        };
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.submenu.expanded').forEach(function (submenu) {
+                var parentItem = submenu.previousElementSibling;
+                if (parentItem && parentItem.classList.contains('menu-item')) parentItem.setAttribute("aria-expanded", "true");
+            });
+        });
+    </script>
+
+    @RenderSection("Scripts", false)
+</body>
+</html>

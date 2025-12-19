@@ -1,0 +1,71 @@
+﻿@model IEnumerable<ShopThuCung.Models.Orders>
+
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4 fw-bold text-uppercase"
+        style="letter-spacing:2px; color:#2155CD;">
+        Lịch sử đơn hàng
+    </h2>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-0">
+
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="bg-light text-secondary">
+                    <tr>
+                        <th class="py-3">Địa chỉ</th>
+                        <th class="py-3">Số điện thoại</th>
+                        <th class="py-3">Ngày đặt</th>
+                        <th class="py-3">Tổng tiền</th>
+                        <th class="py-3 text-center">Hành động</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="table-row-2025">
+                            <td>@item.Address</td>
+                            <td>@item.Phone</td>
+                            <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="fw-bold text-primary">
+                                @String.Format("{0:N0}₫", item.TotalAmount)
+                            </td>
+                            <td class="text-center">
+                                <a class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm view-btn-2025"
+                                   href="@Url.Action("OrderDetailHistory", "Users", new { id = item.OrderId })">
+                                    <i class="bi bi-receipt"></i> Xem chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    /* Hiệu ứng hover hiện đại */
+    .table-row-2025:hover {
+        background: #f1f7ff !important;
+        transition: 0.3s;
+    }
+
+    /* Nút hiện đại */
+    .view-btn-2025 {
+        transition: 0.25s;
+    }
+
+        .view-btn-2025:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+</style>

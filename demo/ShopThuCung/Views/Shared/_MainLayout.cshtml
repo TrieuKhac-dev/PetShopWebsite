@@ -1,0 +1,736 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* --- CSS GỐC CỦA BẠN --- */
+        /* --- BODY --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F6F0F0;
+            height: 100vh;
+            padding-top: 100px;
+        }
+
+        html, body {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+            body > div {
+                flex: 1;
+            }
+
+        /* HEADER FIXED */
+        header {
+            background-color: #F6F0F0;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        #logo {
+            width: 50px;
+        }
+
+        li {
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 20px;
+            list-style-type: none;
+            margin: 25px;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+            display: inline-block;
+            position: relative;
+        }
+
+            a:hover {
+                color: #523232;
+            }
+
+            a::after, a::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(to right, #ba8383, #523232);
+                bottom: -5px;
+                left: 0;
+                transform: scaleX(0);
+                transform-origin: right;
+                transition: transform 0.4s ease-out;
+            }
+
+            a::before {
+                top: -5px;
+                transform-origin: left;
+            }
+
+            a:hover::after, a:hover::before {
+                transform: scaleX(1.1);
+            }
+
+        /* FOOTER */
+        footer {
+            background-color: #e7dede;
+            color: #333;
+            padding: 40px 0 20px 0;
+            margin-top: 50px;
+            border-top: 2px solid #c4a8a8;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin: 10px;
+        }
+
+            .footer-section h4 {
+                font-size: 20px;
+                margin-bottom: 15px;
+                color: #523232;
+                position: relative;
+            }
+
+                .footer-section h4::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -5px;
+                    left: 0;
+                    width: 50px;
+                    height: 2px;
+                    background: linear-gradient(to right, #ba8383, #523232);
+                }
+
+            .footer-section ul {
+                list-style: none;
+                padding: 0;
+            }
+
+                .footer-section ul li {
+                    margin-bottom: 10px;
+                }
+
+                    .footer-section ul li a {
+                        color: #333;
+                        text-decoration: none;
+                    }
+
+                        .footer-section ul li a:hover {
+                            color: #ba8383;
+                        }
+
+        .social-icons img {
+            width: 28px;
+            margin-right: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* ===== SETTINGS DROPDOWN ===== */
+        .settings-dropdown {
+            position: relative;
+            margin-left: 15px;
+        }
+
+        /* ICON GEAR */
+        .settings-icon {
+            font-size: 28px;
+            cursor: pointer;
+            color: #374151;
+            transition: transform .35s ease, color .35s ease;
+        }
+
+            .settings-icon:hover {
+                color: #6366f1;
+                transform: rotate(90deg);
+            }
+
+        /* MENU */
+        .settings-menu {
+            position: absolute;
+            top: 48px;
+            right: 0;
+            width: 240px;
+            background: #ffffff;
+            border-radius: 18px;
+            list-style: none;
+            padding: 10px 0;
+            box-shadow: 0 20px 45px rgba(0,0,0,.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px) scale(.96);
+            transition: all .25s ease;
+            z-index: 999;
+        }
+
+            .settings-menu.show {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) scale(1);
+            }
+
+        /* ITEM CHUNG */
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 22px;
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            transition: all .3s ease;
+        }
+
+        .menu-item i {
+            width: 22px;
+            font-size: 16px;
+            transition: transform .3s ease, color .3s ease;
+        }
+
+        /* ===== FAVORITES – HỒNG + PULSE ===== */
+        .menu-item.favorites a:hover {
+            background: linear-gradient(90deg, #ffe4e6, #fff);
+            color: #e11d48;
+        }
+
+            .menu-item.favorites a:hover i {
+                color: #e11d48;
+                transform: scale(1.3);
+            }
+
+        /* ===== BILLS – XANH DƯƠNG + SLIDE ===== */
+        .menu-item.bills a:hover {
+            background: linear-gradient(90deg, #e0f2fe, #fff);
+            color: #0284c7;
+            padding-left: 30px;
+        }
+
+            .menu-item.bills a:hover i {
+                color: #0284c7;
+            }
+
+        /* ===== ORDERS – CAM + BOUNCE ===== */
+        .menu-item.orders a:hover {
+            background: linear-gradient(90deg, #fff7ed, #fff);
+            color: #ea580c;
+        }
+
+            .menu-item.orders a:hover i {
+                color: #ea580c;
+                transform: translateX(6px);
+            }
+
+        /* ===== SERVICES – TÍM + GLOW ===== */
+        .menu-item.services a:hover {
+            background: linear-gradient(90deg, #f5f3ff, #fff);
+            color: #7c3aed;
+        }
+
+            .menu-item.services a:hover i {
+                color: #7c3aed;
+                transform: rotate(-12deg) scale(1.2);
+            }
+
+        /* DIVIDER */
+        .settings-menu .divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 8px 0;
+        }
+
+        /* Global Alert - THÔNG BÁO (Bổ sung cho hiệu ứng fade) */
+        .global-alert-success {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1010;
+            padding: 10px 20px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-out;
+        }
+
+        /* --- CSS BỔ SUNG CHO CHATBOT --- */
+
+        /* CONTAINER CHATBOT */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        /* NÚT BẬT/TẮT CHAT */
+        #chatbot-toggle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #523232; /* Màu chủ đạo của bạn */
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease;
+        }
+
+            #chatbot-toggle-btn:hover {
+                transform: scale(1.05);
+            }
+
+        /* CỬA SỔ CHAT */
+        #chatbot-window {
+            width: 350px;
+            height: 450px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            display: none; /* Ban đầu ẩn */
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #c4a8a8;
+        }
+
+        #chat-header {
+            background-color: #ba8383;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f6f0f0;
+        }
+
+        /* TIN NHẮN CHAT */
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+            line-height: 1.4;
+            white-space: pre-wrap; /* Quan trọng để giữ định dạng xuống dòng từ C# */
+        }
+
+        .bot-message {
+            background-color: #e7dede;
+            color: #333;
+            align-self: flex-start;
+            margin-right: auto;
+        }
+
+        .user-message {
+            background-color: #523232; /* Đổi màu user cho nổi bật */
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        #chat-messages > div {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        /* KHUNG NHẬP */
+        #chat-input-container {
+            padding: 10px;
+            border-top: 1px solid #c4a8a8;
+            display: flex;
+        }
+
+        #user-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            margin-right: 10px;
+            outline: none;
+        }
+
+        #send-btn {
+            background-color: #523232;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+            #send-btn:hover {
+                background-color: #ba8383;
+            }
+    </style>
+</head>
+<body>
+
+    @* THÔNG BÁO *@
+    @{
+        var successMessage = TempData["SuccessMessage"] ?? TempData["LoginSuccessMessage"];
+    }
+
+    @if (successMessage != null)
+    {
+        <div id="globalSuccessAlert" class="global-alert-success">
+            <i class="fa-solid fa-circle-check"></i> @Html.Raw(successMessage)
+        </div>
+    }
+
+    <header class="header-animate">
+        <div class="row">
+            <div class="col-2 d-flex justify-content-center align-items-center">
+                <img src="~/Images/Layout/logo.svg" id="logo" />
+            </div>
+
+            <div class="col-7 d-flex justify-content-center align-items-center">
+                <ul class="d-flex justify-content-between align-content-center">
+                    <li><a href="@Url.Action("Index", "Home")">Trang Chủ</a></li>
+                    <li><a href="@Url.Action("Pets", "Shop")">Thú cưng</a></li>
+                    <li><a href="@Url.Action("Accessories", "Shop")">Phụ kiện</a></li>
+                    <li><a href="@Url.Action("About", "Home")">Về chúng tôi</a></li>
+                    <li><a href="@Url.Action("Service", "Home")">Dịch vụ</a></li>
+                    <li><a href="@Url.Action("Index", "Support")">Trợ giúp</a></li>
+                </ul>
+            </div>
+
+            <div class="col-3 d-flex justify-content-center align-items-center">
+
+                @* ICON USER *@
+                @if (Session["UserId"] == null)
+                {
+                    <a href="@Url.Action("Login", "Account")">
+                        <img src="~/Images/Layout/user.png" style="width:30px;height:30px;margin:20px;" />
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("ProfileUser", "Users")">
+                        <img src="~/Images/Layout/user.png" style="width:30px;height:30px;margin:20px;" />
+                    </a>
+                }
+
+                @* ICON GIỎ HÀNG *@
+                <a href="@Url.Action("Index","Cart")">
+                    <img src="~/Images/Layout/shopping-cart.png" style="width:30px;height:30px;margin:20px;" />
+                </a>
+
+                @* LOGIN / LOGOUT *@
+                @if (Session["UserId"] != null)
+                {
+                    <a href="@Url.Action("Logout", "Account")" style="margin-left:10px;font-weight:bold;">Đăng xuất</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")" style="margin-left:10px;font-weight:bold;">Đăng nhập</a>
+                }
+
+                @* ===================== BÁNH RĂNG (SETTINGS) ===================== *@
+                @if (Session["UserId"] != null)
+                {
+                    <div class="settings-dropdown">
+                        <i class="fa-solid fa-gear settings-icon" id="settingsIcon"></i>
+
+                        <ul class="settings-menu" id="settingsMenu">
+
+                            <li class="menu-item favorites">
+                                <a href="@Url.Action("MyFavorites","Users", new { id = Session["UserId"] })">
+                                    <i class="fa-regular fa-heart"></i>
+                                    <span>Danh sách yêu thích</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item bills">
+                                <a href="@Url.Action("BillHistory","Users", new { id = Session["UserId"] })">
+                                    <i class="fa-regular fa-file-lines"></i>
+                                    <span>Lịch sử Bill</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item orders">
+                                <a href="@Url.Action("OrderHistory","Users", new { id = Session["UserId"] })">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                    <span>Lịch sử đặt hàng</span>
+                                </a>
+                            </li>
+
+                            <li class="divider"></li>
+
+                            <li class="menu-item services">
+                                <a href="@Url.Action("MyServiceBills","Home", new { id = Session["UserId"] })">
+                                    <i class="fa-solid fa-paw"></i>
+                                    <span>Dịch vụ đã sử dụng</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    </header>
+
+    @RenderBody()
+
+    <div class="chatbot-container">
+        <div id="chatbot-window">
+            <div id="chat-header">Trợ Lý ShopPet</div>
+            <div id="chat-messages">
+            </div>
+            <div id="chat-input-container">
+                <input type="text" id="user-input" placeholder="Nhập tin nhắn..." />
+                <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button id="chatbot-toggle-btn"><i class="fa-solid fa-comment-dots"></i></button>
+    </div>
+
+    <footer class="footer-animate">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Về chúng tôi</h4>
+                <p>Shop thú cưng chuyên cung cấp thú cưng và phụ kiện chất lượng.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Liên kết</h4>
+                <ul>
+                    <li><a href="@Url.Action("Index","Home")">Trang chủ</a></li>
+                    <li><a href="@Url.Action("Pets","Shop")">Thú cưng</a></li>
+                    <li><a href="@Url.Action("Accessories","Shop")">Phụ kiện</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Liên hệ</h4>
+                <p>📍 TP.HCM</p>
+                <p>📞 0123 456 789</p>
+                <p>✉️ support@shoppet.vn</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; @DateTime.Now.Year ShopPet.vn
+        </div>
+    </footer>
+
+    <script>
+    // Logic menu Settings (Giữ nguyên)
+    const settingsIcon = document.getElementById("settingsIcon");
+    const settingsMenu = document.getElementById("settingsMenu");
+
+    settingsIcon.addEventListener("click", function (e) {
+        e.stopPropagation();
+        settingsMenu.classList.toggle("show");
+    });
+
+    document.addEventListener("click", function () {
+        settingsMenu.classList.remove("show");
+    });
+
+    // Logic hiển thị thông báo (Giữ nguyên)
+    $(document).ready(function () {
+        var alertDiv = $('#globalSuccessAlert');
+        if (alertDiv.length && $.trim(alertDiv.text()).length > 10) {
+            alertDiv.css({ 'display': 'block' });
+            setTimeout(function () {
+                alertDiv.css({ 'opacity': '1' });
+            }, 10);
+            setTimeout(function () {
+                alertDiv.css({ 'opacity': '0' });
+                setTimeout(function () {
+                    alertDiv.css({ 'display': 'none' });
+                }, 500);
+            }, 5000);
+        }
+    });
+
+
+    // ======================= LOGIC CHATBOT CẬP NHẬT =======================
+    const chatbotToggleBtn = document.getElementById('chatbot-toggle-btn');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const chatMessages = document.getElementById('chat-messages');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+    const chatBotUrl = '@Url.Action("Ask", "ChatBot")';
+
+    // 1. Hàm thêm tin nhắn vào khung chat (Xử lý Markdown, Quick Replies, Link)
+    function appendMessage(sender, message) {
+
+        // Tách message và suggestions (dùng ||| làm delimiter)
+        const parts = message.split('\n\n|||');
+        let processedMessage = parts[0];
+        const suggestions = parts.length > 1 ? parts[1].split('|') : [];
+
+        const messageWrapper = document.createElement('div');
+        messageWrapper.classList.add('message');
+        messageWrapper.classList.add(sender + '-message');
+
+        // --- XỬ LÝ MARKDOWN ---
+
+        // 1. Xử lý Markdown Link: [Text](URL) thành <a href="URL" target="_blank">Text</a>
+        if (sender === 'bot') {
+            processedMessage = processedMessage.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, (match, text, url) => {
+                // Link trong bot message: nổi bật hơn một chút
+                return `<a href="${url}" target="_blank" style="color:#523232; text-decoration:underline; font-weight:bold;">${text}</a>`;
+            });
+        }
+
+        // 2. Xử lý Markdown Bold: **Text** thành <strong>Text</strong>
+        processedMessage = processedMessage.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+        // 3. Xử lý Markdown List (C# dùng `* `): thành dấu bullet đẹp hơn
+        processedMessage = processedMessage.replace(/\n\*\s/g, '<br/> <span style="color:#523232; font-weight:bold;">• </span> ');
+
+        // 4. Xử lý xuống dòng: Thay thế \n thành <br/>
+        processedMessage = processedMessage.replace(/\n/g, '<br/>');
+
+        messageWrapper.innerHTML = processedMessage;
+
+        // --- CHÈN TIN NHẮN VÀO KHUNG CHAT ---
+        // Sử dụng một container bên trong chatMessages để chứa các tin nhắn và gợi ý
+        const container = chatMessages.querySelector('div') || document.createElement('div');
+        if (!chatMessages.contains(container)) {
+            chatMessages.appendChild(container);
+        }
+        container.appendChild(messageWrapper);
+
+        // --- XỬ LÝ QUICK REPLIES (Gợi ý) ---
+        if (suggestions.length > 0 && sender === 'bot') {
+            const suggestionsWrapper = document.createElement('div');
+            suggestionsWrapper.classList.add('suggestions-container');
+
+            // Inline CSS cho Quick Reply
+            suggestionsWrapper.style.cssText = 'display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; margin-left:10px;';
+
+            suggestions.forEach(text => {
+                if (text.trim() === '') return;
+                const button = document.createElement('button');
+                button.textContent = text.trim();
+                button.classList.add('quick-reply-btn');
+
+                // Inline CSS cho Quick Reply Button
+                button.style.cssText = 'background:#ba8383; color:white; border:none; padding:5px 10px; border-radius:15px; cursor:pointer; font-size:12px; transition:background-color 0.2s; outline:none; white-space:nowrap;';
+
+                // Gắn sự kiện click để gửi tin nhắn
+                button.addEventListener('click', function() {
+                    userInput.value = text.trim();
+                    sendMessage();
+                });
+                suggestionsWrapper.appendChild(button);
+            });
+            container.appendChild(suggestionsWrapper);
+        }
+
+        // Cuộn xuống tin nhắn mới nhất
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // 2. Hàm gửi tin nhắn và nhận phản hồi
+    function sendMessage() {
+        const message = userInput.value.trim();
+        if (message === '') return;
+
+        // Hiển thị tin nhắn người dùng
+        appendMessage('user', message);
+        userInput.value = '';
+
+        // Vô hiệu hóa input/send button khi đang chờ phản hồi
+        sendBtn.disabled = true;
+        userInput.disabled = true;
+
+        // Gửi AJAX request
+        $.ajax({
+            url: chatBotUrl,
+            type: 'POST',
+            data: { message: message },
+            success: function (response) {
+                appendMessage('bot', response.response);
+            },
+            error: function () {
+                appendMessage('bot', 'Xin lỗi, tôi gặp lỗi khi xử lý yêu cầu của bạn.');
+            },
+            complete: function() {
+                // Bật lại input/send button
+                sendBtn.disabled = false;
+                userInput.disabled = false;
+                userInput.focus();
+            }
+        });
+    }
+
+    // 3. Sự kiện
+    chatbotToggleBtn.addEventListener('click', function () {
+        const isShown = chatbotWindow.style.display === 'flex';
+        chatbotWindow.style.display = isShown ? 'none' : 'flex';
+        if (!isShown) {
+            userInput.focus();
+            if (chatMessages.innerHTML.trim() === '') {
+                 // Gửi tin nhắn chào mừng kèm gợi ý
+                 const initialMsg = "Chào bạn! Tôi là trợ lý ShopPet. Bạn muốn tìm hiểu về thú cưng, phụ kiện, hay danh mục nào?\n\n|||Danh mục Pet|Danh mục Phụ kiện|Hỏi về giá";
+                 appendMessage('bot', initialMsg);
+            }
+        }
+    });
+
+    sendBtn.addEventListener('click', sendMessage);
+
+    userInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+            e.preventDefault();
+        }
+    });
+
+    </script>
+</body>
+</html>

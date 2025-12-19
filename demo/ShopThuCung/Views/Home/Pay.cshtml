@@ -1,0 +1,268 @@
+﻿@model ShopThuCung.Models.ServiceBill
+@{
+    ViewBag.Title = "Thanh toán dịch vụ";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    :root {
+        --primary: #A47148;        /* Nâu da */
+        --secondary: #4CAF50;
+        --bg-gradient: linear-gradient(135deg, #F6EFE9, #EFE2D6);
+        --card: #ffffff;
+        --text: #3F2E1E;
+        --muted: #8B6F54;
+        --border: #E3D3C3;
+    }
+
+    body {
+        background: var(--bg-gradient);
+    }
+
+    .pay-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 15px;
+    }
+
+    .pay-card {
+        background: var(--card);
+        border-radius: 18px;
+        box-shadow: 0 25px 45px rgba(63,46,30,.15);
+        padding: 30px;
+    }
+
+    .pay-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+    }
+
+    .pay-header i {
+        font-size: 38px;
+        color: var(--primary);
+    }
+
+    .pay-header h2 {
+        margin: 0;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    /* ===== BILL INFO ===== */
+    .bill-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .info-item {
+        background: #FBF7F3;
+        padding: 15px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+    }
+
+    .info-item span {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 4px;
+    }
+
+    .info-item strong {
+        font-size: 15px;
+        color: var(--text);
+    }
+
+    /* ===== AMOUNT ===== */
+    .amount-box {
+        background: linear-gradient(135deg, #A47148, #C89B6A);
+        color: #fff;
+        padding: 20px;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        letter-spacing: .5px;
+    }
+
+    /* ===== QR ===== */
+    .qr-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        align-items: center;
+    }
+
+    .qr-box {
+        text-align: center;
+        padding: 22px;
+        border-radius: 18px;
+        background: #fff;
+        border: 2px dashed var(--border);
+    }
+
+    .qr-box img {
+        max-width: 260px;
+        margin-bottom: 10px;
+    }
+
+    .qr-note {
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    /* ===== TRANSFER INFO ===== */
+    .transfer-info {
+        background: #FBF7F3;
+        border-radius: 18px;
+        padding: 22px;
+        border: 1px solid var(--border);
+    }
+
+    .transfer-info h4 {
+        margin-bottom: 15px;
+        color: var(--text);
+        font-weight: 700;
+    }
+
+    .transfer-info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .transfer-info li {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    .transfer-info b {
+        color: var(--text);
+    }
+
+    /* ===== CONFIRM ===== */
+    .confirm-box {
+        margin-top: 35px;
+        text-align: center;
+    }
+
+    .btn-confirm {
+        background: linear-gradient(135deg, #A47148, #C89B6A);
+        border: none;
+        padding: 15px 36px;
+        font-size: 16px;
+        border-radius: 999px;
+        color: #fff;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .btn-confirm i {
+        margin-right: 6px;
+    }
+
+    .btn-confirm:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(164,113,72,.45);
+    }
+
+    .warning {
+        margin-top: 15px;
+        font-size: 13px;
+        color: #9A6B2F;
+    }
+
+    @@media(max-width: 768px) {
+        .bill-info,
+        .qr-section {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="pay-container">
+    <div class="pay-card">
+
+        <!-- HEADER -->
+        <div class="pay-header">
+            <i class="fa-solid fa-qrcode"></i>
+            <h2>Thanh toán dịch vụ</h2>
+        </div>
+
+        <!-- BILL INFO -->
+        <div class="bill-info">
+            <div class="info-item">
+                <span>Dịch vụ</span>
+                <strong>@Model.Booking.Service.ServiceName</strong>
+            </div>
+            <div class="info-item">
+                <span>Mã hóa đơn</span>
+                <strong>#BILL_@Model.ServiceBillId</strong>
+            </div>
+            <div class="info-item">
+                <span>Ngày đặt</span>
+                <strong>@Model.Booking.BookingDate.ToString("dd/MM/yyyy")</strong>
+            </div>
+            <div class="info-item">
+                <span>Trạng thái</span>
+                <strong style="color:#D97706">@Model.Status</strong>
+            </div>
+        </div>
+
+        <!-- AMOUNT -->
+        <div class="amount-box">
+            @Model.Amount.ToString("N0") VNĐ
+        </div>
+
+        <!-- QR -->
+        <div class="qr-section">
+            <div class="qr-box">
+                <img src="@ViewBag.QrUrl" alt="VietQR" />
+                <div class="qr-note">
+                    Quét mã VietQR để thanh toán nhanh
+                </div>
+            </div>
+
+            <div class="transfer-info">
+                <h4><i class="fa-solid fa-building-columns"></i> Thông tin chuyển khoản</h4>
+                <ul>
+                    <li>Ngân hàng: <b>Vietcombank</b></li>
+                    <li>Số tài khoản: <b>1040602759</b></li>
+                    <li>Chủ tài khoản: <b>SHOP THÚ CƯNG</b></li>
+                    <li>Số tiền: <b>@Model.Amount.ToString("N0") VNĐ</b></li>
+                    <li>Nội dung: <b>BILL_@Model.ServiceBillId</b></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CONFIRM -->
+        <div class="confirm-box">
+            @using (Html.BeginForm("ConfirmPay", "Home", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ServiceBillId" value="@Model.ServiceBillId" />
+                <input type="hidden" name="paymentMethod" value="BANK" />
+
+                <button class="btn-confirm">
+                    <i class="fa-solid fa-check"></i> Tôi đã chuyển khoản
+                </button>
+            }
+
+            <div class="warning">
+                ⚠ Vui lòng nhấn xác nhận sau khi đã chuyển khoản thành công
+            </div>
+        </div>
+
+    </div>
+</div>

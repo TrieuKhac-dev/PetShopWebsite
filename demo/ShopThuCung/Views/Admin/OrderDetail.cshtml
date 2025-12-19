@@ -1,0 +1,52 @@
+﻿@model ShopThuCung.Models.Orders
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Chi tiết đơn hàng #@Model.OrderId</h2>
+<p><strong>Khách hàng:</strong> @Model.Users.UserName</p>
+<p><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+
+<h4>Danh sách sản phẩm</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Loại</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderDetail)
+        {
+            <tr>
+                <td>
+                    @(item.Pet != null
+                ? item.Pet.PetName
+                : item.Accessory != null
+                    ? item.Accessory.AccessoryName
+                    : "Không xác định")
+                </td>
+
+                <td>
+                    @(item.Pet != null
+                ? "Pet"
+                : item.Accessory != null
+                    ? "Accessory"
+                    : "N/A")
+                </td>
+
+                <td>@item.Price.ToString("N0") VNĐ</td>
+                <td>@item.Quantity</td>
+                <td>@(item.Price * item.Quantity) VNĐ</td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<p><strong>Tổng đơn:</strong> @Model.TotalAmount.ToString("N0") VNĐ</p>
+
+<a href="@Url.Action("OrderList","Admin")" class="btn btn-secondary">← Quay lại danh sách</a>

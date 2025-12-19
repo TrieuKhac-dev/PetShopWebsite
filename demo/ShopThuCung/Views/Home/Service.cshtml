@@ -1,0 +1,234 @@
+﻿@model IEnumerable<ShopThuCung.Models.PetService>
+@{
+    ViewBag.Title = "Dịch vụ toàn diện cho thú cưng";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container my-5">
+
+    <div class="hero-section text-center mb-5 p-5">
+        <h1 class="display-4 fw-bolder mb-3 text-shadow">
+            <i class="fa-solid fa-spa fa-beat-fade me-3"></i> @ViewBag.Title
+        </h1>
+        <p class="lead mb-4 mx-auto intro-text">
+            Chúng tôi hiểu rằng thú cưng không chỉ là người bạn, mà là thành viên gia đình. Với cam kết chất lượng và sự yêu thương tận tâm, chúng tôi mang đến các dịch vụ chăm sóc toàn diện, đảm bảo người bạn bốn chân của bạn luôn khỏe mạnh và hạnh phúc.
+        </p>
+        <div class="badge-custom">
+            <i class="fa-solid fa-shield-halved me-2"></i> Chất lượng hàng đầu - Yêu thương vô bờ
+        </div>
+    </div>
+
+    <hr class="section-divider my-5">
+
+    <h2 class="page-title text-center mb-5">
+        <i class="fa-solid fa-list-check me-2"></i> Khám phá các gói dịch vụ
+    </h2>
+
+    <div class="row g-5">
+        @foreach (var item in Model.Select((value, i) => new { value, i }))
+        {
+            // Tạm thời gán hình ảnh và mô tả cố định cho mỗi dịch vụ
+            string imageUrl = "";
+            string description = "";
+            string iconClass = "";
+
+            if (item.i % 3 == 0) // Dịch vụ 1, 4, 7...
+            {
+                imageUrl = "service_grooming.jpg"; // Giả định có ảnh trong Images/Services/
+                description = "Chăm sóc lông, da, cắt tỉa móng và vệ sinh tai chuyên sâu. Đảm bảo vẻ ngoài sạch sẽ và thơm tho cho người bạn nhỏ của bạn.";
+                iconClass = "fa-scissors";
+            }
+            else if (item.i % 3 == 1) // Dịch vụ 2, 5, 8...
+            {
+                imageUrl = "service_healthcare.jpg";
+                description = "Kiểm tra sức khỏe tổng quát, tiêm phòng định kỳ và tư vấn dinh dưỡng. Giúp thú cưng của bạn luôn trong trạng thái tốt nhất.";
+                iconClass = "fa-stethoscope";
+            }
+            else // Dịch vụ 3, 6, 9...
+            {
+                imageUrl = "service_boarding.jpg";
+                description = "Dịch vụ lưu trú an toàn, tiện nghi khi bạn vắng nhà. Không gian sạch sẽ, vui chơi thoải mái cùng sự giám sát 24/7.";
+                iconClass = "fa-home";
+            }
+
+            <div class="col-lg-6">
+                <div class="service-card-modern h-100 shadow-lg" data-aos="fade-up" data-aos-delay="@(item.i * 100)">
+                    <div class="row g-0">
+                        <div class="col-md-5">
+                            <div class="card-img-wrapper" style="background-image: url('@Url.Content("~/Images/Services/" + imageUrl)')">
+                            </div>
+                        </div>
+                        <div class="col-md-7 d-flex flex-column p-4">
+                            <h4 class="service-title fw-bold mb-2">
+                                <i class="fa-solid @iconClass me-2 service-icon"></i> @item.value.ServiceName
+                            </h4>
+
+                            <p class="text-muted small mb-3">
+                                <i class="fa-solid fa-clock me-1"></i> Thời gian: **@item.value.DurationMinutes phút**
+                            </p>
+
+                            <p class="service-description mb-3">
+                                @description
+                            </p>
+
+                            <div class="mt-auto">
+                                <p class="service-price-tag mb-3">
+                                    <i class="fa-solid fa-money-bill-wave me-1"></i> Giá: <span class="fs-4 fw-bolder">@item.value.Price.ToString("N0") đ</span>
+                                </p>
+                                <a href="@Url.Action("Book")" class="btn btn-gradient btn-modern w-100">
+                                    <i class="fa-solid fa-calendar-check me-2"></i> Đặt lịch ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* === VARIABLES & BASE STYLES (Đã thêm màu nền màu da) === */
+    :root {
+        --primary: #6366f1; /* Indigo */
+        --primary-light: #818cf8;
+        --secondary: #22c55e;
+        --cream-bg: #fdfae7; /* Màu da (kem nhạt) */
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --text-secondary: #475569;
+        --border: #e2e8f0; /* Thêm border nhẹ cho card */
+    }
+
+    body {
+        background: var(--cream-bg); /* Áp dụng màu da */
+        color: var(--text);
+    }
+
+    .container {
+        /* Đảm bảo container nổi bật trên nền */
+        background-color: transparent;
+    }
+
+    .page-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        color: var(--text);
+    }
+
+    .btn-modern {
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 700;
+        border: none;
+        transition: all .3s ease;
+        text-transform: uppercase;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: white;
+    }
+
+        .btn-gradient:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(99, 102, 241, 0.4);
+        }
+
+    /* --- HERO SECTION --- */
+    .hero-section {
+        background: linear-gradient(145deg, var(--primary), #4f46e5);
+        color: white;
+        border-radius: 25px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .intro-text {
+        max-width: 800px;
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .badge-custom {
+        display: inline-block;
+        background-color: var(--secondary);
+        padding: 8px 15px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 10px rgba(34, 197, 94, 0.4);
+    }
+
+    .section-divider {
+        border-top: 5px dashed var(--primary-light);
+        opacity: 0.3;
+    }
+
+    /* --- SERVICE CARD MODERN (UNIQUE LAYOUT) --- */
+    .service-card-modern {
+        background: var(--card);
+        border-radius: 15px;
+        overflow: hidden;
+        /* Sử dụng border mới để tách biệt khỏi nền kem */
+        border: 1px solid var(--border);
+        transition: all .4s ease;
+    }
+
+        .service-card-modern:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,0,0,.15);
+            border-color: var(--primary-light);
+        }
+
+    .card-img-wrapper {
+        height: 100%;
+        min-height: 200px;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.5s ease;
+    }
+
+    .service-card-modern:hover .card-img-wrapper {
+        transform: scale(1.05);
+    }
+
+    .service-title {
+        color: var(--primary);
+    }
+
+    .service-icon {
+        color: var(--primary-light);
+    }
+
+    .service-description {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+    }
+
+    .service-price-tag {
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+        .service-price-tag span {
+            color: var(--text);
+        }
+
+    /* Responsive adjustment for small screens */
+    @@media (max-width: 767.98px) {
+        .service-card-modern .row > div:first-child {
+            height: 200px;
+        }
+
+        .card-img-wrapper {
+            height: 100%;
+        }
+    }
+</style>

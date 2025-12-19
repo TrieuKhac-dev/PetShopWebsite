@@ -1,0 +1,759 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{9D6AC913-EBFB-4E30-8F7F-697F5EBD094B}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ShopThuCung</RootNamespace>
+    <AssemblyName>ShopThuCung</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44373</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.9.0.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.9.0\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Enums.NET, Version=4.0.0.0, Culture=neutral, PublicKeyToken=7ea1c1650d506225, processorArchitecture=MSIL">
+      <HintPath>..\packages\Enums.NET.4.0.0\lib\net45\Enums.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=8.4.0.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.8.4.0\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=8.4.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.8.4.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.3.3.11, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.3.3\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Identity, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Identity.1.0.3\lib\netstandard2.0\Identity.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Numerics, Version=4.15.0.0, Culture=neutral, PublicKeyToken=cd8b63ad3d691a37, processorArchitecture=MSIL">
+      <HintPath>..\packages\MathNet.Numerics.Signed.4.15.0\lib\net461\MathNet.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.4\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.9.0.9\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.Configuration, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.3.1.32\lib\netstandard2.0\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.3.1.32\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Binder.3.1.32\lib\netstandard2.0\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.3.1.32\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Http, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Http.3.1.32\lib\netstandard2.0\Microsoft.Extensions.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.3.1.32\lib\netstandard2.0\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.3, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.3\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.3.1.32\lib\netstandard2.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=3.1.32.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.3.1.32\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=5.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.5.4.0\lib\net461\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=5.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.5.4.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.3\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.3\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.3\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.3\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.4.2.3\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.6.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.6.0\lib\net472\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.6.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.6.0\lib\net472\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.6.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.6.0\lib\net472\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.6.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.6.0\lib\net472\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenAI, Version=2.7.0.0, Culture=neutral, PublicKeyToken=b4187f3e65366280, processorArchitecture=MSIL">
+      <HintPath>..\packages\OpenAI.2.7.0\lib\netstandard2.0\OpenAI.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PayOS, Version=2.0.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\payOS.2.0.1\lib\netstandard2.0\PayOS.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="QRCoder, Version=1.7.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <HintPath>..\packages\QRCoder.1.7.0\lib\net40\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=112.1.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.112.1.0\lib\net471\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.Fonts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.Fonts.1.0.0\lib\netstandard2.0\SixLabors.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.ImageSharp, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.ImageSharp.2.1.3\lib\net472\SixLabors.ImageSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="SkiaSharp, Version=3.119.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
+      <HintPath>..\packages\SkiaSharp.3.119.1\lib\net462\SkiaSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ClientModel, Version=1.8.1.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ClientModel.1.8.1\lib\netstandard2.0\System.ClientModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory.Data, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.Data.8.0.1\lib\net462\System.Memory.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http, Version=4.1.1.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.4.3.4\lib\net46\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Net.ServerSentEvents, Version=9.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.ServerSentEvents.9.0.9\lib\net462\System.Net.ServerSentEvents.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.0\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.0\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.8.0.2\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.CodePages, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encoding.CodePages.5.0.0\lib\net461\System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.6, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.6\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Images\Allproduct\Cho_Akita.jpg" />
+    <Content Include="Images\Allproduct\Cho_Alaska.jpg" />
+    <Content Include="Images\Allproduct\Cho_Beagle.jpg" />
+    <Content Include="Images\Allproduct\Cho_BecgieDuc.jpg" />
+    <Content Include="Images\Allproduct\Cho_Bichon.jpg" />
+    <Content Include="Images\Allproduct\Cho_BorderCollie.jpg" />
+    <Content Include="Images\Allproduct\Cho_BullPhap.jpg" />
+    <Content Include="Images\Allproduct\Cho_BuomPapilon.jpg" />
+    <Content Include="Images\Allproduct\Cho_Chihuahua.jpg" />
+    <Content Include="Images\Allproduct\Cho_ChowChow.jpg" />
+    <Content Include="Images\Allproduct\Cho_Corgi.jpg" />
+    <Content Include="Images\Allproduct\Cho_Doberman.jpg" />
+    <Content Include="Images\Allproduct\Cho_Dom.jpg" />
+    <Content Include="Images\Allproduct\Cho_Golden.jpg" />
+    <Content Include="Images\Allproduct\Cho_Hmong.jpg" />
+    <Content Include="Images\Allproduct\Cho_Husky.jpg" />
+    <Content Include="Images\Allproduct\Cho_Labrador.jpg" />
+    <Content Include="Images\Allproduct\Cho_LapXuong.jpg" />
+    <Content Include="Images\Allproduct\Cho_Maltese.jpg" />
+    <Content Include="Images\Allproduct\Cho_PhocSoc.jpg" />
+    <Content Include="Images\Allproduct\Cho_PitBull.jpg" />
+    <Content Include="Images\Allproduct\Cho_Poodle.jpg" />
+    <Content Include="Images\Allproduct\Cho_PugMatXe.jpg" />
+    <Content Include="Images\Allproduct\Cho_Rottweiler.jpg" />
+    <Content Include="Images\Allproduct\Cho_Samoyed.jpg" />
+    <Content Include="Images\Allproduct\Cho_Shiba.jpg" />
+    <Content Include="Images\Allproduct\Cho_Shihtzu.jpg" />
+    <Content Include="Images\Allproduct\Meo_Anh_Long_Dai.jpg" />
+    <Content Include="Images\Allproduct\Meo_Anh_Long_Dai_Nau.jpg" />
+    <Content Include="Images\Allproduct\Meo_Anh_Long_Ngan_Cinamon.jpg" />
+    <Content Include="Images\Allproduct\Meo_Anh_Long_Ngan_Golden.jpg" />
+    <Content Include="Images\Allproduct\Meo_Anh_Long_Ngan_LiLac.jpg" />
+    <Content Include="Images\Allproduct\Meo_Ba_Tu.jpg" />
+    <Content Include="Images\Allproduct\Meo_Bengal.jpg" />
+    <Content Include="Images\Allproduct\Meo_Birman.jpg" />
+    <Content Include="Images\Allproduct\Meo_Himalaya_Silver.jpg" />
+    <Content Include="Images\Allproduct\Meo_KhaoManee.jpg" />
+    <Content Include="Images\Allproduct\Meo_Khong_Long.jpg" />
+    <Content Include="Images\Allproduct\Meo_Mainecoon_Cream.jpg" />
+    <Content Include="Images\Allproduct\Meo_Mainecoon_Silver.jpg" />
+    <Content Include="Images\Allproduct\Meo_Munchkin.jpg" />
+    <Content Include="Images\Allproduct\Meo_My_Long_Ngan_Lilac.jpg" />
+    <Content Include="Images\Allproduct\Meo_Ragdoll.jpg" />
+    <Content Include="Images\Allproduct\Meo_RungNaUy.jpg" />
+    <Content Include="Images\Allproduct\Meo_RussianBLue.jpg" />
+    <Content Include="Images\Allproduct\Meo_Siberian.jpg" />
+    <Content Include="Images\Allproduct\Meo_Somali.jpg" />
+    <Content Include="Images\Allproduct\Meo_SottishFold.jpg" />
+    <Content Include="Images\Allproduct\Meo_TurkishAnngora.jpg" />
+    <Content Include="Images\Allproduct\Meo_Tuxedo.jpg" />
+    <Content Include="Images\Banner\menubaner.jpg" />
+    <Content Include="Images\Cat\Meo_Anh_Long_Dai.jpg" />
+    <Content Include="Images\Cat\Meo_Anh_Long_Dai_Nau.jpg" />
+    <Content Include="Images\Cat\Meo_Anh_Long_Ngan_Cinamon.jpg" />
+    <Content Include="Images\Cat\Meo_Anh_Long_Ngan_Golden.jpg" />
+    <Content Include="Images\Cat\Meo_Anh_Long_Ngan_LiLac.jpg" />
+    <Content Include="Images\Cat\Meo_Ba_Tu.jpg" />
+    <Content Include="Images\Cat\Meo_Bengal.jpg" />
+    <Content Include="Images\Cat\Meo_Birman.jpg" />
+    <Content Include="Images\Cat\Meo_Himalaya_Silver.jpg" />
+    <Content Include="Images\Cat\Meo_KhaoManee.jpg" />
+    <Content Include="Images\Cat\Meo_Khong_Long.jpg" />
+    <Content Include="Images\Cat\Meo_Mainecoon_Cream.jpg" />
+    <Content Include="Images\Cat\Meo_Mainecoon_Silver.jpg" />
+    <Content Include="Images\Cat\Meo_Munchkin.jpg" />
+    <Content Include="Images\Cat\Meo_My_Long_Ngan_Lilac.jpg" />
+    <Content Include="Images\Cat\Meo_Ragdoll.jpg" />
+    <Content Include="Images\Cat\Meo_RungNaUy.jpg" />
+    <Content Include="Images\Cat\Meo_RussianBLue.jpg" />
+    <Content Include="Images\Cat\Meo_Siberian.jpg" />
+    <Content Include="Images\Cat\Meo_Somali.jpg" />
+    <Content Include="Images\Cat\Meo_SottishFold.jpg" />
+    <Content Include="Images\Cat\Meo_TurkishAnngora.jpg" />
+    <Content Include="Images\Cat\Meo_Tuxedo.jpg" />
+    <Content Include="Images\demo\qr.jpg" />
+    <Content Include="Images\Dog\Cho_Akita.jpg" />
+    <Content Include="Images\Dog\Cho_Alaska.jpg" />
+    <Content Include="Images\Dog\Cho_Beagle.jpg" />
+    <Content Include="Images\Dog\Cho_BecgieDuc.jpg" />
+    <Content Include="Images\Dog\Cho_Bichon.jpg" />
+    <Content Include="Images\Dog\Cho_BorderCollie.jpg" />
+    <Content Include="Images\Dog\Cho_BullPhap.jpg" />
+    <Content Include="Images\Dog\Cho_BuomPapilon.jpg" />
+    <Content Include="Images\Dog\Cho_Chihuahua.jpg" />
+    <Content Include="Images\Dog\Cho_ChowChow.jpg" />
+    <Content Include="Images\Dog\Cho_Corgi.jpg" />
+    <Content Include="Images\Dog\Cho_Doberman.jpg" />
+    <Content Include="Images\Dog\Cho_Dom.jpg" />
+    <Content Include="Images\Dog\Cho_Golden.jpg" />
+    <Content Include="Images\Dog\Cho_Hmong.jpg" />
+    <Content Include="Images\Dog\Cho_Husky.jpg" />
+    <Content Include="Images\Dog\Cho_Labrador.jpg" />
+    <Content Include="Images\Dog\Cho_LapXuong.jpg" />
+    <Content Include="Images\Dog\Cho_Maltese.jpg" />
+    <Content Include="Images\Dog\Cho_PhocSoc.jpg" />
+    <Content Include="Images\Dog\Cho_PitBull.jpg" />
+    <Content Include="Images\Dog\Cho_Poodle.jpg" />
+    <Content Include="Images\Dog\Cho_PugMatXe.jpg" />
+    <Content Include="Images\Dog\Cho_Rottweiler.jpg" />
+    <Content Include="Images\Dog\Cho_Samoyed.jpg" />
+    <Content Include="Images\Dog\Cho_Shiba.jpg" />
+    <Content Include="Images\Dog\Cho_Shihtzu.jpg" />
+    <Content Include="Images\Allproduct\Ao-2-day-mong-cho-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Ao-4-chan-ngoi-sao.jpg" />
+    <Content Include="Images\Allproduct\Ao-coc-tay-tho-carrot.jpg" />
+    <Content Include="Images\Allproduct\Ao-con-vit-thoi-trang-cho-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Ban--cao-tron.jpg" />
+    <Content Include="Images\Allproduct\Banh-hotdog-cao-su.jpg" />
+    <Content Include="Images\Allproduct\Banh-thuong-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Bat-an.jpg" />
+    <Content Include="Images\Allproduct\Bot-nho-long-tai-cho-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Ca-day-bo.jpg" />
+    <Content Include="Images\Allproduct\Ca-long-vu.jpg" />
+    <Content Include="Images\Allproduct\Chuong-cho-sat-son-tinh-dien.jpg" />
+    <Content Include="Images\Allproduct\Chuong-tang-bang-sat-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Chuot-duoi-bi.jpg" />
+    <Content Include="Images\Allproduct\day-dat-vong-co-police.jpg" />
+    <Content Include="Images\Allproduct\Day-yem-danh-cho-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\dem-cho-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Dia-bay-huong-luyen-cho-cho.jpg" />
+    <Content Include="Images\Allproduct\Do-choi-con-chuot-lo-xo.jpg" />
+    <Content Include="Images\Allproduct\Gel-dinh-duong-Bioline-cho-cho.jpg" />
+    <Content Include="Images\Allproduct\Gel-tieu-bui-long-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Gel-tieu-long-Bioline-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Giai-doc-gan-VB-Livo-Plus.jpg" />
+    <Content Include="Images\Allproduct\Gio-xach-hang-khong.jpg" />
+    <Content Include="Images\Allproduct\Hat-Cat-Line-Cho-Meo.jpg" />
+    <Content Include="Images\Allproduct\Hat-Pedigree-Puppy-vi-ga-va-trung-400g-cho-cho.jpg" />
+    <Content Include="Images\Allproduct\khuc-xuong-nhua-cao-su-deo.jpg" />
+    <Content Include="Images\Allproduct\Nha-go-nhieu-tang-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\ro-mom-da.jpg" />
+    <Content Include="Images\Allproduct\Tham-chui-chan-cho-meo.jpg" />
+    <Content Include="Images\Allproduct\Thuc-an-cho-cho-Ganador-Adult-Salmon-amp-Rice.jpg" />
+    <Content Include="Images\Allproduct\Thuc-an-cho-meo-Cat%27s-Eye.jpg" />
+    <Content Include="Images\Allproduct\Thuc-an-hat-cho-meo-Nabirang-5kg.jpg" />
+    <Content Include="Images\Allproduct\Thuc-an-hat-Dog-On-Red-Protein-33.jpg" />
+    <Content Include="Images\Allproduct\Thuc-an-hat-Hello-Cat-Tuna.png" />
+    <Content Include="Images\Allproduct\Thuc-an-hat-Me-O-Mother-Baby-Cat.jpg" />
+    <Content Include="Images\Allproduct\Thuc-an-hat-Tony-Cat-1.5kg.jpg" />
+    <Content Include="Images\Allproduct\Thuoc-so-giun-cho-cho-Drontal.png" />
+    <Content Include="Images\Allproduct\Tru-cao-mong-cho-meo-hop-vuong.jpg" />
+    <Content Include="Images\Allproduct\Tui-kinh.jpg" />
+    <Content Include="Images\Allproduct\Vien-bo-sung-canxi-Calcium-Phosphorus.jpg" />
+    <Content Include="Images\Allproduct\vong-co-chuong-ngoc-trai.jpg" />
+    <Content Include="Images\Allproduct\vong-co-da.jpg" />
+    <Content Include="Images\Allproduct\vong-co-mat-meo.jpg" />
+    <Content Include="Images\Allproduct\Xit-ve-ran-Fay-Power.jpg" />
+    <Content Include="Images\Home\Bull.png" />
+    <Content Include="Images\Home\Tuxedo.png" />
+    <Content Include="Images\Home\Golden.png" />
+    <Content Include="Images\Layout\logo.svg" />
+    <Content Include="Images\Layout\shopping-cart.png" />
+    <Content Include="Images\Layout\user.png" />
+    <Content Include="Images\Login\background.mp4" />
+    <Content Include="Images\Pets\Cho_Akita.jpg" />
+    <Content Include="Images\Pets\Cho_Alaska.jpg" />
+    <Content Include="Images\Pets\Cho_Beagle.jpg" />
+    <Content Include="Images\Pets\Cho_BecgieDuc.jpg" />
+    <Content Include="Images\Pets\Cho_Bichon.jpg" />
+    <Content Include="Images\Pets\Cho_BorderCollie.jpg" />
+    <Content Include="Images\Pets\Cho_BullPhap.jpg" />
+    <Content Include="Images\Pets\Cho_BuomPapilon.jpg" />
+    <Content Include="Images\Pets\Cho_Chihuahua.jpg" />
+    <Content Include="Images\Pets\Cho_ChowChow.jpg" />
+    <Content Include="Images\Pets\Cho_Corgi.jpg" />
+    <Content Include="Images\Pets\Cho_Doberman.jpg" />
+    <Content Include="Images\Pets\Cho_Dom.jpg" />
+    <Content Include="Images\Pets\Cho_Golden.jpg" />
+    <Content Include="Images\Pets\Cho_Hmong.jpg" />
+    <Content Include="Images\Pets\Cho_Husky.jpg" />
+    <Content Include="Images\Pets\Cho_Labrador.jpg" />
+    <Content Include="Images\Pets\Cho_LapXuong.jpg" />
+    <Content Include="Images\Pets\Cho_Maltese.jpg" />
+    <Content Include="Images\Pets\Cho_PhocSoc.jpg" />
+    <Content Include="Images\Pets\Cho_PitBull.jpg" />
+    <Content Include="Images\Pets\Cho_Poodle.jpg" />
+    <Content Include="Images\Pets\Cho_PugMatXe.jpg" />
+    <Content Include="Images\Pets\Cho_Rottweiler.jpg" />
+    <Content Include="Images\Pets\Cho_Samoyed.jpg" />
+    <Content Include="Images\Pets\Cho_Shiba.jpg" />
+    <Content Include="Images\Pets\Cho_Shihtzu.jpg" />
+    <Content Include="Images\Pets\Meo_Anh_Long_Dai.jpg" />
+    <Content Include="Images\Pets\Meo_Anh_Long_Dai_Nau.jpg" />
+    <Content Include="Images\Pets\Meo_Anh_Long_Ngan_Cinamon.jpg" />
+    <Content Include="Images\Pets\Meo_Anh_Long_Ngan_Golden.jpg" />
+    <Content Include="Images\Pets\Meo_Anh_Long_Ngan_LiLac.jpg" />
+    <Content Include="Images\Pets\Meo_Ba_Tu.jpg" />
+    <Content Include="Images\Pets\Meo_Bengal.jpg" />
+    <Content Include="Images\Pets\Meo_Birman.jpg" />
+    <Content Include="Images\Pets\Meo_Himalaya_Silver.jpg" />
+    <Content Include="Images\Pets\Meo_KhaoManee.jpg" />
+    <Content Include="Images\Pets\Meo_Khong_Long.jpg" />
+    <Content Include="Images\Pets\Meo_Mainecoon_Cream.jpg" />
+    <Content Include="Images\Pets\Meo_Mainecoon_Silver.jpg" />
+    <Content Include="Images\Pets\Meo_Munchkin.jpg" />
+    <Content Include="Images\Pets\Meo_My_Long_Ngan_Lilac.jpg" />
+    <Content Include="Images\Pets\Meo_Ragdoll.jpg" />
+    <Content Include="Images\Pets\Meo_RungNaUy.jpg" />
+    <Content Include="Images\Pets\Meo_RussianBLue.jpg" />
+    <Content Include="Images\Pets\Meo_Siberian.jpg" />
+    <Content Include="Images\Pets\Meo_Somali.jpg" />
+    <Content Include="Images\Pets\Meo_SottishFold.jpg" />
+    <Content Include="Images\Pets\Meo_TurkishAnngora.jpg" />
+    <Content Include="Images\Pets\Meo_Tuxedo.jpg" />
+    <Content Include="Images\Register\registerbackground.mp4" />
+    <Content Include="Images\Service\cattialongthucung.jpg" />
+    <Content Include="Images\Service\huanluyenthucung.jpg" />
+    <Content Include="Images\Service\tamthucung.jpg" />
+    <Content Include="Images\Service\thamkhamthucung.jpg" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\CartController.cs" />
+    <Compile Include="Controllers\ChatBotController.cs" />
+    <Compile Include="Controllers\ExportOrderToPDFController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\PayOSController.cs" />
+    <Compile Include="Controllers\ServiceController.cs" />
+    <Compile Include="Controllers\ShopController.cs" />
+    <Compile Include="Controllers\SupportController.cs" />
+    <Compile Include="Controllers\UsersController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Accessory.cs" />
+    <Compile Include="Models\AccessoryImage.cs" />
+    <Compile Include="Models\BackupFile.cs" />
+    <Compile Include="Models\Bill.cs" />
+    <Compile Include="Models\DanhMucAccessory.cs" />
+    <Compile Include="Models\DanhMucPet.cs" />
+    <Compile Include="Models\EmailOtpModel.cs" />
+    <Compile Include="Models\Favorite.cs" />
+    <Compile Include="Models\OrderDetail.cs" />
+    <Compile Include="Models\Orders.cs" />
+    <Compile Include="Models\Pets.cs" />
+    <Compile Include="Models\PetAccessoryMapping.cs" />
+    <Compile Include="Models\PetImage.cs" />
+    <Compile Include="Models\PetService.cs" />
+    <Compile Include="Models\PetServiceBooking.cs" />
+    <Compile Include="Models\PetStock.cs" />
+    <Compile Include="Models\Review.cs" />
+    <Compile Include="Models\ServiceBill.cs" />
+    <Compile Include="Models\ServiceStaff.cs" />
+    <Compile Include="Models\ShopThuCungDBEnti.cs" />
+    <Compile Include="Models\StockIncreaseLog.cs" />
+    <Compile Include="Models\Users.cs" />
+    <Compile Include="Models\ViewModel\AccessoryReview.cs" />
+    <Compile Include="Models\ViewModel\AccessoryVM.cs" />
+    <Compile Include="Models\ViewModel\CartItem.cs" />
+    <Compile Include="Models\ViewModel\ExternalLoginConfirmationViewModel.cs" />
+    <Compile Include="Models\ViewModel\LoginVM.cs" />
+    <Compile Include="Models\ViewModel\PaymentResponse.cs" />
+    <Compile Include="Models\ViewModel\PetDetailVM.cs" />
+    <Compile Include="Models\ViewModel\PetViewModel.cs" />
+    <Compile Include="Models\ViewModel\RegisterVM.cs" />
+    <Compile Include="Models\ViewModel\RevenueByCustomerVM.cs" />
+    <Compile Include="Models\ViewModel\RevenueByDayVM.cs" />
+    <Compile Include="Models\ViewModel\RevenueByMonthVM.cs" />
+    <Compile Include="Models\ViewModel\RevenueByProductVM.cs" />
+    <Compile Include="Models\ViewModel\RevenueByQuarterVM.cs" />
+    <Compile Include="Models\ViewModel\RevenueByYearVM.cs" />
+    <Compile Include="Models\ViewModel\ServiceBookingViewModel.cs" />
+    <Compile Include="Models\ViewModel\WebhookRequest.cs" />
+    <Compile Include="OpenAIHelper.cs" />
+    <Compile Include="PayOSHelper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Views\Shared\_MainLayout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shop\Pets.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Shop\PetDetail.cshtml" />
+    <Content Include="Views\Cart\Index.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Cart\Checkout.cshtml" />
+    <Content Include="Views\Cart\QRCode.cshtml" />
+    <Content Include="Views\Shop\Accessories.cshtml" />
+    <Content Include="Views\Shop\AccessoryDetail.cshtml" />
+    <Content Include="Views\Shop\DanhMucPets.cshtml" />
+    <Content Include="Views\Shop\DanhMucAccessory.cshtml" />
+    <Content Include="Views\Service\Index.cshtml" />
+    <Content Include="Views\Shared\_AdminLayout.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
+    <Content Include="Views\Admin\PetList.cshtml" />
+    <Content Include="Views\Admin\CreatePet.cshtml" />
+    <Content Include="Views\Admin\EditPet.cshtml" />
+    <Content Include="Views\Admin\AccessoryList.cshtml" />
+    <Content Include="Views\Admin\CreateAccessory.cshtml" />
+    <Content Include="Views\Admin\EditAccessory.cshtml" />
+    <Content Include="Views\Admin\OrderList.cshtml" />
+    <Content Include="Views\Admin\OrderDetail.cshtml" />
+    <Content Include="Views\Support\Index.cshtml" />
+    <Content Include="Views\Admin\GetListUser.cshtml" />
+    <Content Include="Views\Users\ProfileUser.cshtml" />
+    <Content Include="Views\Users\BillHistory.cshtml" />
+    <Content Include="Views\Users\OrderHistory.cshtml" />
+    <Content Include="Views\Users\OrderDetailHistory.cshtml" />
+    <Content Include="Views\Admin\Dashboard.cshtml" />
+    <Content Include="Views\Users\MyFavorites.cshtml" />
+    <Content Include="Views\Admin\ImportStock.cshtml" />
+    <Content Include="Views\Admin\BackUp.cshtml" />
+    <Content Include="Views\Home\Service.cshtml" />
+    <Content Include="Views\Home\Book.cshtml" />
+    <Content Include="Views\Home\MyBookings.cshtml" />
+    <Content Include="Views\Home\MyServiceBills.cshtml" />
+    <Content Include="Views\Home\Pay.cshtml" />
+    <Content Include="Views\Admin\ManageServices.cshtml" />
+    <Content Include="Views\Admin\CreateService.cshtml" />
+    <Content Include="Views\Admin\EditService.cshtml" />
+    <Content Include="Views\Admin\ListSchedule.cshtml" />
+    <Content Include="Views\Admin\UserList.cshtml" />
+    <Content Include="Views\Admin\CreateUser.cshtml" />
+    <Content Include="Views\Admin\EditUser.cshtml" />
+    <Content Include="Views\Admin\StockIncreaseLog.cshtml" />
+    <Content Include="Views\Admin\ListBill.cshtml" />
+    <Content Include="Views\Admin\ListCart.cshtml" />
+    <Content Include="Views\Admin\ListBillService.cshtml" />
+    <Content Include="Views\Admin\StockPets.cshtml" />
+    <Content Include="Views\Admin\StockAccessory.cshtml" />
+    <Content Include="Views\Account\VerifyOtp.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Content\font\" />
+    <Folder Include="Images\Accessory\" />
+    <Folder Include="Views\ChatBot\" />
+    <Folder Include="Views\ExportOrderToPDF\" />
+    <Folder Include="Views\Order\" />
+    <Folder Include="Views\PayOS\" />
+    <Folder Include="Views\Pet\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>57263</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44373/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\SkiaSharp.NativeAssets.macOS.3.119.1\build\net462\SkiaSharp.NativeAssets.macOS.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SkiaSharp.NativeAssets.macOS.3.119.1\build\net462\SkiaSharp.NativeAssets.macOS.targets'))" />
+    <Error Condition="!Exists('..\packages\SkiaSharp.NativeAssets.Win32.3.119.1\build\net462\SkiaSharp.NativeAssets.Win32.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SkiaSharp.NativeAssets.Win32.3.119.1\build\net462\SkiaSharp.NativeAssets.Win32.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <Import Project="..\packages\SkiaSharp.NativeAssets.macOS.3.119.1\build\net462\SkiaSharp.NativeAssets.macOS.targets" Condition="Exists('..\packages\SkiaSharp.NativeAssets.macOS.3.119.1\build\net462\SkiaSharp.NativeAssets.macOS.targets')" />
+  <Import Project="..\packages\SkiaSharp.NativeAssets.Win32.3.119.1\build\net462\SkiaSharp.NativeAssets.Win32.targets" Condition="Exists('..\packages\SkiaSharp.NativeAssets.Win32.3.119.1\build\net462\SkiaSharp.NativeAssets.Win32.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

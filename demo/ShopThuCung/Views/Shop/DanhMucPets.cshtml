@@ -1,0 +1,511 @@
+﻿@model IEnumerable<ShopThuCung.Models.ViewModel.PetViewModel>
+@{
+    // Giả sử đây là trang Phụ kiện, nhưng vẫn dùng PetViewModel để giữ cấu trúc card
+    ViewBag.Title = ViewBag.CategoryName ?? "Danh sách Sản phẩm Cửa hàng";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+}
+
+<div class="container mt-4">
+    <div class="row align-items-center p-4 mb-4 pet-banner">
+
+        <div class="col-lg-5 col-md-6 col-12 order-md-1 order-2 text-md-start text-center">
+            <p class="banner-time">
+                🕒 Ngày giờ: <span id="time">@DateTime.Now.ToString("dddd, dd/MM/yyyy HH:mm:ss")</span>
+            </p>
+            {{-- Đã điều chỉnh tiêu đề và slogan để phù hợp với việc sao chép giao diện chung --}}
+            <h1 class="banner-title">Khám phá Sản phẩm Yêu Thích!</h1>
+            <p class="banner-slogan">Sản phẩm chăm sóc chất lượng cao. Đảm bảo mang đến điều tốt nhất cho người bạn nhỏ của bạn!</p>
+            <a href="#pet-list" class="btn btn-primary banner-btn">
+                Xem Sản phẩm Ngay!
+            </a>
+        </div>
+
+        <div class="col-lg-7 col-md-6 col-12 order-md-2 order-1 mb-md-0 mb-3 text-center">
+            <img src="~/Images/Banner/menubaner.jpg" alt="Banner Shop Sản Phẩm"
+                 class="img-fluid pet-banner-img" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-4">
+            <ul class="category-menu">
+                <li class="category-title"><h3>Danh mục Pet</h3></li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucPets", "Shop", new { id = 1 })">Chó</a>
+                </li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucPets", "Shop", new { id = 2 })">Mèo</a>
+                </li>
+                <li class="category-title"><h3>Phụ kiện</h3></li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucAccessory", "Shop", new { id = 1 })">Dây dắt & vòng cổ</a>
+                </li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucAccessory", "Shop", new { id = 2 })">Đồ chơi & phụ kiện giải trí</a>
+                </li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucAccessory", "Shop", new { id = 3 })">Giường, đệm & thảm</a>
+                </li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucAccessory", "Shop", new { id = 4 })">Thức ăn & dinh dưỡng</a>
+                </li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucAccessory", "Shop", new { id = 5 })">Thuốc & sức khỏe</a>
+                </li>
+                <li class="category-item">
+                    <a href="@Url.Action("DanhMucAccessory", "Shop", new { id = 6 })">Vận chuyển & balo</a>
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-9 col-md-8">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <form id="searchForm" class="d-flex align-items-center flex-wrap search-sort-container" method="get" action="@Url.Action("Pets", "Shop")">
+
+                        <div class="input-group search-group me-3 mb-2 mb-sm-0">
+                            <input type="text" name="search" class="form-control search-input"
+                                   value="@ViewBag.Search" placeholder="🔍 Tìm kiếm sản phẩm..." />
+                            <button type="submit" class="btn btn-search">Tìm kiếm</button>
+                        </div>
+
+                        <select name="sort" class="form-select sort-select flex-grow-1" onchange="this.form.submit();">
+                            <option value="" disabled selected>✨ Sắp xếp theo</option>
+                            <option value="name-asc" @(ViewBag.Sort == "name-asc" ? "selected" : "")>Tên A-Z</option>
+                            <option value="name-desc" @(ViewBag.Sort == "name-desc" ? "selected" : "")>Tên Z-A</option>
+                            <option value="price-asc" @(ViewBag.Sort == "price-asc" ? "selected" : "")>Giá thấp → cao</option>
+                            <option value="price-desc" @(ViewBag.Sort == "price-desc" ? "selected" : "")>Giá cao → thấp</option>
+                        </select>
+                    </form>
+                </div>
+            </div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="pet-list">
+                @if (Model != null)
+                {
+                    foreach (var pet in Model)
+                    {
+                        <div class="col">
+                            <div class="card pet-card h-100">
+                                <div class="card-img-top pet-img-wrapper">
+                                    @if (pet.ImagePaths != null && pet.ImagePaths.Count > 0)
+                                    {
+                                        <img src="~/Images/Allproduct/@pet.ImagePaths[0]" alt="@pet.PetName" class="main-pet-img" />
+                                    }
+                                    else
+                                    {
+                                        <img src="~/Images/no-image.png" alt="No Image" class="main-pet-img" />
+                                    }
+                                </div>
+
+                                <div class="card-body d-flex flex-column justify-content-between">
+                                    <div>
+                                        <h5 class="card-title pet-name text-truncate">@pet.PetName</h5>
+                                        <p class="pet-description">@pet.ShortDecription</p>
+                                        <p class="pet-price"><strong>Giá:</strong> @Math.Round(pet.Price).ToString("N0") VNĐ</p>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <a href="@Url.Action("PetDetail", "Shop", new { id = pet.PetId })" class="btn btn-buy">Xem chi tiết</a>
+                                        <span class="cart-icon" onclick="addToCart('@pet.PetId', 1)">🛒</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="alert alert-warning w-100">Không tìm thấy sản phẩm nào.</p>
+                }
+            </div>
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mt-4">
+                    @{
+                        // Lấy các tham số tìm kiếm và sắp xếp hiện tại
+                        var routeValues = new RouteValueDictionary(ViewContext.RouteData.Values);
+                        routeValues.Remove("controller");
+                        routeValues.Remove("action");
+                        routeValues["search"] = ViewBag.Search;
+                        routeValues["sort"] = ViewBag.Sort;
+
+                        Func<int, string> GetPageUrl = (page) =>
+                        {
+                            routeValues["page"] = page;
+                            // Giả định trang này cũng là trang Pets, nếu là Accessory thì cần đổi Action
+                            return Url.Action("Pets", "Shop", routeValues);
+                        };
+                    }
+
+                    @if (currentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@GetPageUrl(currentPage - 1)">Trước</a>
+                        </li>
+                    }
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        if (i == currentPage)
+                        {
+                            <li class="page-item active"><span class="page-link">@i</span></li>
+                        }
+                        else
+                        {
+                            <li class="page-item"><a class="page-link" href="@GetPageUrl(i)">@i</a></li>
+                        }
+                    }
+                    @if (currentPage < totalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@GetPageUrl(currentPage + 1)">Tiếp</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ================= 1. BASE & UTILITIES ================= */
+    body {
+        background-color: #fcfcfc; /* Nền trắng sạch */
+        color: #333;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    /* ================= 2. BANNER STYLE ================= */
+    .pet-banner {
+        /* Màu ấm áp, chuyển đổi từ cam nhạt sang hồng nhạt */
+        background: linear-gradient(135deg, #fff0e6 0%, #ffe6e6 100%);
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(255, 170, 113, 0.4);
+        padding: 30px;
+        animation: fadeIn 1s ease-out;
+    }
+
+    .pet-banner-img {
+        max-height: 280px;
+        width: auto;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.5s;
+    }
+
+        .pet-banner-img:hover {
+            transform: scale(1.02);
+        }
+
+    .banner-time {
+        font-weight: 500;
+        color: #ff8c00; /* Màu cam nổi bật */
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+    }
+
+    .banner-title {
+        color: #b20000; /* Màu đỏ đậm */
+        font-weight: 800;
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .banner-slogan {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .banner-btn {
+        background-color: #ffaa71; /* Màu cam ấm */
+        border-color: #ffaa71;
+        font-weight: 700;
+        padding: 12px 30px;
+        border-radius: 50px;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+        .banner-btn:hover {
+            background-color: #b20000; /* Màu đỏ đậm khi hover */
+            border-color: #b20000;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(178, 0, 0, 0.3);
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ================= 3. SEARCH & SORT ================= */
+    .search-sort-container {
+        gap: 15px;
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .input-group.search-group {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+        .input-group.search-group:focus-within {
+            border-color: #ffaa71;
+            box-shadow: 0 0 0 0.25rem rgba(255, 170, 113, 0.3);
+        }
+
+    .search-input {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 10px 15px;
+        height: auto;
+    }
+
+    .btn-search {
+        background-color: #b20000;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 0 8px 8px 0 !important;
+        transition: background-color 0.3s;
+    }
+
+        .btn-search:hover {
+            background-color: #ff8c00;
+        }
+
+    .sort-select {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        color: #b20000;
+        font-weight: 500;
+        padding: 10px 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+        .sort-select:hover, .sort-select:focus {
+            border-color: #b20000;
+            box-shadow: 0 0 0 0.25rem rgba(178, 0, 0, 0.1);
+            outline: none;
+        }
+
+    /* ================= 4. CATEGORY MENU ================= */
+    .category-menu {
+        list-style: none;
+        padding: 0;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        overflow: hidden;
+        border: 1px solid #eee;
+    }
+
+    .category-title {
+        background: #b20000; /* Màu đỏ ấm */
+        color: white;
+        text-transform: uppercase;
+        padding: 15px;
+        font-weight: bold;
+        margin: 0;
+    }
+
+        .category-title h3 {
+            font-size: 15px !important;
+            margin: 0;
+        }
+
+    .category-item {
+        padding: 12px 18px;
+        border-bottom: 1px solid #f5f5f5;
+        transition: background-color .3s, transform .3s;
+        margin: 0;
+    }
+
+        .category-item a {
+            color: #555;
+            font-size: 15px;
+            display: block;
+        }
+
+        .category-item:hover {
+            background: #fff5f5; /* Nền hồng nhạt khi hover */
+            color: #b20000;
+        }
+
+            .category-item:hover a {
+                color: #b20000;
+                font-weight: 600;
+            }
+
+    /* ================= 5. PRODUCT CARD (PET CARD) ================= */
+    .pet-card {
+        border-radius: 15px;
+        border: none;
+        background: #fff;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: all .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+        .pet-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(178, 0, 0, 0.2);
+        }
+
+    .pet-img-wrapper {
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fdf5f0; /* Nền ảnh cam nhạt */
+        border-radius: 15px 15px 0 0;
+        overflow: hidden;
+    }
+
+    .main-pet-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease-in-out;
+    }
+
+    .pet-card:hover .main-pet-img {
+        transform: scale(1.05);
+    }
+
+    .pet-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #333;
+        min-height: 30px;
+        margin-bottom: 5px;
+    }
+
+    .pet-description {
+        min-height: 40px;
+        color: #777;
+        font-size: 0.9rem;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    .pet-price {
+        font-weight: 700;
+        color: #b20000; /* Màu giá đỏ đậm */
+        font-size: 1.2rem;
+    }
+
+    .btn-buy {
+        background: #ffaa71; /* Màu cam ấm */
+        border: none;
+        color: #fff;
+        padding: 6px 15px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+        .btn-buy:hover {
+            background: #ff8c00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 140, 0, 0.3);
+        }
+
+    .cart-icon {
+        cursor: pointer;
+        font-size: 28px;
+        color: #b20000;
+        transition: transform 0.3s;
+    }
+
+        .cart-icon:hover {
+            color: #ff8c00;
+            transform: scale(1.3) rotate(10deg);
+        }
+
+    /* ================= 6. PAGINATION ================= */
+    .pagination .page-link {
+        color: #ffaa71;
+        border-color: #fff0e6;
+        border-radius: 8px;
+        margin: 0 3px;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #b20000;
+        border-color: #b20000;
+        box-shadow: 0 4px 10px rgba(178, 0, 0, 0.3);
+    }
+
+    .pagination .page-link:hover {
+        background-color: #ffaa71;
+        color: white;
+    }
+
+    /* ================= 7. RESPONSIVE FIX ================= */
+    @@media (max-width: 576px) {
+        .search-sort-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .input-group.search-group {
+            max-width: 100%;
+            width: 100%;
+            margin-right: 0 !important;
+            margin-bottom: 10px !important;
+            border-radius: 8px;
+        }
+
+        .search-input {
+            border-radius: 8px 0 0 8px !important;
+        }
+
+        .btn-search {
+            border-radius: 0 8px 8px 0 !important;
+        }
+
+        .sort-select {
+            min-width: 100%;
+            width: 100%;
+        }
+    }
+</style>
+<script>
+    // Hàm cập nhật thời gian
+    function updateTime() {
+        const now = new Date();
+        const formattedTime = now.toLocaleString('vi-VN', {
+            weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+        document.getElementById('time').textContent = formattedTime;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    // Hàm thêm vào giỏ hàng (chỉ là placeholder)
+    function addToCart(petId, quantity) {
+        alert('Đã thêm thú cưng ID: ' + petId + ' vào giỏ hàng.');
+    }
+</script>

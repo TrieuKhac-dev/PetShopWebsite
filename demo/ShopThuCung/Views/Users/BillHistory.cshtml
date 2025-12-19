@@ -1,0 +1,197 @@
+﻿@model IEnumerable<ShopThuCung.Models.Bill>
+
+@{
+    ViewBag.Title = "Lịch sử hóa đơn";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    /* VARIABLES */
+    :root {
+        --primary-blue: #4f7cff;
+        --secondary-blue: #6eb6ff;
+        --text-dark: #3a4149;
+        --bg-light: #f7f9fc;
+        --success-color: #28a745;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+    }
+
+    /* FIX: Bổ sung padding-bottom cho container để tránh chèn nội dung */
+    .container {
+        padding-bottom: 80px;
+    }
+
+    /* Fade In */
+    .fade-in {
+        animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header */
+    .page-title {
+        color: var(--text-dark);
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+        font-weight: 800;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* Card Wrapper */
+    .bill-container {
+        background: var(--bg-light); /* Nền sáng hơn */
+        border: 1px solid #e0e6ed;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Table style */
+    .table-container {
+        overflow-x: auto;
+        border-radius: 12px;
+        background: white;
+    }
+
+    table {
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 12px;
+    }
+
+        table thead th {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            font-weight: 600;
+            padding: 15px 12px;
+            border: none;
+        }
+
+        table thead tr th:first-child {
+            border-top-left-radius: 12px;
+        }
+
+        table thead tr th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        table tbody tr {
+            transition: 0.3s ease;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            table tbody tr:hover {
+                background: #e6efff;
+                box-shadow: 0 4px 10px rgba(79, 124, 255, 0.1);
+                transform: translateY(-2px);
+            }
+
+    /* Status Badges */
+    .badge {
+        padding: 7px 12px;
+        font-weight: 700;
+        border-radius: 50rem;
+        min-width: 100px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .bg-success {
+        background-color: var(--success-color) !important;
+    }
+
+    .bg-warning {
+        background-color: var(--warning-color) !important;
+        color: var(--text-dark) !important;
+    }
+
+    /* Print Button */
+    .btn-export-pdf {
+        background-color: var(--danger-color);
+        color: white;
+        border: none;
+        transition: background-color 0.3s ease, transform 0.2s;
+        font-weight: 600;
+    }
+
+        .btn-export-pdf:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="container py-5 fade-in">
+    <h2 class="page-title text-center">
+        <i class="bi bi-receipt-cutoff"></i> Lịch Sử Hóa Đơn
+    </h2>
+
+    <div class="bill-container">
+        <div class="table-container">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Mã HĐ</th>
+                        <th>Ngày Thanh Toán</th>
+                        <th>Phương Thức</th>
+                        <th>Tổng Tiền</th>
+                        <th class="text-center">Trạng Thái</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>#@item.BillId</td>
+                                <td>@item.PaymentDate</td>
+                                <td>@(string.IsNullOrEmpty(item.PaymentMethod) ? "---" : item.PaymentMethod)</td>
+                                <td>
+                                    <span class="fw-bold text-dark">
+                                        @String.Format("{0:N0}", item.TotalAmount) đ
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @(item.Status == "Paid" ? "bg-success" : "bg-warning")">
+                                        @(item.Status == "Đã thanh toán" ? "Đã Thanh Toán" : "Chờ Thanh Toán")
+                                    </span>
+                                    <a class="btn btn-sm btn-export-pdf rounded-pill px-3 shadow-sm ms-2"
+                                       href="@Url.Action("ExportOrderToPDF", "ExportOrderToPDF", new { id = item.OrderId })"
+                                       target="_blank">
+                                        <i class="bi bi-printer"></i> In PDF
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                <i class="bi bi-info-circle me-2"></i> Bạn chưa có hóa đơn nào.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

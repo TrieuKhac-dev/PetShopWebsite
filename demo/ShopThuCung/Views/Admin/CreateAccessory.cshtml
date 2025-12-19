@@ -1,0 +1,38 @@
+﻿@model ShopThuCung.Models.Accessory
+@{
+    ViewBag.Title = "Thêm phụ kiện";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Thêm phụ kiện</h2>
+
+@using (Html.BeginForm("CreateAccessory", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        <label>Tên phụ kiện</label>
+        @Html.TextBoxFor(m => m.AccessoryName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m=>m.AccessoryName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Mô tả</label>
+        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 4 })
+    </div>
+
+    <div class="form-group">
+        <label>Giá</label>
+        @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number" })
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="fw-bold">Danh mục</label>
+        @Html.DropDownList("DanhMucAccessoryId", ViewBag.DanhMucAccessoryList as SelectList, "-- Chọn danh mục --", new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        <label>Ảnh (nhiều ảnh)</label>
+        <input type="file" name="Images" multiple class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+}

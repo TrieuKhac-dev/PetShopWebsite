@@ -1,0 +1,52 @@
+﻿@model ShopThuCung.Models.Users
+
+@{
+    ViewBag.Title = "ProfileUser";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    a{
+        color: black;
+        text-decoration: none;
+    }
+</style>
+
+<div class="container text-center">
+
+    <h2>Hồ sơ người dùng</h2>
+
+    <div>
+        <a href="@Url.Action("OrderHistory", "Users", new { id = Session["UserId"] })">Xem lịch sử mua hàng</a>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.UserName)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.UserName)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Email)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.PhoneNumber)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.PhoneNumber)
+            </dd>
+
+        </dl>
+    </div>
+
+</div>

@@ -1,0 +1,332 @@
+﻿@using ShopThuCung.Models.ViewModel
+@{
+    ViewBag.Title = "Bảng điều khiển doanh thu";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var doanhThuNgay = ViewBag.DoanhThuNgay as List<RevenueByDayVM>;
+    var doanhThuThang = ViewBag.DoanhThuThang as List<RevenueByMonthVM>;
+    var doanhThuQuy = ViewBag.DoanhThuQuy as List<RevenueByQuarterVM>;
+    var doanhThuNam = ViewBag.DoanhThuNam as List<RevenueByYearVM>;
+    var doanhThuSanPham = ViewBag.DoanhThuSanPham as List<RevenueByProductVM>;
+    var doanhThuKhachHang = ViewBag.DoanhThuKhachHang as List<RevenueByCustomerVM>;
+}
+
+<h2 class="text-center mb-4">📊 Dashboard Thống Kê Doanh Thu</h2>
+<hr />
+
+<!-- ======= Chọn loại doanh thu ======= -->
+<div class="mb-4">
+    <label>Chọn loại doanh thu:</label>
+    <select id="selectDoanhThu" class="form-select w-auto d-inline-block animated-select">
+        <option value="ngay">Theo ngày</option>
+        <option value="thang">Theo tháng</option>
+        <option value="quy">Theo quý</option>
+        <option value="nam">Theo năm</option>
+        <option value="sanpham">Theo sản phẩm</option>
+        <option value="khachhang">Theo khách hàng</option>
+    </select>
+</div>
+
+<!-- ======= CSS Trang trí + Responsive ======= -->
+<style>
+    .doanhthu-section canvas {
+        width: 100% !important;
+        max-height: 400px;
+    }
+
+    .animated-select {
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        border: 2px solid #007BFF;
+        padding: 6px 12px;
+        font-weight: 500;
+    }
+
+        .animated-select:hover {
+            transform: scale(1.05);
+            border-color: #0056b3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .animated-select:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 8px rgba(40,167,69,0.5);
+        }
+</style>
+
+<!-- ======= Section Doanh thu ======= -->
+<!-- Theo ngày -->
+<div id="sectionNgay" class="doanhthu-section">
+    <h3>Doanh thu theo ngày</h3>
+    <div class="mb-2">
+        <label>Chọn kiểu hiển thị:</label>
+        <select id="chartTypeNgay" class="form-select w-auto d-inline-block animated-select">
+            <option value="line">Line</option>
+            <option value="bar">Bar</option>
+            <option value="pie">Pie</option>
+            <option value="doughnut">Doughnut</option>
+            <option value="radar">Radar</option>
+        </select>
+    </div>
+    <canvas id="chartNgay" height="350"></canvas>
+    <table class="table table-bordered mt-3">
+        <thead class="bg-dark text-white">
+            <tr>
+                <th>Ngày</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in doanhThuNgay)
+            {
+                <tr>
+                    <td>@(item.Ngay?.ToString("dd/MM/yyyy") ?? "")</td>
+                    <td>@String.Format("{0:N0} VNĐ", item.TongDoanhThu)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Theo tháng -->
+<div id="sectionThang" class="doanhthu-section" style="display:none;">
+    <h3>Doanh thu theo tháng</h3>
+    <div class="mb-2">
+        <label>Chọn kiểu hiển thị:</label>
+        <select id="chartTypeThang" class="form-select w-auto d-inline-block animated-select">
+            <option value="bar" selected>Bar</option>
+            <option value="line">Line</option>
+            <option value="pie">Pie</option>
+            <option value="doughnut">Doughnut</option>
+        </select>
+    </div>
+    <canvas id="chartThang" height="350"></canvas>
+    <table class="table table-bordered mt-3">
+        <thead class="bg-primary text-white">
+            <tr>
+                <th>Tháng</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in doanhThuThang)
+            {
+                <tr>
+                    <td>Tháng @item.Thang/@item.Nam</td>
+                    <td>@String.Format("{0:N0} VNĐ", item.TongDoanhThu)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Theo quý -->
+<div id="sectionQuy" class="doanhthu-section" style="display:none;">
+    <h3>Doanh thu theo quý</h3>
+    <div class="mb-2">
+        <label>Chọn kiểu hiển thị:</label>
+        <select id="chartTypeQuy" class="form-select w-auto d-inline-block animated-select">
+            <option value="bar" selected>Bar</option>
+            <option value="line">Line</option>
+            <option value="pie">Pie</option>
+            <option value="doughnut">Doughnut</option>
+        </select>
+    </div>
+    <canvas id="chartQuy" height="350"></canvas>
+    <table class="table table-bordered mt-3">
+        <thead class="bg-info text-white">
+            <tr>
+                <th>Quý</th>
+                <th>Năm</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in doanhThuQuy)
+            {
+                <tr>
+                    <td>Quý @item.Quy</td>
+                    <td>@item.Nam</td>
+                    <td>@String.Format("{0:N0} VNĐ", item.TongDoanhThu)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Theo năm -->
+<div id="sectionNam" class="doanhthu-section" style="display:none;">
+    <h3>Doanh thu theo năm</h3>
+    <div class="mb-2">
+        <label>Chọn kiểu hiển thị:</label>
+        <select id="chartTypeNam" class="form-select w-auto d-inline-block animated-select">
+            <option value="bar" selected>Bar</option>
+            <option value="line">Line</option>
+            <option value="pie">Pie</option>
+            <option value="doughnut">Doughnut</option>
+        </select>
+    </div>
+    <canvas id="chartNam" height="350"></canvas>
+    <table class="table table-bordered mt-3">
+        <thead class="bg-secondary text-white">
+            <tr>
+                <th>Năm</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in doanhThuNam)
+            {
+                <tr>
+                    <td>@item.Nam</td>
+                    <td>@String.Format("{0:N0} VNĐ", item.TongDoanhThu)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Theo sản phẩm -->
+<div id="sectionSanPham" class="doanhthu-section" style="display:none;">
+    <h3>Doanh thu theo sản phẩm</h3>
+    <canvas id="chartSanPham" height="400"></canvas>
+    <table class="table table-bordered mt-3">
+        <thead class="bg-success text-white">
+            <tr>
+                <th>Tên sản phẩm</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in doanhThuSanPham)
+            {
+                <tr>
+                    <td>@item.TenSanPham</td>
+                    <td>@String.Format("{0:N0} VNĐ", item.DoanhThu)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Theo khách hàng -->
+<div id="sectionKhachHang" class="doanhthu-section" style="display:none;">
+    <h3>Doanh thu theo khách hàng</h3>
+    <canvas id="chartKhachHang" height="400"></canvas>
+    <table class="table table-bordered mt-3">
+        <thead class="bg-warning text-dark">
+            <tr>
+                <th>Khách hàng</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in doanhThuKhachHang)
+            {
+                <tr>
+                    <td>@item.UserName</td>
+                    <td>@String.Format("{0:N0} VNĐ", item.TongTien)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- ======= Chart.js + JS ======= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+function createChart(chartId, type, labels, data, labelText, optionsExtra = {}) {
+    const ctx = document.getElementById(chartId).getContext('2d');
+    return new Chart(ctx, {
+        type: type,
+        data: {
+            labels: labels,
+            datasets: [{
+                label: labelText,
+                data: data,
+                backgroundColor: generateColors(data.length, type),
+                borderColor: generateColors(data.length, type, true),
+                borderWidth: 2,
+                fill: type === 'line' ? false : true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top', labels: { font: { size: 14 } } },
+                tooltip: { mode: 'index', intersect: false }
+            },
+            animation: { duration: 1200, easing: 'easeOutQuart' },
+            ...optionsExtra
+        }
+    });
+}
+
+function generateColors(count, type, border = false) {
+    const colors = ['#4CAF50','#2196F3','#FFC107','#FF5722','#9C27B0','#00BCD4','#E91E63','#FF9800','#607D8B','#3F51B5'];
+    if (type === 'line' || border) return colors.slice(0, count);
+    return colors.slice(0, count).map(c => c + '66');
+}
+
+// Data
+var labelsNgay = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuNgay.Select(x => x.Ngay?.ToString("dd/MM") ?? "")));
+var dataNgay = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuNgay.Select(x => x.TongDoanhThu)));
+var chartNgay = createChart('chartNgay', 'line', labelsNgay, dataNgay, 'Doanh thu theo ngày');
+
+var labelsThang = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuThang.Select(x => "Tháng " + x.Thang + "/" + x.Nam)));
+var dataThang = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuThang.Select(x => x.TongDoanhThu)));
+var chartThang = createChart('chartThang', 'bar', labelsThang, dataThang, 'Doanh thu theo tháng');
+
+var labelsQuy = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuQuy.Select(x => "Quý " + x.Quy + "/" + x.Nam)));
+var dataQuy = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuQuy.Select(x => x.TongDoanhThu)));
+var chartQuy = createChart('chartQuy', 'bar', labelsQuy, dataQuy, 'Doanh thu theo quý');
+
+var labelsNam = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuNam.Select(x => x.Nam)));
+var dataNam = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuNam.Select(x => x.TongDoanhThu)));
+var chartNam = createChart('chartNam', 'bar', labelsNam, dataNam, 'Doanh thu theo năm');
+
+var labelsSP = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuSanPham.Select(x => x.TenSanPham)));
+var dataSP = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuSanPham.Select(x => x.DoanhThu)));
+var chartSP = createChart('chartSanPham', 'pie', labelsSP, dataSP, 'Doanh thu theo sản phẩm');
+
+var labelsKH = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuKhachHang.Select(x => x.UserName)));
+var dataKH = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(doanhThuKhachHang.Select(x => x.TongTien)));
+var chartKH = createChart('chartKhachHang', 'doughnut', labelsKH, dataKH, 'Doanh thu theo khách hàng');
+
+// Dropdown thay đổi type chart
+function setupChartTypeSelector(chart, selectorId) {
+    const selector = document.getElementById(selectorId);
+    selector.addEventListener('change', function() {
+        chart.config.type = this.value;
+        chart.update();
+    });
+}
+
+setupChartTypeSelector(chartNgay, 'chartTypeNgay');
+setupChartTypeSelector(chartThang, 'chartTypeThang');
+setupChartTypeSelector(chartQuy, 'chartTypeQuy');
+setupChartTypeSelector(chartNam, 'chartTypeNam');
+
+// Dropdown chọn section doanh thu
+const sections = {
+    ngay: document.getElementById('sectionNgay'),
+    thang: document.getElementById('sectionThang'),
+    quy: document.getElementById('sectionQuy'),
+    nam: document.getElementById('sectionNam'),
+    sanpham: document.getElementById('sectionSanPham'),
+    khachhang: document.getElementById('sectionKhachHang')
+};
+
+document.getElementById('selectDoanhThu').addEventListener('change', function() {
+    const selected = this.value;
+    for (let key in sections) {
+        sections[key].style.display = key === selected ? 'block' : 'none';
+    }
+});
+
+// Mặc định hiển thị "ngày"
+sections['ngay'].style.display = 'block';
+
+</script>

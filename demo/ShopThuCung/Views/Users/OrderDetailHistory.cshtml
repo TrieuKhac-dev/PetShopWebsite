@@ -1,0 +1,85 @@
+﻿@model IEnumerable<ShopThuCung.Models.OrderDetail>
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+    int total = Model.Sum(x => x.Price * x.Quantity);
+}
+
+<div class="container py-5">
+
+    <h2 class="text-center fw-bold text-uppercase mb-4" style="color:#2155CD;">
+        Chi tiết đơn hàng
+    </h2>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-0">
+
+            <table class="table align-middle table-hover mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="py-3">Hình ảnh</th>
+                        <th class="py-3">Tên sản phẩm</th>
+                        <th class="py-3">Loại</th>
+                        <th class="py-3">Giá</th>
+                        <th class="py-3">Số lượng</th>
+                        <th class="py-3">Thành tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        // Lấy ảnh: ưu tiên ảnh thú cưng, sau đó ảnh phụ kiện
+                        var image = item.Pet?.PetImage?.FirstOrDefault()?.ImagePath
+                                    ?? item.Accessory?.AccessoryImage?.FirstOrDefault()?.ImagePath
+                                    ?? "/Images/Allprodyct/no-image.png";
+
+                        // Lấy tên sản phẩm
+                        var name = item.Pet?.PetName ?? item.Accessory?.AccessoryName ?? "Không có dữ liệu";
+
+                        // Loại sản phẩm
+                        var type = item.Pet != null ? "Thú cưng" : "Phụ kiện";
+
+                        <tr class="table-row-2025">
+                            <td>
+                                <img src="~/Images/Allproduct/@image"
+                                     style="width:80px; height:80px; object-fit:cover; border-radius:8px;" />
+                            </td>
+
+                            <td class="fw-bold">@name</td>
+
+                            <td class="text-secondary">@type</td>
+
+                            <td class="fw-bold text-primary">
+                                @String.Format("{0:N0}₫", item.Price)
+                            </td>
+
+                            <td>@item.Quantity</td>
+
+                            <td class="fw-bold text-success">
+                                @String.Format("{0:N0}₫", item.Quantity * item.Price)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <div class="text-end mt-4">
+        <h4 class="fw-bold text-danger">
+            Tổng tiền: @String.Format("{0:N0}₫", total)
+        </h4>
+    </div>
+
+</div>
+
+<style>
+    .table-row-2025:hover {
+        background: #eef6ff !important;
+        transition: 0.25s;
+    }
+</style>

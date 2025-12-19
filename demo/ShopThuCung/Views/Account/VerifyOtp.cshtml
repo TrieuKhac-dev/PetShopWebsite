@@ -1,0 +1,78 @@
+﻿@{
+    ViewBag.Title = "Xác thực OTP";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<style>
+    .otp-container {
+        max-width: 400px;
+        margin: 80px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+        .otp-container h2 {
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .otp-container input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 5px;
+            transition: all 0.3s ease;
+        }
+
+            .otp-container input[type="text"]:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 5px rgba(0,123,255,0.5);
+                outline: none;
+            }
+
+        .otp-container button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+            .otp-container button:hover {
+                background-color: #0056b3;
+            }
+
+    .otp-error {
+        margin-top: 15px;
+        color: #e74c3c;
+        font-weight: 500;
+    }
+</style>
+
+<div class="otp-container">
+    <h2>Nhập mã OTP</h2>
+
+    @using (Html.BeginForm("VerifyOtp", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <input type="text" name="otp" required maxlength="6" placeholder="______" />
+        <button type="submit">Xác nhận</button>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="otp-error">@ViewBag.Error</p>
+    }
+</div>

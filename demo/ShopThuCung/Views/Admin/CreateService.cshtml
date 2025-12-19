@@ -1,0 +1,114 @@
+﻿@*
+    View: ~/Views/Service/CreateService.cshtml
+    Model: ShopThuCung.Models.PetService
+*@
+
+@model ShopThuCung.Models.PetService
+
+@{
+    ViewBag.Title = "Tạo Dịch Vụ Mới";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Giả định Layout này cung cấp background tối xanh
+}
+
+<style>
+    /* Custom CSS cho giao diện tối - Đồng bộ với trang Edit */
+    .dark-blue-card {
+        background-color: #1a2c38; /* Màu nền tối xanh đậm */
+        border: 1px solid #00aaff; /* Viền xanh dương sáng để tạo điểm nhấn */
+        color: #e0f7fa; /* Màu chữ sáng */
+    }
+
+    .form-control, .form-select {
+        background-color: #0d1a26; /* Nền input tối hơn */
+        border: 1px solid #004d66; /* Viền input tối */
+        color: #ffffff;
+    }
+
+        .form-control:focus {
+            background-color: #0d1a26;
+            border-color: #00aaff; /* Hiệu ứng focus màu xanh dương sáng */
+            box-shadow: 0 0 0 0.25rem rgba(0, 170, 255, 0.25);
+        }
+
+    .form-check-label {
+        color: #e0f7fa;
+    }
+
+    /* Đổi màu nút chính */
+    .btn-success-custom {
+        background-color: #4CAF50; /* Màu xanh lá nổi bật cho nút Tạo (Create) */
+        border-color: #4CAF50;
+        color: #1a2c38; /* Chữ tối trên nền sáng */
+        font-weight: bold;
+    }
+
+        .btn-success-custom:hover {
+            background-color: #45a049;
+            border-color: #45a049;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg dark-blue-card">
+                <div class="card-header border-bottom border-success text-center py-4">
+                    <h1 class="mb-0 text-success">
+                        <i class="fas fa-plus-circle me-2"></i> Thêm Dịch Vụ Thú Cưng Mới
+                    </h1>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    @using (Html.BeginForm("CreateService", "Admin", FormMethod.Post, new { @class = "row g-3" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger col-12" })
+
+                        <div class="col-md-12">
+                            <label class="form-label">Tên Dịch Vụ <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.ServiceName, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "Nhập tên dịch vụ (ví dụ: Tắm và Chải lông)" } })
+                            @Html.ValidationMessageFor(model => model.ServiceName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Giá (VND) <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Giá tiền..." } })
+                            @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Thời Lượng Ước Tính (Phút)</label>
+                            @Html.EditorFor(model => model.DurationMinutes, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Thời gian thực hiện (ví dụ: 60)" } })
+                            @Html.ValidationMessageFor(model => model.DurationMinutes, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check form-switch mt-2">
+                                @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input", role = "switch", id = "IsActiveSwitch", @checked = "checked" })
+                                <label class="form-check-label" for="IsActiveSwitch">
+                                    <i class="text-info"></i> Kích hoạt dịch vụ ngay sau khi tạo
+                                </label>
+                                <small class="d-block text-muted">Bỏ chọn nếu bạn muốn dịch vụ ở trạng thái nháp.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Mô Tả Chi Tiết</label>
+                            @Html.TextAreaFor(model => model.Description, 5, 20, new { @class = "form-control", placeholder = "Mô tả chi tiết, lợi ích và đối tượng áp dụng của dịch vụ...", style = "resize: none;" })
+                            @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-12 mt-4 d-flex justify-content-between">
+                            <a href="@Url.Action("ManageServices", "Service")" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Quay Lại
+                            </a>
+                            <button type="submit" class="btn btn-lg btn-success-custom">
+                                <i class="fas fa-check me-1"></i> Tạo Dịch Vụ
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

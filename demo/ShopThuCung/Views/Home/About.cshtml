@@ -1,0 +1,260 @@
+﻿@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container" style="position: relative; height: 900px;">
+    <div class="container-child fade-slide-up" id="pet-names" style="z-index: 1;">
+        <h2 id="name-pet">Golden</h2>
+        <h2 id="name-pet">Golden</h2>
+        <h2 id="name-pet">Golden</h2>
+    </div>
+
+    <img id="pet-img" src="@Url.Content("~/Images/Home/Golden.png")" class="petfadein"
+         style="width: 622px; height: 622px; position: absolute; top: 150px; left: 450px; z-index: 2;" />
+
+    <div class="text-slide-left" style="width: 400px; position: relative; z-index: 1;" id="pet-desc">
+        <h2>Trung Thành</h2>
+        <p>
+            Nơi nuôi dưỡng tình bạn trung thành và mang đến sức khỏe tốt nhất
+            cho những chú Golden luôn yêu đời của bạn
+        </p>
+    </div>
+
+    <div class="slide-thumbs">
+        <img class="thumb left-thumb" id="prevBtn" />
+        <img class="thumb right-thumb" id="nextBtn" />
+    </div>
+</div>
+
+<script>
+    const pets = [
+        {
+            nameLines: ["Golden", "Golden", "Golden"],
+            img: '@Url.Content("~/Images/Home/Golden.png")',
+            title: "Trung Thành",
+            desc: "Nơi nuôi dưỡng tình bạn trung thành và mang đến sức khỏe tốt nhất cho những chú Golden luôn yêu đời của bạn"
+        },
+        {
+            nameLines: ["Tuxedo", "Tuxedo", "Tuxedo"],
+            img: '@Url.Content("~/Images/Home/Tuxedo.png")',
+            title: "Lịch lãm",
+            desc: "Mèo Tuxedo – quý ông lịch lãm với bộ lễ phục đen trắng cổ điển và trái tim tràn đầy tình cảm."
+        },
+        {
+            nameLines: ["Bulldog", "Bulldog", "Bulldog"],
+            img: '@Url.Content("~/Images/Home/Bull.png")',
+            title: "Can đảm",
+            desc: "Bulldog mạnh mẽ, can đảm và rất đáng yêu, thích hợp cho gia đình."
+        }
+    ];
+
+    let currentIndex = 0;
+
+    function updateThumbs() {
+        const prevIndex = (currentIndex - 1 + pets.length) % pets.length;
+        const nextIndex = (currentIndex + 1) % pets.length;
+
+        document.getElementById("prevBtn").src = pets[prevIndex].img;
+        document.getElementById("nextBtn").src = pets[nextIndex].img;
+    }
+
+    function showPet(index, direction = "right") {
+        const pet = pets[index];
+        const imgEl = document.getElementById("pet-img");
+        const nameEl = document.getElementById("pet-names");
+        const descEl = document.getElementById("pet-desc");
+
+        imgEl.classList.add(direction === "right" ? "slideOutLeft" : "slideOutRight");
+
+        setTimeout(() => {
+            nameEl.innerHTML = pet.nameLines.map(line => `<h2 id="name-pet">${line}</h2>`).join("");
+            imgEl.src = pet.img;
+            descEl.innerHTML = `<h2>${pet.title}</h2><p>${pet.desc}</p>`;
+
+            imgEl.classList.remove("slideOutLeft", "slideOutRight", "slideInLeftScale", "slideInRightScale");
+            nameEl.classList.remove("fade-slide-up");
+            descEl.classList.remove("text-slide-left");
+
+            void imgEl.offsetWidth;
+            void nameEl.offsetWidth;
+            void descEl.offsetWidth;
+
+            imgEl.classList.add(direction === "right" ? "slideInRightScale" : "slideInLeftScale");
+            nameEl.classList.add("fade-slide-up");
+            descEl.classList.add("text-slide-left");
+
+            currentIndex = index;
+            updateThumbs();
+        }, 400);
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+        const prevIndex = (currentIndex - 1 + pets.length) % pets.length;
+        showPet(prevIndex, "left");
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+        const nextIndex = (currentIndex + 1) % pets.length;
+        showPet(nextIndex, "right");
+    });
+
+    updateThumbs();
+</script>
+
+<style>
+    html, body, header, footer {
+        background-color: #FFE1C7;
+    }
+
+    .container-child {
+        text-align: center;
+    }
+
+    #name-pet {
+        font-family: 'Montserrat Alternates';
+        font-weight: 900;
+        font-size: 250px;
+        font-style: italic;
+        line-height: 165px;
+        color: #876711;
+    }
+
+    @@keyframes fadeSlideUp {
+        0% {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-slide-up {
+        animation: fadeSlideUp 0.6s ease-in;
+    }
+
+    @@keyframes petfadein {
+        0% {
+            transform: translateY(80px);
+            opacity: 0;
+        }
+
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .petfadein {
+        animation: petfadein 0.6s ease-in;
+    }
+
+    @@keyframes slideFromLeft {
+        0% {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .text-slide-left {
+        animation: slideFromLeft 0.6s ease-out 0.6s both;
+    }
+
+    .slide-thumbs {
+        position: absolute;
+        width: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        padding: 0 40px;
+        z-index: 3;
+    }
+
+    .thumb {
+        width: 120px;
+        height: 120px;
+        cursor: pointer;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        opacity: 0.7;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+        .thumb:hover {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+    @@keyframes slideOutLeft {
+        0% {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateX(-200px) scale(0.8);
+            opacity: 0;
+        }
+    }
+
+    @@keyframes slideOutRight {
+        0% {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateX(200px) scale(0.8);
+            opacity: 0;
+        }
+    }
+
+    @@keyframes slideInRightScale {
+        0% {
+            transform: translateX(200px) scale(0.8);
+            opacity: 0;
+        }
+
+        100% {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+    }
+
+    @@keyframes slideInLeftScale {
+        0% {
+            transform: translateX(-200px) scale(0.8);
+            opacity: 0;
+        }
+
+        100% {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+    }
+
+    .slideOutLeft {
+        animation: slideOutLeft 0.8s ease forwards;
+    }
+
+    .slideOutRight {
+        animation: slideOutRight 0.8s ease forwards;
+    }
+
+    .slideInRightScale {
+        animation: slideInRightScale 1s ease forwards;
+    }
+
+    .slideInLeftScale {
+        animation: slideInLeftScale 1s ease forwards;
+    }
+</style>

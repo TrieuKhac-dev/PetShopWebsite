@@ -1,0 +1,191 @@
+﻿@{
+    ViewBag.Title = "Dịch vụ";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<section class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <h1>Chăm sóc thú cưng toàn diện</h1>
+        <p>Từ tắm rửa, cắt tỉa, huấn luyện đến khám sức khỏe - tất cả vì thú cưng của bạn</p>
+        <a href="#services" class="btn-hero">Khám phá dịch vụ <i class="fa-solid fa-arrow-down"></i></a>
+    </div>
+</section>
+
+<section id="services" class="services-section">
+    <div class="container">
+        <h2 class="section-title">Các dịch vụ nổi bật</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="~/Images/Service/tamthucung.jpg" alt="Tắm rửa">
+                    <div class="overlay">
+                        <p>Tắm rửa toàn diện, sạch sẽ, da lông khỏe mạnh.</p>
+                        <a href="/DatLich/DichVu?service=tam-rua" class="btn-book"><i class="fa-solid fa-calendar-check"></i> Đặt lịch</a>
+                    </div>
+                </div>
+                <h3><i class="fa-solid fa-bath"></i> Tắm rửa</h3>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="~/Images/Service/cattialongthucung.jpg" alt="Cắt tỉa lông">
+                    <div class="overlay">
+                        <p>Cắt tỉa, tạo kiểu chuyên nghiệp, phù hợp từng giống thú cưng.</p>
+                        <a href="/DatLich/DichVu?service=cat-tia-long" class="btn-book"><i class="fa-solid fa-scissors"></i> Đặt lịch</a>
+                    </div>
+                </div>
+                <h3><i class="fa-solid fa-cut"></i> Cắt tỉa lông</h3>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="~/Images/Service/huanluyenthucung.jpg" alt="Huấn luyện">
+                    <div class="overlay">
+                        <p>Huấn luyện hành vi, nghe lời và kỹ năng cơ bản.</p>
+                        <a href="/DatLich/DichVu?service=huan-luyen" class="btn-book"><i class="fa-solid fa-dog"></i> Đặt lịch</a>
+                    </div>
+                </div>
+                <h3><i class="fa-solid fa-dumbbell"></i> Huấn luyện</h3>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="~/Images/Service/thamkhamthucung.jpg" alt="Thăm khám">
+                    <div class="overlay">
+                        <p>Khám sức khỏe định kỳ, tiêm phòng và chăm sóc toàn diện.</p>
+                        <a href="/DatLich/DichVu?service=tham-kham" class="btn-book"><i class="fa-solid fa-stethoscope"></i> Đặt lịch</a>
+                    </div>
+                </div>
+                <h3><i class="fa-solid fa-hospital"></i> Thăm khám</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="why-choose-section">
+    <div class="container">
+        <h2 class="section-title">Tại sao nên chọn chúng tôi?</h2>
+        <div class="choose-grid">
+            <div class="choose-card wow fadeInUp" data-wow-delay="0.1s">
+                <i class="fa-solid fa-medal fa-3x"></i>
+                <h3>Uy tín & Chất lượng</h3>
+                <p>Hơn 10 năm kinh nghiệm chăm sóc thú cưng với đội ngũ chuyên nghiệp.</p>
+            </div>
+            <div class="choose-card wow fadeInUp" data-wow-delay="0.3s">
+                <i class="fa-solid fa-heart fa-3x"></i>
+                <h3>Tận tâm</h3>
+                <p>Chăm sóc từng thú cưng như chính thành viên trong gia đình bạn.</p>
+            </div>
+            <div class="choose-card wow fadeInUp" data-wow-delay="0.5s">
+                <i class="fa-solid fa-shield fa-3x"></i>
+                <h3>An toàn & Sạch sẽ</h3>
+                <p>Môi trường sạch sẽ, dụng cụ vệ sinh tuyệt đối đảm bảo sức khỏe thú cưng.</p>
+            </div>
+            <div class="choose-card wow fadeInUp" data-wow-delay="0.7s">
+                <i class="fa-solid fa-clock fa-3x"></i>
+                <h3>Tiết kiệm thời gian</h3>
+                <p>Dịch vụ nhanh chóng, đặt lịch online tiện lợi, không phải chờ lâu.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="team-section">
+    <div class="container">
+        <h2 class="section-title">Đội ngũ chuyên nghiệp</h2>
+        <div class="team-grid">
+            <div class="team-card wow fadeInUp" data-wow-delay="0.1s">
+                <img src="~/Images/Team/staff1.jpg" alt="Nguyen Van A">
+                <h3>Nguyễn Văn A</h3>
+                <p>Chuyên gia chăm sóc và huấn luyện thú cưng</p>
+            </div>
+            <div class="team-card wow fadeInUp" data-wow-delay="0.3s">
+                <img src="~/Images/Team/staff2.jpg" alt="Tran Thi B">
+                <h3>Trần Thị B</h3>
+                <p>Bác sĩ thú y, chuyên khám và điều trị</p>
+            </div>
+            <div class="team-card wow fadeInUp" data-wow-delay="0.5s">
+                <img src="~/Images/Team/staff3.jpg" alt="Le Van C">
+                <h3>Lê Văn C</h3>
+                <p>Stylist tạo kiểu lông chuyên nghiệp</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonial-section">
+    <div class="container">
+        <h2 class="section-title">Khách hàng nói gì?</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial-card">
+                <p>"Dịch vụ rất chuyên nghiệp, thú cưng của tôi luôn sạch sẽ và khỏe mạnh."</p>
+                <h4>- Nguyễn Thị D</h4>
+            </div>
+            <div class="testimonial-card">
+                <p>"Nhân viên tận tâm, đặt lịch online tiện lợi, rất hài lòng!"</p>
+                <h4>- Phạm Văn E</h4>
+            </div>
+            <div class="testimonial-card">
+                <p>"Không gian sạch sẽ, huấn luyện thú cưng rất hiệu quả."</p>
+                <h4>- Lê Thị F</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+body, html {margin:0; padding:0; font-family: 'Poppins', sans-serif;}
+h1,h2,h3,h4,p {margin:0; padding:0;}
+
+.hero-section {
+    position: relative; height:500px; display:flex; justify-content:center; align-items:center; text-align:center; color:#fff; overflow:hidden;
+}
+.hero-bg {
+    position:absolute; top:0; left:0; width:100%; height:100%; background:url('~/Images/Service/hero-bg.jpg') center/cover no-repeat; filter:brightness(0.5); z-index:1;
+    animation: bgMove 20s linear infinite alternate;
+}
+.hero-content {position:relative; z-index:2;}
+@@keyframes bgMove {0%{background-position:center top;}100%{background-position:center bottom;}}
+.btn-hero {margin-top:20px; background:#ff6b6b; color:#fff; padding:12px 30px; border-radius:50px; font-size:18px; text-decoration:none; transition:transform 0.3s ease, background 0.3s ease;}
+.btn-hero:hover {background:#ff4757; transform:scale(1.05);}
+
+.services-section {padding:80px 20px; background:linear-gradient(to bottom,#fff8f0,#f9f9f9); text-align:center;}
+.section-title {font-size:42px; font-weight:700; color:#333; margin-bottom:10px;}
+.services-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:40px;}
+.service-card {background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.1); transition:transform 0.3s ease, box-shadow 0.3s ease;}
+.service-card:hover {transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+.service-img {position:relative; overflow:hidden; cursor:pointer;}
+.service-img img {width:100%; height:220px; object-fit:cover; transition: transform 0.5s ease;}
+.service-card:hover .service-img img {transform:scale(1.1);}
+.overlay {position:absolute; bottom:0; left:0; width:100%; padding:20px; background:linear-gradient(180deg, transparent, rgba(0,0,0,0.7)); color:#fff; opacity:0; transition:opacity 0.3s ease; display:flex; flex-direction:column; align-items:center; gap:10px;}
+.service-card:hover .overlay {opacity:1;}
+.service-card h3 {font-size:22px; font-weight:600; color:#222; padding:15px 20px; display:flex; align-items:center; justify-content:center; gap:10px;}
+.btn-book {display:inline-block; background:#ff6b6b; color:#fff; padding:10px 20px; border-radius:50px; font-size:16px; text-decoration:none; transition: background 0.3s ease, transform 0.3s ease;}
+.btn-book:hover {background:#ff4757; transform:translateY(-3px);}
+
+.why-choose-section {padding:80px 20px; background-color:#fff; text-align:center;}
+.choose-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px; margin-top:40px;}
+.choose-card {background:#fdf6f0; padding:30px 20px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;}
+.choose-card:hover {transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.1);}
+.choose-card i {color:#ff6b6b; margin-bottom:15px;}
+.choose-card h3 {font-size:20px; margin-bottom:10px;}
+.choose-card p {font-size:15px; color:#555;}
+
+.team-section {padding:80px 20px; background:linear-gradient(to top,#fff8f0,#f9f9f9); text-align:center;}
+.team-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:40px; margin-top:50px;}
+.team-card {background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;}
+.team-card:hover {transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.1);}
+.team-card img {width:100%; height:240px; object-fit:cover;}
+.team-card h3 {font-size:20px; margin:15px 0 5px 0;}
+.team-card p {font-size:14px; color:#777; margin-bottom:20px;}
+
+.testimonial-section {padding:80px 20px; background:linear-gradient(to right,#fff8f0,#f9f9f9); text-align:center;}
+.testimonial-slider {display:flex; gap:30px; overflow-x:auto; scroll-snap-type:x mandatory; padding:20px 0;}
+.testimonial-card {background:#fff; padding:30px 20px; border-radius:20px; min-width:300px; box-shadow:0 10px 25px rgba(0,0,0,0.05); scroll-snap-align:center;}
+.testimonial-card p {font-size:16px; color:#555; margin-bottom:10px;}
+.testimonial-card h4 {font-size:14px; color:#ff6b6b;}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<script>new WOW().init();</script>

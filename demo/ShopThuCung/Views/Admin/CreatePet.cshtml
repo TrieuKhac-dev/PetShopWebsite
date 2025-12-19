@@ -1,0 +1,54 @@
+﻿@model ShopThuCung.Models.Pets
+@{
+    ViewBag.Title = "Thêm Pet";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Thêm thú cưng</h2>
+
+@using (Html.BeginForm("CreatePet", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        <label>Tên Pet</label>
+        @Html.TextBoxFor(m => m.PetName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.PetName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Loại</label>
+        @Html.TextBoxFor(m => m.Type, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Mô tả ngắn</label>
+        @Html.TextAreaFor(m => m.ShortDecription, new { @class = "form-control", rows = 3 })
+    </div>
+
+    <div class="form-group">
+        <label>Mô tả chi tiết</label>
+        @Html.TextAreaFor(m => m.LongDecription, new { @class = "form-control", rows = 5 })
+    </div>
+
+    <div class="form-group">
+        <label>Danh mục</label>
+        @* Đã sửa lỗi ViewData/ViewBag conflict *@
+        @Html.DropDownList("DanhMucPetId",
+                           ViewBag.DanhMucPetList as SelectList,
+                           "-- Chọn danh mục --",
+                           new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DanhMucPetId, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Giá</label>
+        @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number" })
+    </div>
+
+    <div class="form-group">
+        <label>Ảnh (nhiều ảnh)</label>
+        <input type="file" name="Images" multiple class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+}

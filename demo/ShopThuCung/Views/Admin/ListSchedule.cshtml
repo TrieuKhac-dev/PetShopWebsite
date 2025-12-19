@@ -1,0 +1,132 @@
+﻿@model IEnumerable<ShopThuCung.Models.PetServiceBooking>
+
+@{
+    ViewBag.Title = "Danh sách lịch đặt dịch vụ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .schedule-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.08);
+        padding: 20px;
+    }
+
+    table th {
+        background: #6366f1;
+        color: #fff;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .status-pending {
+        background: #fde68a;
+        color: #92400e;
+    }
+
+    .status-done {
+        background: #bbf7d0;
+        color: #065f46;
+    }
+
+    .status-cancel {
+        background: #fecaca;
+        color: #7f1d1d;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="schedule-card">
+        <h3 class="mb-4">
+            <i class="fa-solid fa-calendar-check"></i>
+            Danh sách lịch đặt dịch vụ
+        </h3>
+
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Khách hàng</th>
+                    <th>Thú cưng</th>
+                    <th>Dịch vụ</th>
+                    <th>Nhân viên</th>
+                    <th>Ngày</th>
+                    <th>Giờ</th>
+                    <th>Giá</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int index = 1;
+                }
+
+                @foreach (var item in Model)
+                {
+                    string statusClass = "status-pending";
+
+                    if (item.Status == "Hoàn thành")
+                    {
+                        statusClass = "status-done";
+                    }
+                    else if (item.Status == "Đã hủy")
+                    {
+                        statusClass = "status-cancel";
+                    }
+
+                    <tr>
+                        <td>@index</td>
+
+                        <!-- ✅ FIX LỖI DynamicProxies -->
+                        <td>@(item.User != null ? item.User.UserName : "")</td>
+                        <td>@(item.Pet != null ? item.Pet.PetName : "")</td>
+                        <td>@(item.Service != null ? item.Service.ServiceName : "")</td>
+                        <td>@(item.Staff != null ? item.Staff.StaffName : "Chưa phân công")</td>
+
+                        <td>@item.BookingDate.ToString("dd/MM/yyyy")</td>
+
+                        <td>
+                            @item.StartTime.ToString(@"hh\:mm")
+                            -
+                            @item.EndTime.ToString(@"hh\:mm")
+                        </td>
+
+                        <td>
+                            <strong>@String.Format("{0:N0} đ", item.Price)</strong>
+                        </td>
+
+                        <td>
+                            <span class="badge-status @statusClass">
+                                @item.Status
+                            </span>
+                        </td>
+                    </tr>
+
+                    index++;
+                }
+            </tbody>
+        </table>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                <i class="fa-solid fa-circle-info"></i>
+                Chưa có lịch đặt dịch vụ nào.
+            </div>
+        }
+    </div>
+</div>

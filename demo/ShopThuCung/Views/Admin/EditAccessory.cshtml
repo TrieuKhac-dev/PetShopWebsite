@@ -1,0 +1,93 @@
+﻿@model ShopThuCung.Models.Accessory
+
+@{
+    ViewBag.Title = "Sửa phụ kiện";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">✏️ Sửa phụ kiện</h2>
+
+    @using (Html.BeginForm("EditAccessory", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.AccessoryId)
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Tên phụ kiện</label>
+                    @Html.TextBoxFor(m => m.AccessoryName, new { @class = "form-control", placeholder = "Nhập tên phụ kiện" })
+
+                    @Html.ValidationMessageFor(m => m.AccessoryName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Mô tả</label>
+                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 4, placeholder = "Nhập mô tả" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Giá</label>
+                    @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", placeholder = "Nhập giá" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Danh mục</label>
+                    @Html.DropDownList("DanhMucAccessoryId", ViewBag.DanhMucAccessoryList as SelectList, "-- Chọn danh mục --", new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="fw-bold">Thêm ảnh mới (nhiều ảnh)</label>
+                    <input type="file" name="Images" multiple class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-primary px-4">💾 Lưu thay đổi</button>
+                <a href="@Url.Action("AccessoryList", "Admin")" class="btn btn-secondary px-4 ms-2">🔙 Quay lại</a>
+            </div>
+
+            <div class="col-md-6">
+                <label class="fw-bold">Ảnh hiện tại</label>
+                <div class="p-2 border rounded bg-light" style="max-height: 350px; overflow-y: auto;">
+                    @if (Model.AccessoryImage.Count == 0)
+                    {
+                        <p class="text-muted">Chưa có ảnh</p>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-wrap">
+                            @foreach (var accImg in Model.AccessoryImage)
+                            {
+                                <div class="m-2 text-center position-relative">
+                                    <img src="~/Images/Accessory/@accImg.ImagePath"
+                                         style="height: 100px; width: auto; border-radius: 6px; border: 1px solid #ccc;" />
+                                    <a href="@Url.Action("DeleteAccessoryImage", "Admin", new { id = accImg.AccessoryImageId })"
+                                       onclick="return confirm('Bạn có chắc muốn xóa ảnh này?');"
+                                       style="position:absolute; top:0; right:0; color:red; background:white; border-radius:50%; padding:2px 5px; text-decoration:none;">
+                                        x
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    h2 {
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .form-group label {
+        color: #444;
+    }
+
+    img:hover {
+        transform: scale(1.05);
+        transition: 0.2s ease-in-out;
+    }
+</style>

@@ -1,0 +1,284 @@
+﻿@model ShopThuCung.Models.ViewModel.ServiceBookingViewModel
+@{
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    ViewBag.Title = "Đặt lịch dịch vụ";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> @* Đảm bảo đã có jQuery *@
+
+<style>
+    :root {
+        --primary: #A47148; /* Nâu da */
+        --secondary: #4CAF50;
+        --bg-gradient: linear-gradient(135deg, #F6EFE9, #EFE2D6);
+        --card: #ffffff;
+        --text: #3F2E1E;
+        --muted: #8B6F54;
+        --border: #E3D3C3;
+        --danger: #D8000C;
+    }
+
+    body {
+        background: var(--bg-gradient);
+    }
+
+    /* SỬA: Bổ sung padding-bottom cho container để tránh chèn nội dung */
+    .container {
+        padding-bottom: 80px; /* Thêm khoảng trống dưới cùng */
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .page-header h2 {
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .page-header p {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+    /* CARD */
+    .ui-card {
+        background: var(--card);
+        border-radius: 20px;
+        box-shadow: 0 25px 45px rgba(63,46,30,.15);
+        padding: 30px;
+    }
+
+    /* FORM */
+    label {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 14px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 .15rem rgba(164,113,72,.25);
+        }
+
+    .input-group-text {
+        background: #FBF7F3;
+        border-radius: 14px 0 0 14px;
+        border: 1px solid var(--border);
+        color: var(--primary);
+    }
+
+    /* BUTTON SUBMIT */
+    .btn-submit {
+        background: linear-gradient(135deg, var(--primary), #C89B6A);
+        border: none;
+        border-radius: 999px;
+        padding: 12px 32px;
+        font-weight: 700;
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        letter-spacing: 0.5px;
+    }
+
+        .btn-submit:hover {
+            /* THAY ĐỔI: Thêm hiệu ứng nhấn xuống giả và box-shadow mạnh hơn */
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(164,113,72,.6);
+            /* SỬA: Đổi màu gradient một chút khi hover để tạo sự khác biệt */
+            background: linear-gradient(135deg, #b07c52, #D4A876);
+        }
+
+        .btn-submit:active {
+            /* THAY ĐỔI: Hiệu ứng khi nhấn giữ */
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(164,113,72,.3);
+        }
+
+        .btn-submit i {
+            margin-right: 5px;
+        }
+
+    /* VALIDATION */
+    .text-danger {
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    /* ICON DECOR */
+    .icon-circle {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #FBF7F3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    /* === CSS RIÊNG CHO THÔNG BÁO LỖI CHUNG (TOAST) === */
+    #errorToast {
+        position: fixed;
+        top: 20px;
+        right: 0;
+        transform: translateX(100%);
+        max-width: 400px;
+        z-index: 1050;
+        box-shadow: 0 5px 25px rgba(216, 0, 12, 0.3);
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Dùng bezier curve cho hiệu ứng trượt mượt hơn */
+    }
+
+    .toast-content {
+        color: var(--danger);
+        background-color: #FFEEEE;
+        border: 1px solid var(--danger);
+        padding: 15px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        list-style: none;
+        text-align: left;
+        display: flex;
+        align-items: flex-start;
+    }
+
+        .toast-content i {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--danger);
+            flex-shrink: 0;
+        }
+
+        .toast-content ul {
+            padding-left: 0;
+            margin-bottom: 0;
+            list-style-type: none;
+        }
+
+        .toast-content li {
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+    .toast-header {
+        font-weight: 700;
+        color: var(--danger);
+        margin-bottom: 5px;
+        font-size: 16px;
+    }
+
+    .show-toast {
+        transform: translateX(-20px) !important; /* Trượt vào, cách lề phải 20px */
+    }
+    /* ========================================= */
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <div class="page-header">
+        <div class="icon-circle mx-auto">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <h2>Đặt lịch dịch vụ thú cưng</h2>
+        <p>Chọn dịch vụ, thời gian và nhân viên phù hợp cho bé 🐾</p>
+    </div>
+
+    @* PHẦN HIỂN THỊ THÔNG BÁO LỖI (TOAST) *@
+    @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty] != null)
+    {
+        <div id="errorToast">
+            <div class="toast-content">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <p class="toast-header">
+                        LỖI ĐẶT LỊCH:
+                    </p>
+                    @Html.ValidationSummary(false)
+                </div>
+            </div>
+        </div>
+    }
+    @* KẾT THÚC PHẦN TOAST *@
+
+
+    <div class="ui-card">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label><i class="fa-solid fa-dog"></i> Thú cưng</label>
+                    @Html.DropDownListFor(m => m.PetId, Model.Pets, "-- Chọn thú cưng --", new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(m => m.PetId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label><i class="fa-solid fa-bath"></i> Dịch vụ</label>
+                    @Html.DropDownListFor(m => m.ServiceId, Model.Services, "-- Chọn dịch vụ --", new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(m => m.ServiceId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label><i class="fa-solid fa-user-nurse"></i> Nhân viên</label>
+                    @Html.DropDownListFor(m => m.StaffId, Model.Staffs, "-- Chọn nhân viên --", new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(m => m.StaffId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-3">
+                    <label><i class="fa-solid fa-calendar-day"></i> Ngày</label>
+                    @Html.TextBoxFor(m => m.BookingDate, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(m => m.BookingDate, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-3">
+                    <label><i class="fa-solid fa-clock"></i> Giờ bắt đầu</label>
+                    @Html.TextBoxFor(m => m.StartTime, new { type = "time", @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(m => m.StartTime, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+            <div class="text-end mt-4">
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-circle-check"></i> Xác nhận đặt lịch
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        var $toast = $("#errorToast");
+
+        // 1. Kiểm tra nếu thông báo lỗi tồn tại (đã được render từ Razor)
+        if ($toast.length) {
+            // 2. Kích hoạt hiệu ứng trượt vào
+            setTimeout(function () {
+                $toast.addClass("show-toast");
+            }, 100);
+
+            // 3. Tự động ẩn thông báo sau 5 giây (Tùy chọn)
+            setTimeout(function () {
+                $toast.removeClass("show-toast");
+                // Tùy chọn: Xóa DOM sau khi ẩn
+                setTimeout(function () {
+                    $toast.remove();
+                }, 600);
+            }, 5000); // 5000ms = 5 giây
+        }
+    });
+</script>

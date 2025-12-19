@@ -1,0 +1,141 @@
+﻿@model IEnumerable<ShopThuCung.Models.Bill>
+
+@{
+    ViewBag.Title = "Danh sách hóa đơn bán hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-primary">
+            <i class="fa fa-receipt me-2"></i>Danh sách hóa đơn bán hàng
+        </h3>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr class="text-center">
+                            <th>#</th>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày thanh toán</th>
+                            <th>Phương thức</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int index = 1;
+                            foreach (var item in Model)
+                            {
+                                <tr class="text-center">
+                                    <td>@index</td>
+
+                                    <td class="fw-semibold text-primary">
+                                        #@item.OrderId
+                                    </td>
+
+                                    <td>@item.UserId</td>
+
+                                    <td>
+                                        @(item.PaymentDate.HasValue
+                                            ? item.PaymentDate.Value.ToString("dd/MM/yyyy HH:mm")
+                                            : "—")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-info text-dark px-3 py-2">
+                                            @item.PaymentMethod
+                                        </span>
+                                    </td>
+
+                                    <td class="fw-bold text-success">
+                                        @string.Format("{0:N0} đ", item.TotalAmount)
+                                    </td>
+
+                                    <td>
+                                        @if (item.Status == "Đã thanh toán")
+                                        {
+                                            <span class="badge bg-success px-3 py-2">Đã thanh toán</span>
+                                        }
+                                        else if (item.Status == "Chờ thanh toán")
+                                        {
+                                            <span class="badge bg-warning text-dark px-3 py-2">Chờ thanh toán</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary px-3 py-2">@item.Status</span>
+                                        }
+                                    </td>
+
+                                    <!-- NÚT XÁC NHẬN COD -->
+                                    <td>
+                                        @if (item.PaymentMethod == "COD" && item.Status == "Chờ thanh toán")
+                                        {
+                                            <button class="btn btn-sm btn-success"
+                                                    onclick="confirmCOD(@item.BillId)">
+                                                <i class="fa fa-check me-1"></i>Xác nhận
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </td>
+                                </tr>
+                                index++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    <i class="fa fa-folder-open me-2"></i>Chưa có hóa đơn nào
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+    function confirmCOD(billId) {
+        if (!confirm("Xác nhận khách hàng đã thanh toán tiền mặt?")) return;
+
+        $.post('@Url.Action("UpdateBillStatus", "Cart")',
+            { billId: billId },
+            function (res) {
+                if (res.success) {
+                    alert(res.message);
+                    location.reload();
+                } else {
+                    alert(res.message);
+                }
+            });
+    }
+    </script>
+}
+
+<style>
+    .card {
+        background: #fff;
+    }
+
+    .table th {
+        white-space: nowrap;
+    }
+</style>

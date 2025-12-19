@@ -1,0 +1,42 @@
+﻿@model IEnumerable<ShopThuCung.Models.Accessory>
+@{
+    ViewBag.Title = "Danh sách phụ kiện";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-header">
+    <div>
+        <a href="@Url.Action("Index","Admin")" class="btn btn-secondary mt-1">← Trở về Dashboard</a>
+    </div>
+    <a href="@Url.Action("CreateAccessory","Admin")" class="btn btn-primary">+ Thêm phụ kiện</a>
+</div>
+
+<h2>Danh sách phụ kiện</h2>
+<table class="table admin-table">
+    <thead>
+        <tr>
+            <th>Ảnh</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Danh Mục</th>
+            <th style="width:150px">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var img = item.AccessoryImage.FirstOrDefault()?.ImagePath ?? "default.jpg";
+            <tr>
+                <td><img src="~/Images/Allproduct/@img" style="height:60px;border-radius:6px;" /></td>
+                <td>@item.AccessoryName</td>
+                <td>@item.Price đ</td>
+                <td>@item.DanhMucAccessory.TenDanhMuc</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="@Url.Action("EditAccessory","Admin", new { id = item.AccessoryId })">Sửa</a>
+                    <a class="btn btn-danger btn-sm" href="@Url.Action("DeleteAccessory","Admin", new { id = item.AccessoryId })"
+                       onclick="return confirm('Xóa phụ kiện này?')">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

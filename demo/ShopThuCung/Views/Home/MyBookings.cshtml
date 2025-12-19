@@ -1,0 +1,154 @@
+﻿@model IEnumerable<ShopThuCung.Models.PetServiceBooking>
+@{ 
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="container">
+    <h2 class="page-title">📅 Lịch dịch vụ của tôi</h2>
+
+    <div class="card-ui p-0">
+        <table class="table table-modern mb-0">
+            <thead>
+                <tr>
+                    <th>Thú cưng</th>
+                    <th>Dịch vụ</th>
+                    <th>Ngày</th>
+                    <th>Giờ</th>
+                    <th>Nhân viên</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Pet.PetName</td>
+                        <td>@item.Service.ServiceName</td>
+                        <td>@item.BookingDate.ToString("dd/MM/yyyy")</td>
+                        <td>@item.StartTime - @item.EndTime</td>
+                        <td>@item.Staff?.StaffName</td>
+                        <td>
+                            <span class="badge-status
+                                @(item.Status == "Hoàn thành" ? "badge-success" :
+                                  item.Status == "Đang chờ" ? "badge-pending" : "badge-cancel")">
+                                @item.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<style>
+    :root {
+        --primary: #6366f1;
+        --secondary: #22c55e;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+    }
+
+    body {
+        background: var(--bg);
+    }
+
+    h2 {
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+    }
+
+    /* Card */
+    .ui-card {
+        background: var(--card);
+        border-radius: 18px;
+        box-shadow: 0 12px 32px rgba(0,0,0,.08);
+        padding: 24px;
+        margin-bottom: 32px;
+        transition: all .3s ease;
+    }
+
+        .ui-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        }
+
+    /* Form */
+    .form-control, select {
+        border-radius: 14px;
+        padding: 10px 14px;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    /* Button */
+    .btn-modern {
+        border-radius: 16px;
+        padding: 10px 24px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(135deg, #6366f1, #818cf8);
+        color: white;
+    }
+
+        .btn-gradient:hover {
+            opacity: .9;
+            transform: scale(1.02);
+        }
+
+    /* Table */
+    .table-modern {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+        .table-modern thead {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: white;
+        }
+
+        .table-modern tbody tr {
+            transition: background .2s ease;
+        }
+
+            .table-modern tbody tr:hover {
+                background: #f1f5f9;
+            }
+
+    /* Badge */
+    .badge-status {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .status-done {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-wait {
+        background: #fef9c3;
+        color: #854d0e;
+    }
+
+    .status-cancel {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    /* Service card */
+    .service-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+</style>

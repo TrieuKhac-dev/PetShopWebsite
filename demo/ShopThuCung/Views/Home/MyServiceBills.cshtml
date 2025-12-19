@@ -1,0 +1,165 @@
+﻿@{
+    ViewBag.Title = "Hóa đơn dịch vụ";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model List<ShopThuCung.Models.ServiceBill>
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .content-wrapper {
+        flex: 1 0 auto;
+    }
+
+    footer {
+        flex-shrink: 0;
+    }
+
+    :root {
+        --primary-color: #A0522D;
+        --secondary-color: #F5DEB3;
+        --background-color: #FFFAF0;
+        --text-color: #333;
+        --success-color: #28A745;
+        --border-color: #E0E0E0;
+    }
+
+    body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+    }
+
+    .bill-container {
+        padding: 30px;
+        background-color: #FFF;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        min-height: 60vh;
+    }
+
+    .table-service-bill th, .table-service-bill td {
+        vertical-align: middle;
+        padding: 15px 10px;
+        border-color: var(--border-color);
+    }
+
+    .table-service-bill th {
+        background-color: var(--secondary-color);
+        color: var(--primary-color);
+        font-weight: 600;
+        border-top: none;
+    }
+
+    .table-service-bill tr:nth-child(even) {
+        background-color: #FAFAFA;
+    }
+
+    .bill-title {
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 25px;
+        border-left: 5px solid var(--primary-color);
+        padding-left: 15px;
+    }
+
+    .btn-pay {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: #FFF;
+        transition: background-color 0.3s;
+    }
+
+        .btn-pay:hover {
+            background-color: #8B4513;
+            border-color: #8B4513;
+            color: #FFF;
+        }
+
+    .status-unpaid {
+        color: #DC3545;
+        font-weight: 500;
+    }
+
+    .status-paid {
+        color: var(--success-color);
+        font-weight: 500;
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="container bill-container">
+        <h3 class="bill-title"><i class="fas fa-file-invoice-dollar"></i> Hóa đơn dịch vụ của tôi</h3>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle"></i> Hiện tại bạn chưa có hóa đơn dịch vụ nào.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-service-bill">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> Mã HĐ</th>
+                            <th><i class="fas fa-concierge-bell"></i> Dịch vụ</th>
+                            <th class="text-right"><i class="fas fa-money-bill-wave"></i> Số tiền</th>
+                            <th><i class="fas fa-check-circle"></i> Trạng thái</th>
+                            <th class="text-center"><i class="fas fa-cog"></i> Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var bill in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge badge-secondary">
+                                        #@(bill.ServiceBillId > 0 ? bill.ServiceBillId.ToString() : "N/A")
+                                    </span>
+                                </td>
+                                <td>
+                                    @((bill.Booking != null && bill.Booking.Service != null)
+                                        ? bill.Booking.Service.ServiceName
+                                        : "Chưa có dịch vụ")
+                                </td>
+                                <td class="text-right"><strong>@bill.Amount.ToString("N0") đ</strong></td>
+                                <td>
+                                    @if (bill.Status == "Chưa thanh toán")
+                                    {
+                                        <span class="status-unpaid"><i class="fas fa-exclamation-triangle"></i> @bill.Status</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-paid"><i class="fas fa-check-square"></i> @bill.Status</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (bill.Status == "Chưa thanh toán")
+                                    {
+                                        <a href="@Url.Action("Pay", "Home", new { id = bill.ServiceBillId })"
+                                           class="btn btn-pay btn-sm" title="Thực hiện thanh toán">
+                                            <i class="fas fa-wallet"></i> Thanh toán
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-success"><i class="fas fa-stamp"></i> Đã thanh toán</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

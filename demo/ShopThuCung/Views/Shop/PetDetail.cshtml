@@ -1,0 +1,474 @@
+﻿@model ShopThuCung.Models.ViewModel.PetDetailVM
+
+@{
+    ViewBag.Title = "Pet Details";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container mt-4 product-detail-card">
+    <div class="row">
+
+        <div class="col-md-6 position-relative">
+            @if (Model.ImagePaths != null && Model.ImagePaths.Count > 0)
+            {
+                <img id="mainImage" src="@Url.Content("~/Images/Pets/" + Model.ImagePaths[0])"
+                     alt="@Model.PetName" class="img-fluid mb-3 rounded main-pet-img" />
+
+                <div class="d-flex flex-wrap gap-2 justify-content-center mb-4 thumbnail-container">
+                    @foreach (var imgPath in Model.ImagePaths)
+                    {
+                        <img src="@Url.Content("~/Images/Pets/" + imgPath)" alt="@Model.PetName" class="img-thumbnail thumb-pet-img"
+                             onclick="document.getElementById('mainImage').src='@Url.Content("~/Images/Pets/" + imgPath)'" />
+                    }
+                </div>
+            }
+            else
+            {
+                <p>Chưa có hình ảnh.</p>
+            }
+
+            <button id="favoriteBtn"
+                    class="btn fav-btn @(Model.IsFavorite ? "fav-active" : "fav-inactive")"
+                    data-id="@Model.PetId">
+                <i id="favIcon"
+                   class="@(Model.IsFavorite ? "fa-solid fa-heart" : "fa-regular fa-heart")"></i>
+            </button>
+        </div>
+
+        <div class="col-md-6 pet-info-column">
+
+            <h2 class="fw-bold mb-2 product-title">
+                @Model.PetName
+            </h2>
+            <p class="text-muted product-category">
+                <i class="fa-solid fa-tag"></i> @Model.DanhMucPetName
+            </p>
+
+            <p class="card-text mb-3"><strong class="pet-price">@Math.Round(@Model.Price).ToString("N0") VNĐ</strong></p>
+            <p class="mb-3 product-short-desc">@Model.ShortDecription</p>
+
+            <div class="mb-4 d-flex align-items-center rating-summary">
+                <span class="text-warning rating-stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= Model.Rating)
+                        {
+                            <text><i class="fa-solid fa-star"></i></text>
+                        }
+                        else
+                        {
+                            <text><i class="fa-regular fa-star"></i></text>
+                        }
+                    }
+                </span>
+                <span class="ms-3 badge badge-review">@Model.ReviewCount đánh giá</span>
+            </div>
+
+            <hr class="detail-divider" />
+
+            <div class="mb-4 d-flex gap-3 action-buttons">
+                <a id="muangaybtn" href="@Url.Action("AddToCart", "Cart", new { id = Model.PetId })" class="btn btn-lg flex-fill btn-primary-action">
+                    <i class="fa-solid fa-basket-shopping me-2"></i> Mua ngay
+                </a>
+                <a id="themgiobtn" href="@Url.Action("AddToCart", "Cart", new { id = Model.PetId })" class="btn btn-lg flex-fill btn-secondary-action">
+                    <i class="fa-solid fa-cart-plus me-2"></i> Thêm vào giỏ hàng
+                </a>
+            </div>
+
+            <hr class="detail-divider" />
+
+            <h5 class="section-title">Thông tin chi tiết</h5>
+            <dl class="row detail-specs">
+                <dt class="col-sm-4"><i class="fa-solid fa-paw icon-sm"></i> Loại</dt>
+                <dd class="col-sm-8">@Model.Type</dd>
+
+                <dt class="col-sm-4"><i class="fa-solid fa-book icon-sm"></i> Mô tả</dt>
+                <dd class="col-sm-8">@Model.LongDecription</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="row mt-5 review-section">
+        <div class="col-12">
+            <h4 class="mb-4 section-title">
+                <i class="fa-solid fa-comments"></i> Đánh giá của khách hàng
+            </h4>
+
+            @if (TempData["ReviewError"] != null)
+            {
+                <div class="alert alert-danger" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                    @TempData["ReviewError"]
+                </div>
+            }
+
+            @if (Model.Reviews != null && Model.Reviews.Count > 0)
+            {
+                <div class="row g-4">
+                    @foreach (var review in Model.Reviews)
+                    {
+                        <div class="col-md-6">
+                            <div class="review-card p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <strong><i class="fa-solid fa-user-circle me-1"></i> @review.UserName</strong>
+                                    <span class="text-warning rating-stars-sm">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= review.Rating)
+                                            {
+                                                <text><i class="fa-solid fa-star"></i></text>
+                                            }
+                                            else
+                                            {
+                                                <text><i class="fa-regular fa-star"></i></text>
+                                            }
+                                        }
+                                    </span>
+                                </div>
+                                <p class="review-comment mb-1">@review.Comment</p>
+                                <small class="text-muted review-date"><i class="fa-regular fa-clock"></i> @review.ReviewDate.ToString("dd/MM/yyyy")</small>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-center-sm">Chưa có đánh giá nào.</p>
+            }
+
+            <hr class="detail-divider my-5" />
+
+            @if (Session["UserId"] != null)
+            {
+                <h5 class="section-title mb-4">
+                    <i class="fa-solid fa-pen-to-square"></i> Viết đánh giá của bạn
+                </h5>
+                using (Html.BeginForm("SubmitReview", "Shop", FormMethod.Post, new { @class = "review-form" }))
+                {
+                    @Html.HiddenFor(m => m.PetId)
+                    <div class="mb-3">
+                        <label for="rating" class="form-label"><i class="fa-solid fa-star-half-stroke"></i> Đánh giá</label>
+                        <select id="rating" name="Rating" class="form-select form-control-custom" required>
+                            <option value="">Chọn số sao</option>
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <option value="@i">@i <i class="fa-solid fa-star"></i></option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="comment" class="form-label"><i class="fa-solid fa-comment-dots"></i> Bình luận</label>
+                        <textarea id="comment" name="Comment" class="form-control form-control-custom" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success-custom">
+                        <i class="fa-solid fa-paper-plane me-2"></i> Gửi đánh giá
+                    </button>
+                }
+            }
+            else
+            {
+                <p class="text-center-sm"><a href="@Url.Action("Login", "Account")" class="login-link-review"><i class="fa-solid fa-sign-in-alt"></i> Đăng nhập</a> để viết đánh giá.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#favoriteBtn").on("click", function () {
+
+            var productId = $(this).data("id");
+
+            $.ajax({
+                url: "/Users/ToggleFavorite",
+                type: "POST",
+                data: {
+                    productId: productId,   // ✅ ĐÚNG TÊN
+                    isAccessory: false      // ✅ Pet = false
+                },
+                success: function (res) {
+
+                    if (res.success) {
+
+                        if (res.action === "added") {
+                            $("#favIcon")
+                                .removeClass("fa-regular fa-heart")
+                                .addClass("fa-solid fa-heart");
+
+                            $("#favoriteBtn")
+                                .removeClass("fav-inactive")
+                                .addClass("fav-active");
+                        }
+
+                        if (res.action === "removed") {
+                            $("#favIcon")
+                                .removeClass("fa-solid fa-heart")
+                                .addClass("fa-regular fa-heart");
+
+                            $("#favoriteBtn")
+                                .removeClass("fav-active")
+                                .addClass("fav-inactive");
+                        }
+
+                    } else if (res.message === "NOT_LOGIN") {
+                        alert("Bạn cần đăng nhập để thêm yêu thích!");
+                    }
+                },
+                error: function () {
+                    alert("Lỗi khi xử lý yêu thích!");
+                }
+            });
+
+        });
+
+    });
+</script>
+
+
+<style>
+    /* === THIẾT LẬP MÀU CHỦ ĐẠO BEIGE/EARTH TONES === */
+    :root {
+        --color-main-beige: #D4B89D; /* Màu be chính/Da */
+        --color-dark-brown: #5C4033; /* Nâu đậm cho chữ và viền */
+        --color-light-cream: #F5F5DC; /* Màu kem/Beige nhạt cho nền */
+        --color-soft-peach: #FAD7A0; /* Màu đào mềm/phụ đạo */
+        --color-text-primary: #333333;
+        --color-text-secondary: #7F7F7F;
+        --color-star: #FFB300;
+        --color-border: #E5E5D5;
+        --shadow-color: rgba(92, 64, 51, 0.2);
+    }
+
+    /* --- TỔNG THỂ --- */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--color-light-cream);
+        color: var(--color-text-primary);
+    }
+
+    .product-detail-card {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-title, .section-title {
+        color: var(--color-dark-brown);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .product-category {
+        color: var(--color-text-secondary);
+        font-style: italic;
+    }
+
+    .detail-divider {
+        border-top: 1px solid var(--color-border);
+        margin: 20px 0;
+    }
+
+    /* --- ẢNH VÀ THUMBNAIL --- */
+    .main-pet-img {
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px var(--shadow-color);
+        transition: transform 0.4s ease-out;
+    }
+
+    .thumb-pet-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .thumb-pet-img:hover {
+            border: 2px solid var(--color-main-beige);
+            transform: scale(1.05);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+    /* ❤️ NÚT YÊU THÍCH (Vị trí đẹp) */
+    .fav-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        border: none !important;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .fav-active {
+        color: #E74C3C !important; /* Đỏ trái tim */
+    }
+
+    .fav-inactive {
+        color: var(--color-text-secondary) !important;
+    }
+
+    .fav-btn:hover {
+        transform: scale(1.15) rotate(5deg);
+    }
+
+    /* --- GIÁ VÀ ĐÁNH GIÁ TỔNG QUAN --- */
+    .pet-price {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(90deg, #A0522D, #C07952); /* Gradient nâu đất */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+        padding-bottom: 2px;
+    }
+
+    .rating-stars {
+        font-size: 1.2rem;
+        color: var(--color-star) !important;
+        letter-spacing: 2px;
+    }
+
+    .rating-stars-sm {
+        color: var(--color-star);
+    }
+
+    .badge-review {
+        background-color: var(--color-light-cream) !important;
+        color: var(--color-text-secondary) !important;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 15px;
+        border: 1px solid var(--color-border);
+    }
+
+    /* --- NÚT HÀNH ĐỘNG --- */
+    .btn-lg {
+        padding: 15px 20px;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-primary-action { /* MUA NGAY */
+        background: linear-gradient(135deg, var(--color-main-beige), #A08369); /* Gradient Be/Nâu */
+        color: #fff;
+        border: none;
+        box-shadow: 0 4px 15px rgba(212, 184, 157, 0.6);
+    }
+
+        .btn-primary-action:hover {
+            background: linear-gradient(135deg, #A08369, var(--color-main-beige));
+            box-shadow: 0 6px 20px rgba(212, 184, 157, 0.8);
+            transform: translateY(-2px);
+        }
+
+    .btn-secondary-action { /* THÊM VÀO GIỎ HÀNG */
+        background-color: var(--color-light-cream);
+        color: var(--color-dark-brown);
+        border: 2px solid var(--color-main-beige);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .btn-secondary-action:hover {
+            background-color: var(--color-soft-peach);
+            border-color: #C0A080;
+            color: var(--color-dark-brown);
+            transform: translateY(-2px);
+        }
+
+    /* --- THÔNG TIN CHI TIẾT --- */
+    .detail-specs {
+        padding: 15px;
+        border: 1px solid var(--color-border);
+        border-radius: 15px;
+        background-color: var(--color-light-cream);
+    }
+
+        .detail-specs dt {
+            font-weight: 600;
+            color: var(--color-dark-brown);
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+
+    .icon-sm {
+        margin-right: 8px;
+        color: var(--color-main-beige);
+        font-size: 1.1em;
+    }
+
+    /* --- PHẦN ĐÁNH GIÁ KHÁCH HÀNG --- */
+    .review-card {
+        border-radius: 15px;
+        background-color: #FFFFFF;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+        border-left: 5px solid var(--color-soft-peach);
+    }
+
+        .review-card strong {
+            color: var(--color-dark-brown);
+        }
+
+    .review-comment {
+        color: var(--color-text-primary);
+    }
+
+    .review-date {
+        color: var(--color-text-secondary) !important;
+        font-size: 0.85em;
+    }
+
+    /* --- FORM VIẾT ĐÁNH GIÁ --- */
+    .form-control-custom {
+        border-radius: 10px;
+        border: 1px solid var(--color-border);
+        transition: border-color 0.3s;
+    }
+
+        .form-control-custom:focus {
+            border-color: var(--color-main-beige);
+            box-shadow: 0 0 0 0.25rem rgba(212, 184, 157, 0.3);
+        }
+
+    .btn-success-custom {
+        background-color: #8FBC8F; /* Xanh lá cây Forest Green hài hòa */
+        border-color: #8FBC8F;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 10px 20px;
+        transition: background-color 0.3s, transform 0.3s;
+    }
+
+        .btn-success-custom:hover {
+            background-color: #6B8E23;
+            border-color: #6B8E23;
+            transform: translateY(-1px);
+        }
+
+    .login-link-review {
+        color: var(--color-dark-brown);
+        font-weight: 600;
+    }
+</style>

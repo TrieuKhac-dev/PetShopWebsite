@@ -1,0 +1,156 @@
+﻿@*
+    View: ~/Views/Service/EditService.cshtml
+    Model: ShopThuCung.Models.PetService
+*@
+
+@model ShopThuCung.Models.PetService
+
+@{
+    ViewBag.Title = "Chỉnh Sửa Dịch Vụ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    /* -------------------------------------------------------------------------- */
+    /* 1. CSS Dành cho Theme Tối Xanh (Dark Blue Theme) */
+    /* -------------------------------------------------------------------------- */
+    .dark-blue-card {
+        background-color: #1a2c38;
+        border: 1px solid #00aaff;
+        color: #e0f7fa;
+    }
+
+    .form-control, .form-select {
+        background-color: #0d1a26;
+        border: 1px solid #004d66;
+        color: #ffffff;
+        transition: border-color 0.3s, box-shadow 0.3s; /* Thêm transition cho input */
+    }
+
+    .form-control:focus {
+        background-color: #0d1a26;
+        border-color: #00aaff;
+        box-shadow: 0 0 0 0.25rem rgba(0, 170, 255, 0.25);
+    }
+
+    .form-check-label {
+        color: #e0f7fa;
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /* 2. CSS Dành cho Button (Thêm hiệu ứng riêng) */
+    /* -------------------------------------------------------------------------- */
+
+    /* Nút chính: LƯU THAY ĐỔI */
+    .btn-primary-custom {
+        /* Màu cơ bản */
+        background-color: #00aaff;
+        border-color: #00aaff;
+        color: #1a2c38;
+        font-weight: bold;
+        transition: all 0.3s ease; /* Hiệu ứng chuyển tiếp mượt mà */
+        border-radius: 8px; /* Bo tròn nhẹ */
+    }
+
+    .btn-primary-custom:hover {
+        /* Hiệu ứng Hover: Sáng hơn và có bóng mờ */
+        background-color: #0088cc;
+        border-color: #0088cc;
+        box-shadow: 0 4px 15px rgba(0, 170, 255, 0.4);
+        transform: translateY(-2px); /* Nhấc nhẹ lên */
+        color: white;
+    }
+
+    /* Nút phụ: QUAY LẠI DANH SÁCH */
+    .btn-secondary {
+        /* Màu cơ bản của Bootstrap */
+        background-color: #6c757d;
+        border-color: #6c757d;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        color: #e0f7fa;
+    }
+
+    .btn-secondary:hover {
+        /* Hiệu ứng Hover: Làm tối hơn một chút và đổi màu icon */
+        background-color: #5a6268;
+        border-color: #545b62;
+        box-shadow: 0 0 10px rgba(108, 117, 125, 0.5);
+    }
+
+    .btn-secondary i {
+        transition: color 0.3s;
+    }
+
+    .btn-secondary:hover i {
+        color: #00aaff; /* Đổi màu icon thành màu nhấn xanh dương */
+    }
+
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg dark-blue-card">
+                <div class="card-header border-bottom border-info text-center py-4">
+                    <h1 class="mb-0 text-info">
+                        <i class="fas fa-edit me-2"></i> Chỉnh Sửa Dịch Vụ: **@Model.ServiceName**
+                    </h1>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    @using (Html.BeginForm("EditService", "Admin", FormMethod.Post, new { @class = "row g-3" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger col-12" })
+                        
+                        @Html.HiddenFor(model => model.ServiceId)
+
+                        <div class="col-md-6">
+                            <label class="form-label">Tên Dịch Vụ</label>
+                            @Html.EditorFor(model => model.ServiceName, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "Tên dịch vụ..." } })
+                            @Html.ValidationMessageFor(model => model.ServiceName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Giá (VND)</label>
+                            @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control form-control-lg", type = "number", placeholder = "Ví dụ: 250000" } })
+                            @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Thời Lượng (Phút)</label>
+                            @Html.EditorFor(model => model.DurationMinutes, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ví dụ: 60" } })
+                            @Html.ValidationMessageFor(model => model.DurationMinutes, "", new { @class = "text-danger" })
+                        </div>
+                        
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check form-switch pb-2">
+                                @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input", role = "switch", id = "IsActiveSwitch" })
+                                <label class="form-check-label" for="IsActiveSwitch">
+                                    Trạng Thái: 
+                                    <span class="fw-bold text-success">Hoạt Động</span> / <span class="fw-bold text-danger">Ngừng Hoạt Động</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Mô Tả Chi Tiết</label>
+                            @Html.TextAreaFor(model => model.Description, 5, 20, new { @class = "form-control", placeholder = "Mô tả chi tiết về dịch vụ này...", style = "resize: none;" })
+                            @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-12 mt-4 d-flex justify-content-between">
+                            <a href="@Url.Action("ManageServices", "Service")" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Quay Lại Danh Sách
+                            </a>
+                            <button type="submit" class="btn btn-lg btn-primary-custom">
+                                <i class="fas fa-save me-1"></i> Lưu Thay Đổi
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

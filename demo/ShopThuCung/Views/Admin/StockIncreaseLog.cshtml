@@ -1,0 +1,63 @@
+﻿@model IEnumerable<ShopThuCung.Models.StockIncreaseLog>
+
+@{
+    ViewBag.Title = "Lịch sử nhập kho";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">📦 Lịch sử tăng số lượng kho</h2>
+
+    <div class="mb-3">
+        <a class="btn btn-outline-primary btn-sm"
+           href="@Url.Action("StockIncreaseLog", "Admin")">
+            Tất cả
+        </a>
+        <a class="btn btn-outline-success btn-sm"
+           href="@Url.Action("StockIncreaseLog", "Admin", new { type = "Pet" })">
+            Pet
+        </a>
+        <a class="btn btn-outline-warning btn-sm"
+           href="@Url.Action("StockIncreaseLog", "Admin", new { type = "Accessory" })">
+            Accessory
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Loại</th>
+                <th>Tên</th>
+                <th>Cũ</th>
+                <th>Mới</th>
+                <th>Tăng</th>
+                <th>Giá</th>
+                <th>Ngày</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int i = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>
+                        <span class="badge @(item.TableName == "Pet" ? "bg-success" : "bg-warning")">
+                            @item.TableName
+                        </span>
+                    </td>
+                    <td>@item.ItemName</td>
+                    <td>@item.OldQuantity</td>
+                    <td>@item.NewQuantity</td>
+                    <td class="text-success fw-bold">+@item.IncreasedAmount</td>
+                    <td>@String.Format("{0:N0} đ", item.Price)</td>
+                    <td>@item.CreatedAt</td>
+                </tr>
+                i++;
+            }
+        </tbody>
+    </table>
+</div>

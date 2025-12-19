@@ -1,0 +1,99 @@
+﻿@model IEnumerable<ShopThuCung.Models.PetService>
+
+@{
+    ViewBag.Title = "Quản Lý Dịch Vụ Thú Cưng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8">
+            <h2 class="text-primary"><i class="fas fa-paw me-2"></i> Quản Lý Dịch Vụ Thú Cưng</h2>
+        </div>
+        <div class="col-md-4 text-md-end">
+            @* Thay đổi "Create" thành Action để tạo mới dịch vụ *@
+            <a href="@Url.Action("CreateService", "Admin")" class="btn btn-success">
+                <i class="fas fa-plus-circle me-1"></i> Thêm Dịch Vụ Mới
+            </a>
+        </div>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center" role="alert">
+            <h4 class="alert-heading"><i class="fas fa-info-circle me-2"></i> Chưa có dịch vụ nào được thêm.</h4>
+            <p>Vui lòng nhấp vào nút "Thêm Dịch Vụ Mới" để bắt đầu.</p>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Mã Dịch Vụ</th>
+                                <th>Tên Dịch Vụ</th>
+                                <th>Giá (VND)</th>
+                                <th>Thời Lượng</th>
+                                <th>Trạng Thái</th>
+                                <th class="text-center">Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="@(item.IsActive ? "" : "table-light text-muted")">
+                                    <td>
+                                        <strong>#@item.ServiceId</strong>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold">@item.ServiceName</div>
+                                        <small class="text-muted text-truncate d-block" style="max-width: 300px;">@item.Description</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            @string.Format("{0:N0}", item.Price) VNĐ
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @item.DurationMinutes phút
+                                    </td>
+                                    <td>
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i> Hoạt Động</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger"><i class="fas fa-ban me-1"></i> Ngừng Hoạt Động</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @* Thay đổi "Edit", "Details", "Delete" thành các Action tương ứng *@
+                                        <a href="@Url.Action("EditService", "Admin", new { id = item.ServiceId })" class="btn btn-sm btn-info text-white" title="Chỉnh Sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                         <a href="@Url.Action("DeleteService", "Admin", new { id = item.ServiceId })" class="btn btn-sm btn-danger" title="Xóa">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div> 
+
+@section scripts {
+    <script>
+        // Thêm các script (ví dụ: xác nhận xóa, tìm kiếm, phân trang) nếu cần
+        function confirmDelete(serviceName) {
+            return confirm("Bạn có chắc chắn muốn xóa dịch vụ '" + serviceName + "' này không?");
+        }
+    </script>
+}

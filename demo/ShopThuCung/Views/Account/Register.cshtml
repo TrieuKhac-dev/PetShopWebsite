@@ -1,0 +1,390 @@
+﻿@model ShopThuCung.Models.ViewModel.RegisterVM
+
+@{
+    ViewBag.Title = "Register";
+    Layout = null;
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<div class="video-background">
+    <video autoplay muted loop id="bgVideo">
+        <source src="~/Images/Register/registerbackground.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="container">
+    <div class="login-box fade-in" id="registerBox">
+        <div class="logo">
+            <img src="~/Images/Layout/logo.svg" alt="Logo Shop" />
+        </div>
+
+        <h2 class="shop-name">Đăng ký Shop Thú Cưng</h2>
+
+        @* Đã XÓA logic hiển thị thông báo thành công tại đây, vì nó đã được chuyển sang Login.cshtml bằng TempData *@
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { id = "registerForm" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-grid">
+                <div class="form-column">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.UserName)
+                        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", placeholder = "Username" })
+                        @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email)
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-column">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Password)
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password", id = "Password" })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ConfirmPassword)
+                        @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "Confirm Password" })
+                        @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.PhoneNumber)
+                        @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "Phone Number" })
+                        @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">Đăng ký</button>
+        }
+
+        <div class="social-login">
+            <p>Hoặc đăng nhập bằng:</p>
+            <div class="social-buttons">
+                @using (Html.BeginForm("ExternalLogin", "Account",
+                    new { provider = "Google", ReturnUrl = ViewBag.ReturnUrl },
+                    FormMethod.Post, new { id = "googleLoginForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-social google">
+                        <i class="fa-brands fa-google"></i> Đăng nhập với Google
+                    </button>
+                }
+            </div>
+        </div>
+        <div class="link">
+            <a href="/Account/Login">Đã có tài khoản? Đăng nhập</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @@Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            // Khởi tạo validation
+            $("#registerForm").validate({
+                rules: {
+                    UserName: "required",
+                    Email: { required: true, email: true },
+                    Password: { required: true, minlength: 6 },
+                    ConfirmPassword: { equalTo: "#Password" },
+                    PhoneNumber: { required: true, digits: true, minlength: 10, maxlength: 11 }
+                },
+                // Đã XÓA submitHandler để form submit TỰ NHIÊN (Controller sẽ xử lý chuyển hướng)
+            });
+
+            // Đã XÓA logic ẩn thông báo thành công
+        });
+
+        const registerBox = document.getElementById("registerBox");
+
+        // Logic fade-out cho form đăng nhập Google
+        const googleLoginForm = document.getElementById("googleLoginForm");
+        if (googleLoginForm) {
+            googleLoginForm.addEventListener("submit", function (e) {
+                registerBox.classList.add("fade-out");
+            });
+        }
+
+        // Logic fade-out cho nút chuyển trang (Đăng nhập)
+        document.querySelector(".link a").addEventListener("click", function (e) {
+            e.preventDefault();
+            const url = this.getAttribute("href");
+            registerBox.classList.add("fade-out");
+            setTimeout(() => window.location.href = url, 500);
+        });
+    </script>
+}
+
+<style>
+    /* ... (Giữ nguyên CSS) ... */
+    .video-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: Arial,sans-serif;
+    }
+
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        position: relative;
+    }
+
+    .login-box {
+        background-color: rgba(255,255,255,0.15);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        border: 2px solid rgba(255,255,255,0.4);
+        text-align: center;
+        width: 500px;
+        max-width: 90%;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .login-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease forwards;
+        opacity: 0;
+    }
+
+    .fade-out {
+        animation: fadeOut 0.6s ease forwards;
+        opacity: 1;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+    }
+
+    .logo img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 15px;
+    }
+
+    .shop-name {
+        color: #ffd4a3;
+        font-size: 24px;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .form-grid {
+        display: flex;
+        gap: 20px;
+    }
+
+    .form-column {
+        flex: 1;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.5);
+            background-color: rgba(255,255,255,0.25);
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+            .form-group input:focus {
+                border-color: #fff;
+                box-shadow: 0 0 8px rgba(255,255,255,0.5);
+                background-color: rgba(255,255,255,0.35);
+                outline: none;
+            }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: none;
+        border: 2px solid #ffd4a3;
+        border-radius: 12px;
+        color: #ffd4a3;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 10px;
+        transition: color 0.3s;
+    }
+
+        .btn-login::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #ffd4a3;
+            transform: scale(0);
+            transform-origin: center;
+            transition: transform 0.35s;
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        .btn-login:hover {
+            color: #000;
+        }
+
+            .btn-login:hover::before {
+                transform: scale(1);
+            }
+
+    .social-login {
+        margin-top: 20px;
+        text-align: center;
+        color: #fff;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .social-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .btn-social {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 15px;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid #fff;
+        background: transparent;
+        transition: all 0.3s;
+        width: 100%;
+        cursor: pointer;
+    }
+
+        .btn-social::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #ffd4a3;
+            transform: scale(0);
+            transform-origin: center;
+            transition: transform 0.35s;
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        .btn-social:hover::before {
+            transform: scale(1);
+        }
+
+        .btn-social:hover {
+            color: #000;
+        }
+
+        .btn-social i {
+            font-size: 18px;
+        }
+
+        .btn-social.google {
+            border-color: #db4437;
+        }
+
+        .btn-social.facebook {
+            border-color: #1877F2;
+        }
+
+    @@media(max-width:600px) {
+        .form-grid {
+            flex-direction: column;
+        }
+
+        .login-box {
+            width: 90%;
+        }
+    }
+
+    .link {
+        text-align: center;
+        margin-top: 18px;
+    }
+
+        .link a {
+            color: #ffd4a3;
+            text-decoration: none;
+        }
+
+            .link a:hover {
+                text-decoration: underline;
+            }
+</style>
