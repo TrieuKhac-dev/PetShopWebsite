@@ -701,11 +701,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="Content\font\" />
     <Folder Include="Images\Accessory\" />
-    <Folder Include="Views\ChatBot\" />
-    <Folder Include="Views\ExportOrderToPDF\" />
-    <Folder Include="Views\Order\" />
-    <Folder Include="Views\PayOS\" />
-    <Folder Include="Views\Pet\" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />

@@ -20,5 +20,7 @@ namespace ShopThuCung.Models.ViewModel
         public virtual ICollection<AccessoryImage> AccessoryImage { get; set; }
         public virtual ICollection<OrderDetail> OrderDetail { get; set; }
         public virtual ICollection<Review> Review { get; set; }
+        public List<AccessoryVM> RelatedAccessories { get; set; } = new List<AccessoryVM>();
+        public double Rating { get; set; }
     }
 }

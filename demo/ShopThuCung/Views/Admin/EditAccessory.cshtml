@@ -48,7 +48,7 @@
 
             <div class="col-md-6">
                 <label class="fw-bold">Ảnh hiện tại</label>
-                <div class="p-2 border rounded bg-light" style="max-height: 350px; overflow-y: auto;">
+                <div class="p-2 border rounded bg-light" style="max-height: 600px; min-height: 180px; overflow-y: auto; min-width: 320px;">
                     @if (Model.AccessoryImage.Count == 0)
                     {
                         <p class="text-muted">Chưa có ảnh</p>
@@ -58,9 +58,9 @@
                         <div class="d-flex flex-wrap">
                             @foreach (var accImg in Model.AccessoryImage)
                             {
-                                <div class="m-2 text-center position-relative">
-                                    <img src="~/Images/Accessory/@accImg.ImagePath"
-                                         style="height: 100px; width: auto; border-radius: 6px; border: 1px solid #ccc;" />
+                                <div class="m-2 text-center position-relative" style="min-width:140px; min-height:140px;">
+                                    <img src="@Url.Content("~/Images/Accessory/" + accImg.ImagePath)"
+                                         style="max-height: 180px; max-width: 180px; border-radius: 8px; border: 2px solid #198754; background: #fff; object-fit: contain; display: block; margin: 0 auto;" />
                                     <a href="@Url.Action("DeleteAccessoryImage", "Admin", new { id = accImg.AccessoryImageId })"
                                        onclick="return confirm('Bạn có chắc muốn xóa ảnh này?');"
                                        style="position:absolute; top:0; right:0; color:red; background:white; border-radius:50%; padding:2px 5px; text-decoration:none;">

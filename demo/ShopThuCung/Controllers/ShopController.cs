@@ -1,4 +1,4 @@
-﻿    using System;
+﻿using System;
     using System.Collections.Generic;
     using System.Configuration;
     using System.Linq;
@@ -70,7 +70,8 @@
                 Price = p.Price,
                 IsActive = p.IsActive,
                 DanhMucPetName = p.DanhMucPet?.TenDanhMuc ?? "",
-                ImagePaths = p.PetImage.Any() ? p.PetImage.Select(img => img.ImagePath).ToList() : new List<string> { "no-image.png" }
+                ImagePaths = p.PetImage.Any() ? p.PetImage.Select(img => img.ImagePath).ToList() : new List<string> { "no-image.png" },
+                Rating = (p.Review != null && p.Review.Any()) ? p.Review.Average(r => (double?)r.Rating) ?? 0 : 0
             }).ToList();
 
             ViewBag.CurrentPage = page;
@@ -103,8 +104,30 @@
                             Rating = r.Rating,
                             Comment = r.Comment,
                             ReviewDate = r.ReviewDate
-                        }).ToList()
+                        }).ToList(),
+                        // RelatedPets sẽ được gán sau
                     }).FirstOrDefault();
+
+                if (petDetail != null)
+                {
+                    // Lấy các pet cùng loại, khác id hiện tại, lấy tối đa 4
+                    var relatedPets = db.Pets
+                        .Where(p => p.PetId != id && p.Type == petDetail.Type && p.IsActive)
+                        .OrderByDescending(p => p.PetId)
+                        .Take(4)
+                        .Select(p => new PetDetailVM
+                        {
+                            PetId = p.PetId,
+                            PetName = p.PetName,
+                            Type = p.Type,
+                            ShortDecription = p.ShortDecription,
+                            LongDecription = p.LongDecription,
+                            Price = p.Price,
+                            DanhMucPetName = p.DanhMucPet.TenDanhMuc,
+                            ImagePaths = p.PetImage.Select(pi => pi.ImagePath).ToList()
+                        }).ToList();
+                    petDetail.RelatedPets = relatedPets;
+                }
 
                 return View(petDetail);
             }
@@ -212,8 +235,8 @@
         }
 
         public ActionResult Accessories(string search = "", string sort = "name-asc", int page = 1, int pageSize = 12)
-            {
-                var accessoriesQuery = db.Accessory
+        {
+            var accessoriesQuery = db.Accessory
                                         .Include(a => a.PetAccessoryMapping.Select(m => m.Pet))
                                         .Include(a => a.AccessoryImage)
                                         .AsQueryable();
@@ -263,7 +286,8 @@
                     PetNames = a.PetAccessoryMapping.Select(m => m.Pet.PetName).ToList(),
                     ImagePaths = a.AccessoryImage.Any()
                         ? a.AccessoryImage.Select(img => img.ImagePath).ToList()
-                        : new List<string> { "default_accessory.jpg" }
+                        : new List<string> { "default_accessory.jpg" },
+                    Rating = (a.Review != null && a.Review.Any()) ? a.Review.Average(r => (double?)r.Rating) ?? 0 : 0
                 }).ToList();
 
                 // 5. Truyền dữ liệu ra View
@@ -279,17 +303,12 @@
 
         public ActionResult AccessoryDetail(int id)
         {
-            // Lấy UserId từ Session để kiểm tra trạng thái yêu thích
             int? userId = Session["UserId"] as int?;
 
             var accessoryDetail = db.Accessory
-                // 1. Dữ liệu liên quan đến thú cưng và hình ảnh (giữ nguyên)
                 .Include(a => a.PetAccessoryMapping.Select(m => m.Pet))
                 .Include(a => a.AccessoryImage)
-
-                // 2. THÊM BAO GỒM DỮ LIỆU ĐÁNH GIÁ (Review) và TÊN NGƯỜI DÙNG
                 .Include(a => a.Review.Select(r => r.Users))
-
                 .Where(a => a.AccessoryId == id)
                 .Select(a => new AccessoryVM
                 {
@@ -299,19 +318,31 @@
                     Price = a.Price,
                     PetNames = a.PetAccessoryMapping.Select(m => m.Pet.PetName).ToList(),
                     ImagePaths = a.AccessoryImage.Select(pi => pi.ImagePath).ToList(),
-
-                    // 3. THÊM DỮ LIỆU ĐÁNH GIÁ
                     Review = a.Review.ToList(),
-
-                    // 4. (TÙY CHỌN): Thêm logic kiểm tra yêu thích, nếu ViewModel có IsFavorite
-                    IsFavorite = userId.HasValue && a.Favorites.Any(f => f.UserId == userId.Value && f.AccessoryId == a.AccessoryId)
+                    IsFavorite = userId.HasValue && a.Favorites.Any(f => f.UserId == userId.Value && f.AccessoryId == a.AccessoryId),
+                    // RelatedAccessories sẽ gán sau
                 })
                 .FirstOrDefault();
 
             if (accessoryDetail == null)
             {
-                return HttpNotFound(); // Xử lý nếu không tìm thấy phụ kiện
+                return HttpNotFound();
             }
+
+            // Lấy các phụ kiện cùng danh mục, khác id hiện tại, lấy tối đa 4
+            var relatedAccessories = db.Accessory
+                .Where(a => a.AccessoryId != id && a.DanhMucAccessoryId == db.Accessory.Where(x => x.AccessoryId == id).Select(x => x.DanhMucAccessoryId).FirstOrDefault() && a.IsActive)
+                .OrderByDescending(a => a.AccessoryId)
+                .Take(4)
+                .Select(a => new AccessoryVM
+                {
+                    AccessoryId = a.AccessoryId,
+                    AccessoryName = a.AccessoryName,
+                    Description = a.Description,
+                    Price = a.Price,
+                    ImagePaths = a.AccessoryImage.Select(pi => pi.ImagePath).ToList()
+                }).ToList();
+            accessoryDetail.RelatedAccessories = relatedAccessories;
 
             return View(accessoryDetail);
         }
@@ -369,7 +400,8 @@
                     LongDecription = p.LongDecription,
                     Price = p.Price,
                     DanhMucPetName = p.DanhMucPet?.TenDanhMuc ?? "",
-                    ImagePaths = p.PetImage.Any() ? p.PetImage.Select(i => i.ImagePath).ToList() : new List<string> { "no-image.png" }
+                    ImagePaths = p.PetImage.Any() ? p.PetImage.Select(i => i.ImagePath).ToList() : new List<string> { "no-image.png" },
+                    Rating = (p.Review != null && p.Review.Any()) ? p.Review.Average(r => (double?)r.Rating) ?? 0 : 0
                 }).ToList();
 
                 ViewBag.CurrentPage = page;
@@ -436,7 +468,8 @@
                     Description = a.Description,
                     Price = a.Price,
                     PetNames = a.PetAccessoryMapping.Select(m => m.Pet.PetName).ToList(),
-                    ImagePaths = a.AccessoryImage.Any() ? a.AccessoryImage.Select(img => img.ImagePath).ToList() : new List<string> { "no-image.png" }
+                    ImagePaths = a.AccessoryImage.Any() ? a.AccessoryImage.Select(img => img.ImagePath).ToList() : new List<string> { "no-image.png" },
+                    Rating = (a.Review != null && a.Review.Any()) ? a.Review.Average(r => (double?)r.Rating) ?? 0 : 0
                 }).ToList();
 
                 ViewBag.CurrentPage = page;
@@ -449,7 +482,66 @@
                 return View(accessoryVMList);
             }
 
+        [HttpGet]
+        public JsonResult GetTopPets(string type)
+        {
+            // Lấy top 5 thú cưng bán chạy nhất theo loại
+            var data = db.Pets
+                .Where(x => x.Type == type && x.IsActive)
+                .Select(p => new
+                {
+                    p.PetId,
+                    p.PetName,
+                    p.Price,
+                    // Đếm số lượng đã bán từ OrderDetail
+                    SoldCount = db.OrderDetail
+                        .Where(od => od.PetId == p.PetId)
+                        .Sum(od => (int?)od.Quantity) ?? 0
+                })
+                .OrderByDescending(x => x.SoldCount)  // Sắp xếp theo số lượng bán
+                .ThenByDescending(x => x.PetId)       // Nếu bằng nhau thì lấy mới nhất
+                .Take(5)
+                .Select(x => new
+                {
+                    x.PetId,
+                    x.PetName,
+                    x.Price
+                })
+                .ToList();
 
-
+            return Json(data, JsonRequestBehavior.AllowGet);
         }
+
+        [HttpGet]
+        public JsonResult GetTopAccessories(int categoryId)
+        {
+            // Lấy top 5 phụ kiện bán chạy nhất theo danh mục
+            var data = db.Accessory
+                .Where(x => x.DanhMucAccessoryId == categoryId)
+                .Select(a => new
+                {
+                    a.AccessoryId,
+                    a.AccessoryName,
+                    a.Price,
+                    // Đếm số lượng đã bán từ OrderDetail
+                    SoldCount = db.OrderDetail
+                        .Where(od => od.AccessoryId == a.AccessoryId)
+                        .Sum(od => (int?)od.Quantity) ?? 0
+                })
+                .OrderByDescending(x => x.SoldCount)      // Sắp xếp theo số lượng bán
+                .ThenByDescending(x => x.AccessoryId)     // Nếu bằng nhau thì lấy mới nhất
+                .Take(5)
+                .Select(x => new
+                {
+                    x.AccessoryId,
+                    x.AccessoryName,
+                    x.Price
+                })
+                .ToList();
+
+            return Json(data, JsonRequestBehavior.AllowGet);
+        }
+
     }
+    }
+

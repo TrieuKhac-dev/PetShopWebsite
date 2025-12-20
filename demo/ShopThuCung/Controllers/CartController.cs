@@ -244,7 +244,8 @@ namespace ShopThuCung.Controllers
         }
 
         // ====================== Checkout ======================
-        public ActionResult Checkout()
+        [HttpPost]
+        public ActionResult Checkout(string selectedIds)
         {
             var userId = GetCurrentUserId();
             if (userId == null) return RedirectToAction("Login", "Account");
@@ -257,9 +258,28 @@ namespace ShopThuCung.Controllers
                 return RedirectToAction("Index");
             }
 
-            decimal totalAmount = order.OrderDetail.Sum(d => d.Price * d.Quantity);
+            List<int> selectedIdList = new List<int>();
+            if (!string.IsNullOrEmpty(selectedIds))
+            {
+                selectedIdList = selectedIds.Split(',').Select(int.Parse).ToList();
+            }
+
+            // Lọc các OrderDetail chỉ giữ lại sản phẩm được chọn
+            var selectedDetails = order.OrderDetail.Where(d =>
+                (d.PetId != null && selectedIdList.Contains(d.PetId.Value)) || (d.AccessoryId != null && selectedIdList.Contains(d.AccessoryId.Value))
+            ).ToList();
+
+            if (!selectedDetails.Any())
+            {
+                TempData["Message"] = "Vui lòng chọn ít nhất 1 sản phẩm để thanh toán!";
+                return RedirectToAction("Index");
+            }
+
+            decimal totalAmount = selectedDetails.Sum(d => d.Price * d.Quantity);
             ViewBag.TotalAmount = totalAmount.ToString("N0");
             ViewBag.OrderId = order.OrderId;
+            // Lưu danh sách id đã chọn vào TempData để dùng ở bước xác nhận thanh toán
+            TempData["SelectedIds"] = selectedIds;
             return View();
         }
 
@@ -273,7 +293,23 @@ namespace ShopThuCung.Controllers
                                  .FirstOrDefault(o => o.OrderId == orderId && o.UserId == userId);
             if (order == null) return RedirectToAction("Index");
 
-            int totalAmount = order.OrderDetail.Sum(d => d.Price * d.Quantity);
+            // Lấy danh sách id đã chọn từ TempData
+            List<int> selectedIdList = new List<int>();
+            if (TempData["SelectedIds"] != null)
+            {
+                string selectedIds = TempData["SelectedIds"].ToString();
+                if (!string.IsNullOrEmpty(selectedIds))
+                {
+                    selectedIdList = selectedIds.Split(',').Select(int.Parse).ToList();
+                }
+            }
+
+            // Lọc các OrderDetail chỉ giữ lại sản phẩm được chọn
+            var selectedDetails = order.OrderDetail.Where(d =>
+                (d.PetId != null && selectedIdList.Contains(d.PetId.Value)) || (d.AccessoryId != null && selectedIdList.Contains(d.AccessoryId.Value))
+            ).ToList();
+
+            int totalAmount = selectedDetails.Sum(d => d.Price * d.Quantity);
 
             order.TotalAmount = totalAmount;
             order.Address = address;

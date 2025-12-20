@@ -412,6 +412,103 @@
             #send-btn:hover {
                 background-color: #ba8383;
             }
+
+        /* ================= DROPDOWN MENU 2 CẤP ================= */
+        .nav-dropdown {
+            position: relative;
+        }
+
+            .nav-dropdown > a::before,
+            .nav-dropdown > a::after,
+            .dropdown-menu-custom a::before,
+            .dropdown-menu-custom a::after {
+                display: none;
+            }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 55px;
+            left: 0;
+            min-width: 260px;
+            background: #fff;
+            border-radius: 14px;
+            padding: 10px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all .25s ease;
+            z-index: 999;
+        }
+
+        .nav-dropdown:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu-custom li {
+            margin: 0;
+        }
+
+        .dropdown-menu-custom a {
+            font-size: 16px;
+            font-weight: normal;
+            padding: 10px 20px;
+            display: block;
+            color: #333;
+        }
+
+            .dropdown-menu-custom a:hover {
+                background: #f6f0f0;
+                color: #523232;
+            }
+
+        .dropdown-title {
+            font-weight: bold;
+            color: #523232;
+            padding: 8px 20px;
+            border-bottom: 1px solid #e7dede;
+            margin-bottom: 5px;
+        }
+
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .dropdown-level-3 {
+            position: absolute;
+            top: 0;
+            left: 260px;
+            width: 320px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.18);
+            padding: 10px;
+            display: none;
+        }
+
+        .sub-dropdown:hover .dropdown-level-3 {
+            display: block;
+        }
+
+        .menu-products li {
+            list-style: none;
+            margin: 8px 0;
+        }
+
+        .menu-products a {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .menu-products img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
     </style>
 </head>
 <body>
@@ -437,8 +534,57 @@
             <div class="col-7 d-flex justify-content-center align-items-center">
                 <ul class="d-flex justify-content-between align-content-center">
                     <li><a href="@Url.Action("Index", "Home")">Trang Chủ</a></li>
-                    <li><a href="@Url.Action("Pets", "Shop")">Thú cưng</a></li>
-                    <li><a href="@Url.Action("Accessories", "Shop")">Phụ kiện</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/Shop/Pets">Thú cưng</a>
+                        <ul class="dropdown-menu-custom">
+
+                            <li class="sub-dropdown" data-type="Chó">
+                                <a href="/Shop/DanhMucPets/1">🐶 Chó</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+
+                            <li class="sub-dropdown" data-type="Mèo">
+                                <a href="/Shop/DanhMucPets/2">🐱 Mèo</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="/Shop/Accessories">Phụ kiện</a>
+                        <ul class="dropdown-menu-custom">
+
+                            <li class="sub-dropdown" data-category="1">
+                                <a href="/Shop/DanhMucAccessory/1">Dây dắt & vòng cổ</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+
+                            <li class="sub-dropdown" data-category="2">
+                                <a href="/Shop/DanhMucAccessory/2">Đồ chơi & phụ kiện giải trí</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+                            <li class="sub-dropdown" data-category="3">
+                                <a href="/Shop/DanhMucAccessory/3">Giường, đệm & thảm</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+                            <li class="sub-dropdown" data-category="4">
+                                <a href="/Shop/DanhMucAccessory/4">Thức ăn & dinh dưỡng</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+                            <li class="sub-dropdown" data-category="5">
+                                <a href="/Shop/DanhMucAccessory/5">Thuốc & sức khỏe</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+                            <li class="sub-dropdown" data-category="6">
+                                <a href="/Shop/DanhMucAccessory/6">Vận chuyển & balo</a>
+                                <div class="dropdown-level-3"></div>
+                            </li>
+
+                        </ul>
+                    </li>
+
+
                     <li><a href="@Url.Action("About", "Home")">Về chúng tôi</a></li>
                     <li><a href="@Url.Action("Service", "Home")">Dịch vụ</a></li>
                     <li><a href="@Url.Action("Index", "Support")">Trợ giúp</a></li>
@@ -568,14 +714,18 @@
     const settingsIcon = document.getElementById("settingsIcon");
     const settingsMenu = document.getElementById("settingsMenu");
 
-    settingsIcon.addEventListener("click", function (e) {
-        e.stopPropagation();
-        settingsMenu.classList.toggle("show");
-    });
+    if (settingsIcon && settingsMenu) {
+        settingsIcon.addEventListener("click", function (e) {
+            e.stopPropagation();
+            settingsMenu.classList.toggle("show");
+        });
+    }
 
-    document.addEventListener("click", function () {
-        settingsMenu.classList.remove("show");
-    });
+    if (settingsMenu) {
+        document.addEventListener("click", function () {
+            settingsMenu.classList.remove("show");
+        });
+    }
 
     // Logic hiển thị thông báo (Giữ nguyên)
     $(document).ready(function () {
@@ -603,134 +753,192 @@
     const sendBtn = document.getElementById('send-btn');
     const chatBotUrl = '@Url.Action("Ask", "ChatBot")';
 
-    // 1. Hàm thêm tin nhắn vào khung chat (Xử lý Markdown, Quick Replies, Link)
-    function appendMessage(sender, message) {
+    if (chatbotToggleBtn && chatbotWindow && chatMessages && userInput && sendBtn) {
+        function appendMessage(sender, message) {
 
-        // Tách message và suggestions (dùng ||| làm delimiter)
-        const parts = message.split('\n\n|||');
-        let processedMessage = parts[0];
-        const suggestions = parts.length > 1 ? parts[1].split('|') : [];
+            const parts = message.split('\n\n|||');
+            let processedMessage = parts[0];
+            const suggestions = parts.length > 1 ? parts[1].split('|') : [];
 
-        const messageWrapper = document.createElement('div');
-        messageWrapper.classList.add('message');
-        messageWrapper.classList.add(sender + '-message');
+            const messageWrapper = document.createElement('div');
+            messageWrapper.classList.add('message');
+            messageWrapper.classList.add(sender + '-message');
 
-        // --- XỬ LÝ MARKDOWN ---
-
-        // 1. Xử lý Markdown Link: [Text](URL) thành <a href="URL" target="_blank">Text</a>
-        if (sender === 'bot') {
-            processedMessage = processedMessage.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, (match, text, url) => {
-                // Link trong bot message: nổi bật hơn một chút
-                return `<a href="${url}" target="_blank" style="color:#523232; text-decoration:underline; font-weight:bold;">${text}</a>`;
-            });
-        }
-
-        // 2. Xử lý Markdown Bold: **Text** thành <strong>Text</strong>
-        processedMessage = processedMessage.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-
-        // 3. Xử lý Markdown List (C# dùng `* `): thành dấu bullet đẹp hơn
-        processedMessage = processedMessage.replace(/\n\*\s/g, '<br/> <span style="color:#523232; font-weight:bold;">• </span> ');
-
-        // 4. Xử lý xuống dòng: Thay thế \n thành <br/>
-        processedMessage = processedMessage.replace(/\n/g, '<br/>');
-
-        messageWrapper.innerHTML = processedMessage;
-
-        // --- CHÈN TIN NHẮN VÀO KHUNG CHAT ---
-        // Sử dụng một container bên trong chatMessages để chứa các tin nhắn và gợi ý
-        const container = chatMessages.querySelector('div') || document.createElement('div');
-        if (!chatMessages.contains(container)) {
-            chatMessages.appendChild(container);
-        }
-        container.appendChild(messageWrapper);
-
-        // --- XỬ LÝ QUICK REPLIES (Gợi ý) ---
-        if (suggestions.length > 0 && sender === 'bot') {
-            const suggestionsWrapper = document.createElement('div');
-            suggestionsWrapper.classList.add('suggestions-container');
-
-            // Inline CSS cho Quick Reply
-            suggestionsWrapper.style.cssText = 'display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; margin-left:10px;';
-
-            suggestions.forEach(text => {
-                if (text.trim() === '') return;
-                const button = document.createElement('button');
-                button.textContent = text.trim();
-                button.classList.add('quick-reply-btn');
-
-                // Inline CSS cho Quick Reply Button
-                button.style.cssText = 'background:#ba8383; color:white; border:none; padding:5px 10px; border-radius:15px; cursor:pointer; font-size:12px; transition:background-color 0.2s; outline:none; white-space:nowrap;';
-
-                // Gắn sự kiện click để gửi tin nhắn
-                button.addEventListener('click', function() {
-                    userInput.value = text.trim();
-                    sendMessage();
+            if (sender === 'bot') {
+                processedMessage = processedMessage.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, (match, text, url) => {
+                    return `<a href="${url}" target="_blank" style="color:#523232; text-decoration:underline; font-weight:bold;">${text}</a>`;
                 });
-                suggestionsWrapper.appendChild(button);
-            });
-            container.appendChild(suggestionsWrapper);
+            }
+
+            processedMessage = processedMessage.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            processedMessage = processedMessage.replace(/\n\*\s/g, '<br/> <span style="color:#523232; font-weight:bold;">• </span> ');
+
+            processedMessage = processedMessage.replace(/\n/g, '<br/>');
+
+            messageWrapper.innerHTML = processedMessage;
+            const container = chatMessages.querySelector('div') || document.createElement('div');
+            if (!chatMessages.contains(container)) {
+                chatMessages.appendChild(container);
+            }
+            container.appendChild(messageWrapper);
+
+            if (suggestions.length > 0 && sender === 'bot') {
+                const suggestionsWrapper = document.createElement('div');
+                suggestionsWrapper.classList.add('suggestions-container');
+
+                suggestionsWrapper.style.cssText = 'display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; margin-left:10px;';
+
+                suggestions.forEach(text => {
+                    if (text.trim() === '') return;
+                    const button = document.createElement('button');
+                    button.textContent = text.trim();
+                    button.classList.add('quick-reply-btn');
+
+                    button.style.cssText = 'background:#ba8383; color:white; border:none; padding:5px 10px; border-radius:15px; cursor:pointer; font-size:12px; transition:background-color 0.2s; outline:none; white-space:nowrap;';
+
+                    button.addEventListener('click', function() {
+                        userInput.value = text.trim();
+                        sendMessage();
+                    });
+                    suggestionsWrapper.appendChild(button);
+                });
+                container.appendChild(suggestionsWrapper);
+            }
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
-        // Cuộn xuống tin nhắn mới nhất
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (message === '') return;
 
-    // 2. Hàm gửi tin nhắn và nhận phản hồi
-    function sendMessage() {
-        const message = userInput.value.trim();
-        if (message === '') return;
+            appendMessage('user', message);
+            userInput.value = '';
+            sendBtn.disabled = true;
+            userInput.disabled = true;
 
-        // Hiển thị tin nhắn người dùng
-        appendMessage('user', message);
-        userInput.value = '';
+            $.ajax({
+                url: chatBotUrl,
+                type: 'POST',
+                data: { message: message },
+                success: function (response) {
+                    appendMessage('bot', response.response);
+                },
+                error: function () {
+                    appendMessage('bot', 'Xin lỗi, tôi gặp lỗi khi xử lý yêu cầu của bạn.');
+                },
+                complete: function() {
+                    // Bật lại input/send button
+                    sendBtn.disabled = false;
+                    userInput.disabled = false;
+                    userInput.focus();
+                }
+            });
+        }
 
-        // Vô hiệu hóa input/send button khi đang chờ phản hồi
-        sendBtn.disabled = true;
-        userInput.disabled = true;
-
-        // Gửi AJAX request
-        $.ajax({
-            url: chatBotUrl,
-            type: 'POST',
-            data: { message: message },
-            success: function (response) {
-                appendMessage('bot', response.response);
-            },
-            error: function () {
-                appendMessage('bot', 'Xin lỗi, tôi gặp lỗi khi xử lý yêu cầu của bạn.');
-            },
-            complete: function() {
-                // Bật lại input/send button
-                sendBtn.disabled = false;
-                userInput.disabled = false;
+        // 3. Sự kiện
+        chatbotToggleBtn.addEventListener('click', function () {
+            const isShown = chatbotWindow.style.display === 'flex';
+            chatbotWindow.style.display = isShown ? 'none' : 'flex';
+            if (!isShown) {
                 userInput.focus();
+                if (chatMessages.innerHTML.trim() === '') {
+                     // Gửi tin nhắn chào mừng kèm gợi ý
+                     const initialMsg = "Chào bạn! Tôi là trợ lý ShopPet. Bạn muốn tìm hiểu về thú cưng, phụ kiện, hay danh mục nào?\n\n|||Danh mục Pet|Danh mục Phụ kiện|Hỏi về giá";
+                     appendMessage('bot', initialMsg);
+                }
+            }
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        userInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+                e.preventDefault();
             }
         });
     }
+        $(document).ready(function () {
 
-    // 3. Sự kiện
-    chatbotToggleBtn.addEventListener('click', function () {
-        const isShown = chatbotWindow.style.display === 'flex';
-        chatbotWindow.style.display = isShown ? 'none' : 'flex';
-        if (!isShown) {
-            userInput.focus();
-            if (chatMessages.innerHTML.trim() === '') {
-                 // Gửi tin nhắn chào mừng kèm gợi ý
-                 const initialMsg = "Chào bạn! Tôi là trợ lý ShopPet. Bạn muốn tìm hiểu về thú cưng, phụ kiện, hay danh mục nào?\n\n|||Danh mục Pet|Danh mục Phụ kiện|Hỏi về giá";
-                 appendMessage('bot', initialMsg);
+            $(".sub-dropdown").one("mouseenter", function () {
+
+                let box = $(this).find(".dropdown-level-3");
+                if (box.children().length > 0) return;
+
+                box.html("<p style='padding: 10px;'>Đang tải...</p>");
+
+                // PET
+                if ($(this).data("type")) {
+                    let petType = $(this).data("type");
+                    console.log("Loading pets for type:", petType);
+                    
+                    $.ajax({
+                        url: "/Shop/GetTopPets",
+                        type: "GET",
+                        data: { type: petType },
+                        dataType: "json",
+                        success: function (data) {
+                            console.log("Pet data received:", data);
+                            render(box, data, "pet");
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error loading pets:", status, error);
+                            box.html("<p style='padding: 10px; color: red;'>Lỗi tải dữ liệu</p>");
+                        }
+                    });
+                }
+
+                // ACCESSORY
+                if ($(this).data("category")) {
+                    let categoryId = $(this).data("category");
+                    console.log("Loading accessories for category:", categoryId);
+                    
+                    $.ajax({
+                        url: "/Shop/GetTopAccessories",
+                        type: "GET",
+                        data: { categoryId: categoryId },
+                        dataType: "json",
+                        success: function (data) {
+                            console.log("Accessory data received:", data);
+                            render(box, data, "acc");
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error loading accessories:", status, error);
+                            box.html("<p style='padding: 10px; color: red;'>Lỗi tải dữ liệu</p>");
+                        }
+                    });
+                }
+            });
+
+            function render(box, data, type) {
+                let html = "<ul style='list-style: none; padding: 0; margin: 0;'>";
+
+                if (!data || data.length === 0) {
+                    html += "<li style='padding: 10px;'>Không có sản phẩm</li>";
+                } else {
+                    $.each(data, function (i, item) {
+
+                        let id = type === "pet" ? item.PetId : item.AccessoryId;
+                        let name = type === "pet" ? item.PetName : item.AccessoryName;
+                        let price = item.Price || 0;
+
+                        html += `
+                    <li style='margin: 8px 0;'>
+                        <a href="${type === "pet" ? "/Shop/PetDetail/" : "/Shop/AccessoryDetail/"}${id}" 
+                           style='display: block; padding: 8px 12px; text-decoration: none; color: #333;'>
+                            <span style='font-weight: 500;'>${name}</span><br/>
+                            <strong style='color: #523232;'>${price.toLocaleString('vi-VN')} đ</strong>
+                        </a>
+                    </li>`;
+                    });
+                }
+
+                html += "</ul>";
+                box.html(html);
             }
-        }
-    });
-
-    sendBtn.addEventListener('click', sendMessage);
-
-    userInput.addEventListener('keypress', function (e) {
-        if (e.key === 'Enter') {
-            sendMessage();
-            e.preventDefault();
-        }
-    });
-
+        });
     </script>
 </body>
 </html>

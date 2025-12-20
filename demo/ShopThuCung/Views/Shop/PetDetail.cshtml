@@ -77,14 +77,29 @@
 
             <hr class="detail-divider" />
 
-            <h5 class="section-title">Thông tin chi tiết</h5>
-            <dl class="row detail-specs">
-                <dt class="col-sm-4"><i class="fa-solid fa-paw icon-sm"></i> Loại</dt>
-                <dd class="col-sm-8">@Model.Type</dd>
+            <div class="detail-info-section">
+                <button
+                    class="btn btn-outline-secondary w-100 text-start detail-toggle-btn"
+                    type="button"
+                    id="detailToggleBtn"
+                    onmouseover="this.style.backgroundColor='#cbaf94'; this.style.borderColor='#cbaf94'; this.style.color='#000';"
+                    onmouseout="this.style.backgroundColor=''; this.style.borderColor=''; this.style.color='';"
+                >
+                    <i class="fa-solid fa-chevron-down me-2"></i>
+                    <strong>Xem thêm</strong>
+                </button>
 
-                <dt class="col-sm-4"><i class="fa-solid fa-book icon-sm"></i> Mô tả</dt>
-                <dd class="col-sm-8">@Model.LongDecription</dd>
-            </dl>
+                
+                <div id="detailContent" class="detail-content" style="display: none; margin-top: 15px; height: 110px; border-radius: 20px">
+                    <dl class="row detail-specs" style="padding: 15px;">
+                        <dt style="padding-left: 10px !important;" class="col-sm-4"><i class="fa-solid fa-paw icon-sm"></i> Loại</dt>
+                        <dd class="col-sm-8">@Model.Type</dd>
+
+                        <dt style="padding-left: 10px !important;" class="col-sm-4"><i class="fa-solid fa-book icon-sm"></i> Mô tả</dt>
+                        <dd class="col-sm-8">@Model.LongDecription</dd>
+                    </dl>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -172,6 +187,32 @@
             }
         </div>
     </div>
+
+    <!-- SẢN PHẨM LIÊN QUAN -->
+    @if (Model.RelatedPets != null && Model.RelatedPets.Count > 0)
+    {
+        <div class="related-products-section mt-5">
+            <h4 class="section-title mb-4"><i class="fa-solid fa-paw"></i> Sản phẩm liên quan</h4>
+            <div class="row g-4">
+                @foreach (var pet in Model.RelatedPets.Take(4))
+                {
+                    <div class="col-12 col-sm-6 col-md-3">
+                        <div class="card h-100 shadow-sm border-0 related-product-card">
+                            <a href="@Url.Action("PetDetail", "Shop", new { id = pet.PetId })" class="text-decoration-none">
+                                <img src="@Url.Content("~/Images/Pets/" + (pet.ImagePaths != null && pet.ImagePaths.Count > 0 ? pet.ImagePaths[0] : "no-image.png"))" class="card-img-top related-img" alt="@pet.PetName" />
+                                <div class="card-body p-3">
+                                    <h6 class="card-title mb-2 text-dark">@pet.PetName</h6>
+                                    <div class="text-muted small mb-1"><i class="fa-solid fa-tag"></i> @pet.DanhMucPetName</div>
+                                    <div class="fw-bold text-brown">@pet.Price.ToString("N0") VNĐ</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
 </div>
 
 <script>
@@ -471,4 +512,75 @@
         color: var(--color-dark-brown);
         font-weight: 600;
     }
+
+    /* --- DETAIL TOGGLE BUTTON --- */
+    .detail-toggle-btn {
+        position: relative;
+        transition: all 0.3s ease;
+        border: 1px solid #ba8383;
+        color: #523232;
+    }
+
+        .detail-toggle-btn:hover {
+            background-color: #f5f5f5;
+            border-color: #523232;
+        }
+
+    #detailToggleIcon {
+        transition: transform 0.3s ease;
+    }
+
+    #detailToggleIcon.rotate {
+        transform: rotate(180deg);
+    }
+
+    .detail-content {
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    /* --- SẢN PHẨM LIÊN QUAN --- */
+    .related-products-section {
+        background: #fff8f2;
+        border-radius: 18px;
+        padding: 32px 18px 18px 18px;
+        box-shadow: 0 2px 12px rgba(212,184,157,0.08);
+    }
+    .related-product-card {
+        border-radius: 14px;
+        transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .related-product-card:hover {
+        box-shadow: 0 6px 24px rgba(212,184,157,0.18);
+        transform: translateY(-4px) scale(1.03);
+    }
+    .related-img {
+        height: 180px;
+        object-fit: cover;
+        border-radius: 14px 14px 0 0;
+        background: #f5f5f5;
+    }
+    .text-brown {
+        color: #523232;
+    }
 </style>
+
+<script>
+    $(document).ready(function () {
+        // Toggle detail information
+        $('#detailToggleBtn').click(function () {
+            var content = $('#detailContent');
+            var icon = $('#detailToggleIcon');
+            
+            if (content.is(':visible')) {
+                content.slideUp(300);
+                icon.removeClass('rotate');
+                icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+            } else {
+                content.slideDown(300);
+                icon.addClass('rotate');
+                icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+            }
+        });
+    });
+</script>

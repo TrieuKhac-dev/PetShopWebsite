@@ -19,6 +19,7 @@ namespace ShopThuCung.Models.ViewModel
 
         public List<string> ImagePaths { get; set; } = new List<string>();
         public List<ReviewVM> Reviews { get; set; } = new List<ReviewVM>();
+        public List<PetDetailVM> RelatedPets { get; set; } = new List<PetDetailVM>();
 
         public int Rating => Reviews != null && Reviews.Count > 0 ? (int)Math.Round(Reviews.Average(r => r.Rating)) : 0;
 

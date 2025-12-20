@@ -17,6 +17,7 @@ namespace ShopThuCung.Models
         public int StockQuantity { get; set; }
         public int Price { get; set; }
         public int DanhMucAccessoryId { get; set; }
+        public bool IsActive { get; set; }
 
         public virtual DanhMucAccessory DanhMucAccessory { get; set; }
         public virtual ICollection<AccessoryImage> AccessoryImage { get; set; }

@@ -33,6 +33,9 @@ namespace ShopThuCung.Models.ViewModel
 
         [Display(Name = "Ảnh")]
         public List<string> ImagePaths { get; set; } = new List<string>();
+
+        [Display(Name = "Đánh giá")]
+        public double Rating { get; set; }
     }
 
 }

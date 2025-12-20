@@ -83,13 +83,16 @@
                         </div>
 
                         <div class="col-12">
-                            <div class="form-check form-switch mt-2">
-                                @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input", role = "switch", id = "IsActiveSwitch", @checked = "checked" })
-                                <label class="form-check-label" for="IsActiveSwitch">
-                                    <i class="text-info"></i> Kích hoạt dịch vụ ngay sau khi tạo
-                                </label>
-                                <small class="d-block text-muted">Bỏ chọn nếu bạn muốn dịch vụ ở trạng thái nháp.</small>
+                            <label class="form-label">Trạng Thái</label><br />
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="IsActive" id="active1" value="true" checked />
+                                <label class="form-check-label" for="active1">Hoạt Động</label>
                             </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="IsActive" id="active0" value="false" />
+                                <label class="form-check-label" for="active0">Ngừng Hoạt Động</label>
+                            </div>
+                            <small class="d-block text-muted">Chọn trạng thái hoạt động cho dịch vụ.</small>
                         </div>
 
                         <div class="col-12">

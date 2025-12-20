@@ -187,6 +187,9 @@
 
 <div class="container mt-4 cart-container">
     <div class="cart-title">🛍️ Giỏ hàng của bạn</div>
+    <div style="margin-bottom: 10px;">
+        <input type="checkbox" id="checkAll" onclick="toggleCheckAll(this)" checked> <label for="checkAll"><b>Mua tất cả</b></label>
+    </div>
 
     @if (Model == null || !Model.Any())
     {
@@ -200,6 +203,7 @@
             <table>
                 <thead>
                     <tr>
+                        <th style="width:40px;"></th>
                         <th style="width:100px;">Ảnh</th>
                         <th>Sản phẩm</th>
                         <th style="width:140px;">Giá</th>
@@ -209,19 +213,19 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model)
+                    @for (int idx = 0; idx < Model.Count; idx++)
                     {
+                        var item = Model[idx];
                         <tr>
+                            <td>
+                                <input type="checkbox" class="cart-item-checkbox" name="selectedItems" value="@item.Id" data-idx="@idx" checked onchange="updateTotal()" />
+                            </td>
                             <td>
                                 <img src="~/Images/Allproduct/@item.ImagePath" class="cart-img" />
                             </td>
-
                             <td class="product-name">@item.Name (@item.Type)</td>
-
                             <td class="price">@item.Price.ToString("N0") ₫</td>
-
-                            <td class="total">@item.TotalPrice.ToString("N0") ₫</td>
-
+                            <td class="total" data-total="@item.TotalPrice">@item.TotalPrice.ToString("N0") ₫</td>
                             <td>
                                 <div class="dot-menu">
                                     <button type="button" class="dot-btn" onclick="toggleMenu(@item.Id)">
@@ -237,7 +241,6 @@
                                     </div>
                                 </div>
                             </td>
-
                             <td>
                                 <form action="@Url.Action("UpdateQuantity", "Cart")" method="post" class="qty-box">
                                     <input type="hidden" name="id" value="@item.Id" />
@@ -254,11 +257,12 @@
 
         <div class="summary-card">
             Tổng tiền:
-            <span>@ViewBag.Total.ToString("N0") ₫</span>
+            <span id="totalAmount">@ViewBag.Total.ToString("N0") ₫</span>
         </div>
 
         <form method="post" action="@Url.Action("Checkout", "Cart")">
-            <button type="submit" class="btn btn-success checkout-btn">
+            <input type="hidden" id="selectedIds" name="selectedIds" />
+            <button type="submit" class="btn btn-success checkout-btn" onclick="return submitSelected()">
                 Thanh toán ngay
             </button>
         </form>
@@ -266,6 +270,54 @@
 </div>
 
 <script>
+        function updateTotal() {
+            let total = 0;
+            document.querySelectorAll('.cart-item-checkbox').forEach((cb, idx) => {
+                if (cb.checked) {
+                    let row = cb.closest('tr');
+                    let totalCell = row.querySelector('.total');
+                    let value = parseInt(totalCell.getAttribute('data-total'));
+                    total += value;
+                }
+            });
+            document.getElementById('totalAmount').innerText = total.toLocaleString('vi-VN') + ' ₫';
+        }
+
+        function toggleCheckAll(source) {
+            let checked = source.checked;
+            document.querySelectorAll('.cart-item-checkbox').forEach(cb => {
+                cb.checked = checked;
+            });
+            updateTotal();
+        }
+
+        // Khi load trang, cập nhật tổng tiền ban đầu
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTotal();
+            // Đồng bộ trạng thái checkAll
+            let all = document.querySelectorAll('.cart-item-checkbox');
+            let checked = Array.from(all).every(x => x.checked);
+            document.getElementById('checkAll').checked = checked;
+            // Gắn sự kiện change cho từng checkbox
+            all.forEach(cb => {
+                cb.addEventListener('change', function() {
+                    let allCbs = document.querySelectorAll('.cart-item-checkbox');
+                    let allChecked = Array.from(allCbs).every(x => x.checked);
+                    document.getElementById('checkAll').checked = allChecked;
+                    updateTotal();
+                });
+            });
+        });
+
+        function submitSelected() {
+            let ids = Array.from(document.querySelectorAll('.cart-item-checkbox:checked')).map(cb => cb.value);
+            if (ids.length === 0) {
+                alert('Vui lòng chọn ít nhất 1 sản phẩm để thanh toán!');
+                return false;
+            }
+            document.getElementById('selectedIds').value = ids.join(',');
+            return true;
+        }
     function toggleMenu(id) {
         document.querySelectorAll('.dot-dropdown').forEach(m => m.style.display = 'none');
         const menu = document.getElementById('menu-' + id);

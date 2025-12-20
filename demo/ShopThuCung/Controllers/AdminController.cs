@@ -469,7 +469,32 @@ namespace ShopThuCung.Controllers
                 model.AccessoryName = model.AccessoryName.Trim();
                 db.Accessory.Add(model);
                 db.SaveChanges();
-                // phần upload ảnh giữ nguyên
+                // Bổ sung: upload ảnh phụ kiện
+                if (images != null)
+                {
+                    string folder = Server.MapPath("~/Images/Accessory");
+                    if (!Directory.Exists(folder)) Directory.CreateDirectory(folder);
+                    foreach (var img in images.Where(i => i != null && i.ContentLength > 0))
+                    {
+                        string fileName = Path.GetFileName(img.FileName);
+                        string path = Path.Combine(folder, fileName);
+                        // Tránh trùng tên file
+                        if (System.IO.File.Exists(path))
+                        {
+                            fileName = Path.GetFileNameWithoutExtension(fileName)
+                                     + "_" + DateTime.Now.Ticks
+                                     + Path.GetExtension(fileName);
+                            path = Path.Combine(folder, fileName);
+                        }
+                        img.SaveAs(path);
+                        db.AccessoryImage.Add(new AccessoryImage
+                        {
+                            AccessoryId = model.AccessoryId,
+                            ImagePath = fileName
+                        });
+                    }
+                    db.SaveChanges();
+                }
                 TempData["Message"] = "Thêm Accessory thành công!";
                 return RedirectToAction("AccessoryList");
             }
@@ -484,9 +509,8 @@ namespace ShopThuCung.Controllers
 
         public ActionResult EditAccessory(int id)
         {
-            var acc = db.Accessory.Find(id);
+            var acc = db.Accessory.Include("AccessoryImage").FirstOrDefault(a => a.AccessoryId == id);
             if (acc == null) return HttpNotFound();
-            
             ViewBag.DanhMucAccessoryList = new SelectList(db.DanhMucAccessory, "DanhMucAccessoryId", "TenDanhMuc", acc.DanhMucAccessoryId);
             return View(acc);
         }
@@ -522,7 +546,32 @@ namespace ShopThuCung.Controllers
                 acc.DanhMucAccessoryId = model.DanhMucAccessoryId;
 
                 db.SaveChanges();
-                // upload ảnh giữ nguyên
+                // Bổ sung: upload ảnh phụ kiện khi chỉnh sửa
+                if (images != null)
+                {
+                    string folder = Server.MapPath("~/Images/Accessory");
+                    if (!Directory.Exists(folder)) Directory.CreateDirectory(folder);
+                    foreach (var img in images.Where(i => i != null && i.ContentLength > 0))
+                    {
+                        string fileName = Path.GetFileName(img.FileName);
+                        string path = Path.Combine(folder, fileName);
+                        // Tránh trùng tên file
+                        if (System.IO.File.Exists(path))
+                        {
+                            fileName = Path.GetFileNameWithoutExtension(fileName)
+                                     + "_" + DateTime.Now.Ticks
+                                     + Path.GetExtension(fileName);
+                            path = Path.Combine(folder, fileName);
+                        }
+                        img.SaveAs(path);
+                        db.AccessoryImage.Add(new AccessoryImage
+                        {
+                            AccessoryId = acc.AccessoryId,
+                            ImagePath = fileName
+                        });
+                    }
+                    db.SaveChanges();
+                }
                 TempData["Message"] = "Cập nhật Accessory thành công!";
                 return RedirectToAction("AccessoryList");
             }

@@ -1,6 +1,5 @@
 ﻿@model IEnumerable<ShopThuCung.Models.ViewModel.PetViewModel>
 @{
-    // Giả sử đây là trang Phụ kiện, nhưng vẫn dùng PetViewModel để giữ cấu trúc card
     ViewBag.Title = ViewBag.CategoryName ?? "Danh sách Sản phẩm Cửa hàng";
     Layout = "~/Views/Shared/_MainLayout.cshtml";
     int currentPage = ViewBag.CurrentPage ?? 1;
@@ -14,7 +13,6 @@
             <p class="banner-time">
                 🕒 Ngày giờ: <span id="time">@DateTime.Now.ToString("dddd, dd/MM/yyyy HH:mm:ss")</span>
             </p>
-            {{-- Đã điều chỉnh tiêu đề và slogan để phù hợp với việc sao chép giao diện chung --}}
             <h1 class="banner-title">Khám phá Sản phẩm Yêu Thích!</h1>
             <p class="banner-slogan">Sản phẩm chăm sóc chất lượng cao. Đảm bảo mang đến điều tốt nhất cho người bạn nhỏ của bạn!</p>
             <a href="#pet-list" class="btn btn-primary banner-btn">
@@ -77,6 +75,25 @@
                             <option value="price-desc" @(ViewBag.Sort == "price-desc" ? "selected" : "")>Giá cao → thấp</option>
                         </select>
                     </form>
+                    <div class="price-filter mb-4 d-flex align-items-center gap-2 flex-wrap">
+                        <strong class="text-danger">💰 Lọc giá:</strong>
+
+                        <input type="number" id="minPrice" class="form-control price-input"
+                               placeholder="Giá từ">
+
+                        <span>—</span>
+
+                        <input type="number" id="maxPrice" class="form-control price-input"
+                               placeholder="Giá đến">
+
+                        <button type="button" class="btn btn-filter" onclick="filterByPrice()">
+                            Áp dụng
+                        </button>
+
+                        <button type="button" class="btn btn-reset" onclick="resetPriceFilter()">
+                            Reset
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="pet-list">
@@ -84,9 +101,9 @@
                 {
                     foreach (var pet in Model)
                     {
-                        <div class="col">
+                        <div class="col accessory-item" data-price="@pet.Price">
                             <div class="card pet-card h-100">
-                                <div class="card-img-top pet-img-wrapper">
+                                <div class="card-img-top pet-img-wrapper position-relative">
                                     @if (pet.ImagePaths != null && pet.ImagePaths.Count > 0)
                                     {
                                         <img src="~/Images/Allproduct/@pet.ImagePaths[0]" alt="@pet.PetName" class="main-pet-img" />
@@ -95,6 +112,28 @@
                                     {
                                         <img src="~/Images/no-image.png" alt="No Image" class="main-pet-img" />
                                     }
+                                    <div class="pet-rating-stars" style="display:none;">
+                                        @{
+                                            double avgRating = pet.Rating;
+                                            avgRating = Math.Max(0, Math.Min(5, avgRating));
+                                            avgRating = Math.Round(avgRating * 2, MidpointRounding.AwayFromZero) / 2.0;
+                                        }
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (avgRating >= i)
+                                            {
+                                                <i class="fa-solid fa-star text-warning"></i>
+                                            }
+                                            else if (avgRating >= i - 0.5)
+                                            {
+                                                <i class="fa-solid fa-star-half-stroke text-warning"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fa-regular fa-star text-warning"></i>
+                                            }
+                                        }
+                                    </div>
                                 </div>
 
                                 <div class="card-body d-flex flex-column justify-content-between">
@@ -106,7 +145,11 @@
 
                                     <div class="d-flex justify-content-between align-items-center mt-3">
                                         <a href="@Url.Action("PetDetail", "Shop", new { id = pet.PetId })" class="btn btn-buy">Xem chi tiết</a>
-                                        <span class="cart-icon" onclick="addToCart('@pet.PetId', 1)">🛒</span>
+                                        <span class="cart-icon" onclick="addToCartAccessory('@pet.PetId', 1)">
+                                            <a id="" href="@Url.Action("AddAccessoryToCart", "Cart", new { id = pet.PetId })" class="btn btn-lg flex-fill btn-secondary-action">
+                                                <i class="fa-solid fa-cart-plus me-2"></i>
+                                            </a>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -490,6 +533,44 @@
             width: 100%;
         }
     }
+
+    .price-filter {
+        background: #fff5f5;
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .price-input {
+        width: 120px;
+    }
+
+    .btn-filter {
+        background: #b20000;
+        color: #fff;
+        border-radius: 20px;
+        padding: 6px 15px;
+    }
+
+    .btn-reset {
+        background: #ccc;
+        border-radius: 20px;
+        padding: 6px 15px;
+    }
+
+    .pet-img-wrapper { position: relative; }
+    .pet-rating-stars {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%) translateY(50%);
+      background: rgba(255,255,255,0.92);
+      border-radius: 12px 12px 18px 18px;
+      padding: 2px 16px 2px 10px;
+      font-size: 1.15rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      z-index: 2;
+    }
 </style>
 <script>
     // Hàm cập nhật thời gian
@@ -508,4 +589,29 @@
     function addToCart(petId, quantity) {
         alert('Đã thêm thú cưng ID: ' + petId + ' vào giỏ hàng.');
     }
+
+    function filterByPrice() {
+        const min = parseFloat(document.getElementById('minPrice').value) || 0;
+        const max = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+
+        document.querySelectorAll('.accessory-item').forEach(item => {
+            const price = parseFloat(item.dataset.price);
+            item.style.display = (price >= min && price <= max) ? 'block' : 'none';
+        });
+    }
+    function resetPriceFilter() {
+        document.getElementById("minPrice").value = "";
+        document.getElementById("maxPrice").value = "";
+
+        document.querySelectorAll(".pet-item").forEach(pet => {
+            pet.style.display = "block";
+        });
+    }
+    $(function(){
+  $('.pet-card').hover(function(){
+    $(this).find('.pet-rating-stars').fadeIn(150);
+  },function(){
+    $(this).find('.pet-rating-stars').fadeOut(150);
+  });
+});
 </script>
